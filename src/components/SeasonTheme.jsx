@@ -13,12 +13,22 @@ import { useActiveSeason } from '../lib/season'
  * `useLayoutEffect` chứ không phải `useEffect`: chạy trước lần vẽ đầu, nên người xem không
  * thấy một nhịp màu xanh mặc định rồi mới đổi sang màu Tết. Ô màu nào admin để trống thì
  * giữ màu mặc định.
+ *
+ * **Màu EIU chỉ dùng khi KHÔNG có lễ hội** (người dùng chốt 2026-12-07): lúc có sự kiện,
+ * footer và mọi section đều theo bảng màu lễ hội. Vì vậy mỗi ô màu phủ cả các token màu
+ * nhận diện cố định mà lượt QA thêm vào (icon thẻ, chấm nhãn, vệt sáng, footer) — thiếu
+ * một dòng ở đây là chỗ đó đứng nguyên màu EIU giữa trang Tết. Logo là ảnh, không đổi.
+ * Thêm token màu mới mà phải đổi theo lễ hội thì thêm vào bảng này.
  */
 const VARIABLES = [
   ['colorPrimary', '--color-signal'],
+  ['colorPrimary', '--color-fablab-blue'], // icon thẻ khóa học / thiết bị, vệt sáng FinalCTA
   ['colorSurface', '--color-wash'],
+  ['colorSurface', '--color-eiu-cream'], // chữ, link, vòng focus ở footer
   ['colorDark', '--color-navy'],
+  ['colorDark', '--color-eiu-blue'], // nền footer
   ['colorAccent', '--color-ember'],
+  ['colorAccent', '--color-gold'], // chấm trước nhãn mục, vệt sáng FinalCTA
 ]
 
 export function SeasonTheme() {

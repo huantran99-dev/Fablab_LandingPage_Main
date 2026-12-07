@@ -8,17 +8,24 @@ import { Section, SectionHeading } from './ui/Section'
 import { opposite } from '../lib/pageSections'
 
 /**
- * Lưới bento không đều: hai ô rộng và hai ô hẹp đặt so le nhau, để khối thiết
- * bị không rơi vào nhịp lưới đều đặn nhàm chán.
+ * Lưới ĐỀU hai cột: mọi ô cùng bề rộng, cùng chiều cao ảnh, cùng khoảng cách.
  *
- * Nhịp: rộng – hẹp – hẹp, lặp lại. Bảng theo `id` bên dưới giữ nguyên bố cục đã
- * chọn tay cho bốn thiết bị hiện có; vòng lặp lo cho thiết bị thêm sau này. Cùng
- * lý do với Pillars: tra bảng hụt rồi đọc thuộc tính là **trắng nguyên trang**.
+ * Trước 2026-12-07 đây là bento so le (ô rộng 4/6 + ô hẹp 2/6, ảnh ô rộng cao hơn).
+ * Bộ phận kiểm tra chất lượng của trường chỉ ra ảnh cao không đồng nhất và nội dung
+ * lệch nhau giữa các ô — nên bỏ so le, chỉ còn luân phiên màu nền và màu icon.
+ *
+ * Cả nền lẫn icon theo BA MÀU LOGO FabLab (người dùng chọn, 2026-12-07): xanh dương, đỏ,
+ * xanh lá; nền là token `tint-*` pha nhạt từ đúng màu đó (index.css), nên lễ hội đổi
+ * màu thì nền và icon đổi cùng nhau.
+ *
+ * Bảng theo `id` giữ màu đã chọn tay cho bốn khu hiện có; vòng lặp lo cho khu thêm
+ * sau này. Cùng lý do với Pillars: tra bảng hụt rồi đọc thuộc tính là **trắng
+ * nguyên trang**.
  */
 const LAYOUT_CYCLE = [
-  { span: 'md:col-span-4', bg: 'bg-wash', icon: 'text-signal', feature: true },
-  { span: 'md:col-span-2', bg: 'bg-butter', icon: 'text-ember', feature: false },
-  { span: 'md:col-span-2', bg: 'bg-mint', icon: 'text-leaf', feature: false },
+  { bg: 'bg-tint-blue', icon: 'text-fablab-blue' },
+  { bg: 'bg-tint-red', icon: 'text-ember' },
+  { bg: 'bg-tint-green', icon: 'text-leaf' },
 ]
 
 const LAYOUT = {
@@ -61,7 +68,7 @@ export function Facilities({ side = 'left' }) {
         from={side}
       />
 
-      <RevealGroup from={opposite(side)} className="mt-14 grid gap-6 md:grid-cols-6">
+      <RevealGroup from={opposite(side)} className="mt-14 grid gap-6 md:grid-cols-2">
         {t.facilities.items.map((item, index) => {
           const layout = LAYOUT[item.id] ?? LAYOUT_CYCLE[index % LAYOUT_CYCLE.length]
           const image = item.image
@@ -69,7 +76,12 @@ export function Facilities({ side = 'left' }) {
           return (
             <article
               key={item.id}
-              className={`flex flex-col gap-5 rounded-card-sm md:rounded-card p-6 md:p-8 ${layout.span} ${layout.bg}`}
+              // Từ `md` (hai cột), ô dùng subgrid: ảnh / tiêu đề / mô tả / hàng nút là bốn
+              // hàng DÙNG CHUNG với ô bên cạnh, nên tiêu đề 1 dòng cạnh tiêu đề 2 dòng hay
+              // mô tả dài ngắn khác nhau thì mọi phần vẫn bắt đầu cùng một độ cao. Điện
+              // thoại một cột nên chỉ cần flex. Ô thiếu ảnh / thiếu máy có ít hàng hơn —
+              // vẫn đúng thứ tự, chỉ chừa hàng trống.
+              className={`flex min-w-0 flex-col gap-5 rounded-card-sm md:row-span-4 md:grid md:grid-rows-subgrid md:gap-5 md:rounded-card p-6 md:p-8 ${layout.bg}`}
             >
               {/* Ảnh thật của xưởng. Huy hiệu icon nổi ở góc dưới trái giống card
                   khóa học, để hai lưới ảnh trên trang cùng một ngôn ngữ hình.
@@ -85,25 +97,26 @@ export function Facilities({ side = 'left' }) {
                     alt={t.facilities.imageAlt.replace('{title}', item.title)}
                     loading="lazy"
                     decoding="async"
-                    className={`block w-full object-cover ${layout.feature ? 'h-52 md:h-60' : 'h-52'}`}
+                    className="block h-56 w-full object-cover md:h-64"
                   />
                   {FACILITY_ICON_IDS.has(item.id) && (
                     <span
                       className={`absolute bottom-3 left-3 inline-flex size-12 items-center justify-center rounded-pill bg-white shadow-ambient ${layout.icon}`}
                     >
-                      <FacilityIcon id={item.id} size={layout.feature ? 26 : 24} />
+                      <FacilityIcon id={item.id} size={26} />
                     </span>
                   )}
                 </div>
               )}
 
               <h3 className="text-heading-sm text-ink">{item.title}</h3>
-              <p className="text-body-sm text-graphite max-w-[420px]">{item.description}</p>
+              <p className="text-body-sm text-graphite">{item.description}</p>
 
-              {/* Máy trong ô này — mỗi nút mở popup thông số. `mt-auto` đẩy hàng
-                  nút xuống đáy để các ô cùng hàng thẳng chân nhau. */}
+              {/* Máy trong ô này — mỗi nút mở popup thông số. `mt-auto` (điện thoại) và
+                  `self-end` (subgrid) đẩy hàng nút xuống đáy để các ô cùng hàng thẳng
+                  chân nhau. */}
               {machines.length > 0 && (
-                <ul aria-label={t.equipment.listLabel} className="mt-auto flex flex-wrap gap-2">
+                <ul aria-label={t.equipment.listLabel} className="mt-auto flex flex-wrap gap-2 md:self-end">
                   {machines.map((device) => (
                     <li key={device.id}>
                       <Button

@@ -56,6 +56,7 @@ export const en = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     switchLanguage: 'Switch language',
+    backToTop: 'Back to top',
   },
 
   hero: {
@@ -668,8 +669,6 @@ export const en = {
     noSpecs: 'FabLab has not published detailed specifications for this machine yet.',
     close: 'Close',
     imageAlt: 'Photo of {name}',
-    source: 'See the FabLab equipment page',
-    sourceUrl: 'https://fablab.eiu.edu.vn/en/devices/',
     items: [
       {
         id: 'form-3',
@@ -1323,8 +1322,6 @@ export const en = {
   },
 
   footer: {
-    description:
-      'The digital fabrication workshop of Eastern International University — open for education, research and entrepreneurship.',
     columns: [
       {
         id: 'explore',

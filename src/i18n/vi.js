@@ -56,6 +56,7 @@ export const vi = {
     openMenu: 'Mở menu',
     closeMenu: 'Đóng menu',
     switchLanguage: 'Chuyển ngôn ngữ',
+    backToTop: 'Lên đầu trang',
   },
 
   hero: {
@@ -674,8 +675,6 @@ export const vi = {
     noSpecs: 'Trang thiết bị của FabLab chưa công bố thông số chi tiết cho máy này.',
     close: 'Đóng',
     imageAlt: 'Ảnh {name}',
-    source: 'Xem trang thiết bị của FabLab',
-    sourceUrl: 'https://fablab.eiu.edu.vn/vi/thiet-bi/',
     items: [
       {
         id: 'form-3',
@@ -1347,8 +1346,6 @@ export const vi = {
   },
 
   footer: {
-    description:
-      'Xưởng chế tạo số của Đại học Quốc tế Miền Đông — mở cho giáo dục, nghiên cứu và khởi nghiệp.',
     columns: [
       {
         id: 'explore',

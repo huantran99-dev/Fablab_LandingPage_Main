@@ -24,7 +24,9 @@ import { renderedAnchors } from './lookups.js'
 import { TOGGLEABLE_SECTIONS } from '../schema/sections.js'
 
 /** Màu mặc định của trang (`@theme` trong src/index.css) — dùng khi sự kiện để trống ô màu. */
-const DEFAULT_COLORS = { primary: '#1868db', surface: '#e9f2fe', dark: '#123263' }
+const DEFAULT_COLORS = { primary: '#144069', surface: '#f5f0e8', dark: '#0f3354' }
+/** Footer ngày thường (`--color-eiu-blue` / `--color-eiu-cream`) — ô màu trống thì giữ chúng. */
+const FOOTER_COLORS = { bg: '#133f68', text: '#ded1be' }
 
 /**
  * Trường KHÔNG dịch: phải bằng nhau giữa VI và EN.
@@ -315,6 +317,16 @@ export function checkInvariants({ vi, en }, lookups, { imageMaps = null } = {}) 
       const ratio = contrast(primary, surface)
       if (ratio !== null && ratio < 4.5) {
         warn(`${at}: mau chu dao ${primary} tren nen ${surface} chi dat ${ratio.toFixed(1)}:1 (can 4.5:1) -> nhan nho kho doc`)
+      }
+    }
+    // Footer theo lễ hội (SeasonTheme.jsx): nền = màu khối tối, chữ = màu nền nhạt. Ô nào
+    // trống thì footer giữ màu EIU của ô đó. Chép ở SeasonPreview.jsx.
+    if (season.colorSurface || season.colorDark) {
+      const bg = season.colorDark ?? FOOTER_COLORS.bg
+      const text = season.colorSurface ?? FOOTER_COLORS.text
+      const ratio = contrast(text, bg)
+      if (ratio !== null && ratio < 4.5) {
+        warn(`${at}: chu footer ${text} tren nen ${bg} chi dat ${ratio.toFixed(1)}:1 (can 4.5:1) -> chan trang kho doc`)
       }
     }
   }

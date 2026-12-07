@@ -7,9 +7,9 @@ import { Pill } from './ui/Pill'
 /**
  * Ba sắc pastel luân phiên theo vị trí card. Trước đây tô nền cả khối hình; giờ
  * khối hình là ảnh thật nên sắc màu chỉ còn ở huy hiệu icon — vẫn đủ giữ nhịp
- * màu cho lưới mà không phủ màu lên ảnh.
+ * màu cho lưới mà không phủ màu lên ảnh. Ba sắc là ba màu của logo FabLab.
  */
-const TONES = ['text-signal', 'text-ember', 'text-leaf']
+const TONES = ['text-fablab-blue', 'text-ember', 'text-leaf']
 
 export function CourseCard({ course, index, onOpen }) {
   const t = useT()
@@ -93,8 +93,10 @@ export function CourseCard({ course, index, onOpen }) {
         )}
       </div>
 
-      {/* h4 chứ không phải h3: mỗi nhóm khóa học đã chiếm một h3 ở trên. */}
-      <h4 className="mt-6 text-heading-sm text-ink">{course.title}</h4>
+      {/* h4 chứ không phải h3: mỗi nhóm khóa học đã chiếm một h3 ở trên.
+          Giữ chỗ đủ 2 dòng (không cắt): tên 1 dòng và tên 2 dòng nằm cạnh nhau thì
+          mô tả, chip và nút của các thẻ trong hàng vẫn thẳng nhau (góp ý QA 2026-12-07). */}
+      <h4 className="mt-6 min-h-[2lh] text-heading-sm text-ink">{course.title}</h4>
 
       <p className="mt-3 text-body-sm text-graphite line-clamp-2-fixed">
         {course.description}

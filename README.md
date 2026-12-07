@@ -18,7 +18,7 @@ bằng `Ctrl K`). Sửa được **cả 16 section** của trang, mỗi section 
 | Đăng ký khóa học | Danh sách người gửi form (lọc theo trạng thái, khóa, ngày, tìm kiếm); gọi điện, đổi trạng thái, ghi chú nội bộ, xoá theo yêu cầu; số đăng ký theo từng khóa; xuất CSV mở được bằng Excel. Badge đỏ trên sidebar khi có đăng ký mới |
 | Thống kê truy cập | Lượt xem, lượt khách, đăng ký theo ngày (7 / 30 / 90 ngày); nguồn truy cập, thiết bị, ngôn ngữ, nút được bấm; tỉ lệ mở popup → đăng ký của từng khóa |
 | 17 section | Sửa chữ VI + EN cạnh nhau; thêm / sửa / xoá / đổi thứ tự mục; gắn ảnh. Gồm cả chữ của form đăng ký, thông số từng máy và dự án |
-| Sự kiện mùa | Tết, Trung Thu, Noel…: đặt ngày bắt đầu / kết thúc, bật / tắt (tự hiện theo lịch, hoặc bật "Hiện ngay" để trang đổi luôn sau khi lưu); popup quảng cáo (ảnh, tiêu đề, nội dung, nút mở form đăng ký hoặc link) hiện **một lần** mỗi sự kiện cho mỗi người xem; bảng màu của cả trang (4 màu, có xem trước và cảnh báo tương phản); ảnh trang trí ở góc khối đầu trang; họa tiết vẽ sẵn (tuyết, hoa mai, hoa đào, đèn lồng, pháo giấy, dơi và bí ngô Halloween) đậu trên các nút chính và rơi nhẹ trên cả trang — người xem tắt được, máy bật giảm chuyển động thì không rơi. Nút "Xem thử trên trang" mở trang với sự kiện đó trước khi bật |
+| Sự kiện mùa | Tết, Trung Thu, Noel…: đặt ngày bắt đầu / kết thúc, bật / tắt (tự hiện theo lịch, hoặc bật "Hiện ngay" để trang đổi luôn sau khi lưu); popup quảng cáo (ảnh, tiêu đề, nội dung, nút mở form đăng ký hoặc link) hiện **một lần** mỗi sự kiện cho mỗi người xem; bảng màu của cả trang kể cả chân trang (4 màu, có xem trước và cảnh báo tương phản — ngày thường trang dùng màu EIU); ảnh trang trí ở góc khối đầu trang; họa tiết vẽ sẵn (tuyết, hoa mai, hoa đào, đèn lồng, pháo giấy, dơi và bí ngô Halloween) đậu trên các nút chính và rơi nhẹ trên cả trang — người xem tắt được, máy bật giảm chuyển động thì không rơi. Nút "Xem thử trên trang" mở trang với sự kiện đó trước khi bật |
 | Họa tiết | Tự tạo họa tiết cho sự kiện mùa: tải ảnh PNG nền trong suốt, trộn với hình có sẵn theo tỉ lệ; chỉnh cỡ hạt, tốc độ, độ lắc, mật độ, rơi xuống hay bay lên, kiểu chuyển động (xoay, lắc, lật, chỉ trôi, vỗ cánh); chọn vật trang trí trên nút. "Bắt đầu từ" một bộ có sẵn để chỉnh bản sao. Khung xem trước chạy hạt rơi thật ngay trong form |
 | Khóa học › Popup chi tiết | Sửa nội dung popup theo từng ngôn ngữ; gỡ bản sửa là về bản gốc |
 | Thư viện ảnh | Tải lên, xem ảnh đang dùng ở đâu, ghi chú nguồn, xoá ảnh không dùng |
@@ -87,26 +87,38 @@ npm run check:admin    # form dashboard khong lam mat truong nao cua noi dung
 ## Hệ thiết kế
 
 Bám theo [style reference đã chọn](https://styles.refero.design/style/bc2c6ecc-7a0d-4693-86e5-9fa93b165601)
-("Loom"): nền trắng, **một** sắc xanh
-`#1868db` cho mọi phần tử tương tác, card bo góc rất lớn trên nền pastel, shadow
-ba lớp mềm, và mọi thứ bấm được đều bo tròn hoàn toàn (pill).
+("Loom"): nền trắng, **một** sắc xanh cho mọi phần tử tương tác, card bo góc rất
+lớn trên nền nhạt, shadow ba lớp mềm, và mọi thứ bấm được đều bo tròn hoàn toàn (pill).
+
+**Màu và font theo nhận diện EIU** (từ 2026-12-07, theo góp ý của bộ phận kiểm tra
+chất lượng): màu EIU lấy từ *Branding guideline 2023 (OFFICIAL)* trang 12, ba màu nhấn
+đo trên chính file logo FabLab, footer và menu đồng bộ với eiu.edu.vn.
 
 Toàn bộ token nằm trong khối `@theme` của [src/index.css](src/index.css) — đổi
 một dòng ở đó là cả trang đổi theo:
 
-| Nhóm | Token | Giá trị |
-|---|---|---|
-| Màu nhấn | `--color-signal` | `#1868db` |
-| Nền pastel | `--color-wash` / `--color-butter` / `--color-mint` | `#e9f2fe` / `#fff5d4` / `#efffd6` |
-| Nền đảo màu | `--color-navy` | `#123263` |
-| Chữ | `--color-ink` / `--color-graphite` / `--color-steel` | `#101214` / `#292a2e` / `#7d818a` |
-| Bo góc | `--radius-pill` / `--radius-card` / `--radius-image` | `9999px` / `68px` / `42px` |
-| Đổ bóng | `--shadow-ambient` | chồng ba lớp |
+| Nhóm | Token | Giá trị | Nguồn |
+|---|---|---|---|
+| Màu nhấn (nút, link, menu) | `--color-signal` | `#144069` | EIU Blue |
+| Ba màu logo FabLab (icon) | `--color-fablab-blue` / `--color-ember` / `--color-leaf` | `#3048a0` / `#d02028` / `#109848` | logo FabLab |
+| Điểm nhấn (chấm, viền) | `--color-gold` | `#a78656` | EIU Gold — **không** dùng cho chữ nhỏ (3,4:1) |
+| Nền nhạt | `--color-wash` / `--color-butter` / `--color-mint` | `#f5f0e8` / `#f3ece0` / `#e8f4ec` | kem EIU, xanh lá FabLab nhạt |
+| Nền thẻ Thiết bị | `--color-tint-blue` / `--color-tint-red` / `--color-tint-green` | `#eaedf6` / `#fbebec` / `#e7f5ed` | ba màu logo FabLab pha nhạt (`color-mix` từ token logo, nên đổi theo lễ hội) |
+| Nền đảo màu | `--color-navy` | `#0f3354` | EIU Blue đậm |
+| Footer | `--color-eiu-blue` / `--color-eiu-cream` | `#133f68` / `#ded1be` | đo trên eiu.edu.vn |
+| Chữ | `--color-ink` / `--color-graphite` / `--color-steel` | `#101214` / `#292a2e` / `#7d818a` | |
+| Bo góc | `--radius-pill` / `--radius-card` / `--radius-image` | `9999px` / `68px` / `42px` | |
+| Đổ bóng | `--shadow-ambient` | chồng ba lớp | |
 
-Font Charlie Display / Charlie Text trong style reference là font độc quyền của
-Atlassian nên không dùng được. Dự án dùng đúng hai fallback mà spec chỉ định:
-**Inter Tight** cho tiêu đề và **Inter** cho nội dung, cài qua `@fontsource` để
-self-host (có sẵn subset `vietnamese`, dấu tiếng Việt hiển thị đúng).
+**Bảng mã màu cho phòng truyền thông** (tên màu, HEX, RGB, CMYK / Pantone khi có trong
+guideline, chỗ dùng, tương phản, font, lưu ý logo):
+[docs/bang-ma-mau-website-fablab.xlsx](docs/bang-ma-mau-website-fablab.xlsx). Đổi màu ở
+`@theme` thì cập nhật luôn file này.
+
+Font: **Montserrat** cho toàn trang (tiêu đề lẫn nội dung) và **Crimson Text** (phông
+chính của bộ nhận diện EIU) cho menu 16px và footer — y như eiu.edu.vn. Cả
+hai cài qua `@fontsource` để self-host, có sẵn subset `vietnamese`. Dashboard quản trị
+giữ Inter (`admin.css` riêng).
 
 Ba component trong [src/components/ui/](src/components/ui/) là chốt chặn giữ
 cho style không bị lệch: mọi nút đi qua `Button.jsx`, mọi nhãn đi qua `Pill.jsx`,
@@ -182,9 +194,23 @@ vỡ — không có ảnh mặc định.
 ở trên, dòng chữ "EIU FABLAB" ở dưới. `logo-mark.png` là **phần mark cắt ra từ
 chính file đó**, đặt giữa khung vuông 94×94.
 
-Navbar và footer chỉ dùng phần mark, còn chữ "EIU FabLab" vẫn để dạng text: ở
-kích thước hiển thị (36px) thì dòng chữ có sẵn trong file chỉ còn chừng 4px, không
-đọc nổi. Để text cũng giúp wordmark ăn theo font và màu của trang.
+**Navbar và footer dùng NGUYÊN logo gốc** (từ 2026-12-07, người dùng chọn — trước đó
+là mark + chữ "EIU FABLAB" gõ bằng font), bản lớn `fablab-logo.png` (203×240, thu từ file
+1560×1838 của FabLab): header cao 48–52px, bản màu. Footer dùng **bản trắng**
+`fablab-logo-white.png` (hình trắng, chữ trắng — người dùng chọn), đặt thẳng lên nền xanh, cao
+112–144px; file sinh từ bản màu bằng cách tô trắng và giữ kênh trong suốt, đổi bản màu thì sinh
+lại. `logo-mark.png` giờ chỉ còn dùng ở dashboard và favicon.
+
+**Logo trường EIU** lấy đúng file đang dùng trên eiu.edu.vn (không tự vẽ, không đổi màu), link
+tới eiu.edu.vn:
+
+| File | Bản | Dùng ở |
+|---|---|---|
+| `eiu-logo.png` (217×63) | rút gọn "≡EIU" chữ xanh — logo header của eiu.edu.vn | header — cao 32–36px, 110–124px ngang (≥ 100px) |
+| `eiu-logo-footer.png` (398×320) | bản đứng đầy đủ, "EIU" vàng + tên trường kem / vàng — logo footer của eiu.edu.vn | footer — cao 128–144px, 159–179px ngang (≥ 150px), nằm ngang hàng với logo FabLab trắng |
+
+Chỉ cắt viền trong suốt (sharp); bản header giữ nguyên cỡ gốc, không phóng. Theo guideline:
+không đổi màu, không kéo giãn, không thêm hiệu ứng, giữ khoảng trống quanh logo.
 
 `public/favicon.png` là cùng ảnh mark đó, nên tab trình duyệt khớp với logo trên
 trang.

@@ -1,7 +1,7 @@
 import { INK, WHITE, contrast, readableOn } from '../../lib/color'
 import { MotifOrnament, MotifShape } from '../../lib/MotifArt'
 import { confettiColors, resolveMotif } from '../../lib/motifs'
-import { DEFAULT_SEASON_COLORS } from '../sections/descriptors'
+import { DEFAULT_FOOTER_COLORS, DEFAULT_SEASON_COLORS } from '../sections/descriptors'
 import { Icon } from '../ui/Icon'
 
 const HEX = /^#[0-9a-fA-F]{6}$/
@@ -26,6 +26,11 @@ export function SeasonPreview({ working, ctx }) {
   const dark = pick(working, 'colorDark')
   const onPrimary = readableOn(primary)
   const accent = pick(working, 'colorAccent')
+  // Footer theo lễ hội: nền = màu khối tối, chữ = màu nền nhạt; ô nào trống thì footer giữ
+  // màu EIU của ô đó (SeasonTheme.jsx). Cùng luật với invariants.js.
+  const own = (key) => (HEX.test(working.shared[key] ?? '') ? working.shared[key].toLowerCase() : null)
+  const footerBg = own('colorDark') ?? DEFAULT_FOOTER_COLORS.bg
+  const footerText = own('colorSurface') ?? DEFAULT_FOOTER_COLORS.text
   const motif = resolveMotif(working.shared.motif, ctx?.meta?.motifs, accent)
   const config = motif?.particles
   const particles = config
@@ -42,6 +47,7 @@ export function SeasonPreview({ working, ctx }) {
     ['Chữ trên nút chính', contrast(onPrimary, primary)],
     ['Màu chủ đạo trên nền nhạt (nhãn nhỏ)', contrast(primary, surface)],
     ['Chữ trắng trên khối tối', contrast(WHITE, dark)],
+    ['Chữ chân trang trên nền chân trang', contrast(footerText, footerBg)],
   ]
   const weak = checks.filter(([, ratio]) => ratio !== null && ratio < 4.5)
 
@@ -66,6 +72,9 @@ export function SeasonPreview({ working, ctx }) {
         </div>
         <div className="p-4 text-sm font-medium" style={{ background: dark, color: WHITE }}>
           Khối kêu gọi cuối trang
+        </div>
+        <div className="px-4 py-3 font-serif text-[15px]" style={{ background: footerBg, color: footerText }}>
+          Chân trang · Về chúng tôi · Khóa học
         </div>
         {config && (
           <div className="flex flex-wrap items-center gap-3 border-t border-gray-200 bg-white px-4 py-3 dark:border-gray-800">

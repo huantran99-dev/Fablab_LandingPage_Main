@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ArrowRightIcon, CloseIcon } from '../assets/icons/Icons'
+import { CloseIcon } from '../assets/icons/Icons'
 import { useScrollLock } from '../hooks/useScrollLock'
 import { useT } from '../i18n/context'
 import { Pill } from './ui/Pill'
@@ -107,16 +107,8 @@ export function EquipmentModal({ device, onClose }) {
                 {labels.noSpecs}
               </p>
             )}
-
-            <a
-              href={labels.sourceUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 self-start text-body-sm font-medium text-signal transition-[gap] duration-200 ease-[var(--ease-out-soft)] hover:gap-3"
-            >
-              {labels.source}
-              <ArrowRightIcon size={16} />
-            </a>
+            {/* Link "Xem trang thiết bị của FabLab" (trang gốc) đã bỏ theo yêu cầu
+                (2026-12-07); khoá `source` / `sourceUrl` gỡ khỏi database ở migration 027. */}
           </div>
         </div>
       )}

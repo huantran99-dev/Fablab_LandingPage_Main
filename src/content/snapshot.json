@@ -1874,8 +1874,6 @@
       "listLabel": "Machines in this area",
       "noSpecs": "FabLab has not published detailed specifications for this machine yet.",
       "openLabel": "View specifications of",
-      "source": "See the FabLab equipment page",
-      "sourceUrl": "https://fablab.eiu.edu.vn/en/devices/",
       "specsTitle": "Technical specifications"
     },
     "facilities": {
@@ -2014,7 +2012,6 @@
         "title": "Contact"
       },
       "copyright": "FabLab EIU. Proudly serving the community.",
-      "description": "The digital fabrication workshop of Eastern International University — open for education, research and entrepreneurship.",
       "social": {
         "items": [
           {
@@ -2161,6 +2158,7 @@
       "shapes": []
     },
     "nav": {
+      "backToTop": "Back to top",
       "brandTagline": "Digital fabrication lab",
       "buttons": [
         {
@@ -4949,8 +4947,6 @@
       "listLabel": "Các máy trong khu này",
       "noSpecs": "Trang thiết bị của FabLab chưa công bố thông số chi tiết cho máy này.",
       "openLabel": "Xem thông số",
-      "source": "Xem trang thiết bị của FabLab",
-      "sourceUrl": "https://fablab.eiu.edu.vn/vi/thiet-bi/",
       "specsTitle": "Thông số kỹ thuật"
     },
     "facilities": {
@@ -5089,7 +5085,6 @@
         "title": "Liên hệ"
       },
       "copyright": "EIU FabLab. Tự hào phục vụ cộng đồng.",
-      "description": "Xưởng chế tạo số của Đại học Quốc tế Miền Đông — mở cho giáo dục, nghiên cứu và khởi nghiệp.",
       "social": {
         "items": [
           {
@@ -5236,6 +5231,7 @@
       "shapes": []
     },
     "nav": {
+      "backToTop": "Lên đầu trang",
       "brandTagline": "Xưởng chế tạo số",
       "buttons": [
         {
