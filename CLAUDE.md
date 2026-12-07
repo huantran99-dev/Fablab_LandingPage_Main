@@ -482,9 +482,10 @@ mô hình trích xuất gán trùng một URL ảnh cho ba người khác nhau.
 
 **Logo là ảnh thật, không còn là SVG tự vẽ.** `Logo-Fablab.png` là file gốc do
 trường cung cấp (mark tròn + chữ "EIU FABLAB"); `logo-mark.png` là phần mark cắt
-ra từ nó, và đó mới là file `Logo.jsx` dùng. Đừng ghép nguyên file gốc vào navbar
-— ở 36px thì dòng chữ trong ảnh chỉ còn ~4px. Chữ cạnh logo cố ý để dạng text.
-`public/favicon.png` là cùng ảnh mark, đổi logo thì nhớ đổi luôn kẻo lệch.
+ra từ nó. **Từ 2026-12-07 navbar và footer dùng NGUYÊN file gốc** (`Logo` trong Logo.jsx,
+người dùng chọn sau lượt QA) ở cỡ 48–52px — bản trước ghép mark 36px + chữ gõ bằng font.
+`LogoMark` chỉ còn ở dashboard. `public/favicon.png` là cùng ảnh mark, đổi logo thì nhớ
+đổi luôn kẻo lệch.
 
 **Ảnh khóa học (37) lấy từ bộ slide chính thức "Giới thiệu STEMLab"** (từ 2026-11-05, người
 dùng yêu cầu; một ảnh tiêu biểu mỗi khóa): `src/assets/images/stemlab-<id>.jpg`, 760×320.
@@ -577,8 +578,15 @@ thưa trên cả trang** có nút tắt. Nút vẫn pill, không shadow, không 
   `?season=<id>` ép một mục bất kể ngày / công tắc (nút "Xem thử trên trang" của dashboard).
 - **Màu đi qua biến CSS, không qua class.** CSS đã build dùng `var(--color-signal)` cho mọi
   utility, nên `SeasonTheme` chỉ `setProperty` lên `<html>` (useLayoutEffect — trước lần vẽ,
-  không nháy). `colorPrimary`→`--color-signal`, `colorSurface`→`--color-wash`,
-  `colorDark`→`--color-navy`, `colorAccent`→`--color-ember`.
+  không nháy). `colorPrimary`→`--color-signal` + `--color-fablab-blue`, `colorSurface`→
+  `--color-wash` + `--color-eiu-cream`, `colorDark`→`--color-navy` + `--color-eiu-blue`,
+  `colorAccent`→`--color-ember` + `--color-gold`. **Màu EIU chỉ là màu NGÀY THƯỜNG** (người
+  dùng chốt 2026-12-07): token nhận diện mà lượt QA thêm (icon thẻ, chấm nhãn, vệt sáng
+  FinalCTA, footer) cũng phải đổi theo lễ hội — thêm token màu mới thì thêm vào `VARIABLES`.
+  Footer lễ hội = nền màu khối tối + chữ màu nền nhạt; cặp này có cảnh báo ≥ 4.5:1 ở cả
+  invariants.js lẫn SeasonPreview (ô trống thì footer giữ #133f68 / #ded1be). `leaf` /
+  `mint` / `butter` cố định — không có ô màu tương ứng. Màu mặc định của ô màu
+  (`DEFAULT_SEASON_COLORS`, `DEFAULT_COLORS`) là màu EIU của `@theme`.
 - **Chữ trên nền signal dùng token `on-signal`, KHÔNG dùng chữ trắng cố định.** Màu chủ đạo
   sáng (vàng Tết) thì chữ trắng không đọc được; `readableOn()` chọn trắng hoặc màu mực và
   ghi `--color-on-signal`. Đã đổi ở Button (`filled`), Pill (`signal`), Navbar, Pillars,
@@ -1549,6 +1557,78 @@ kết quả là một chấm trống trơn. Phải hỏi tập id (`COURSE_ICON_
 - **Grep CSS đã build phải tính tới biến thể.** Class có `sm:` được sinh ra dưới
   tên `.sm\:size-20`, tìm `.size-20{` sẽ báo thiếu trong khi code hoàn toàn đúng.
   Đây là lần thứ ba script kiểm sai chứ không phải code sai — nghi ngờ script trước.
+
+## Nhận diện EIU: màu, font, logo, footer (từ 2026-12-07)
+
+Bộ phận kiểm tra chất lượng của trường góp 6 ý. Bảng token và nguồn màu ở
+[README.md](README.md#hệ-thiết-kế). Những điều dễ làm hỏng:
+
+- **Màu chỉ đổi ở `@theme`**, không sửa class: `signal` = EIU Blue #144069, ba màu logo
+  FabLab là `fablab-blue` / `ember` / `leaf` (huy hiệu icon luân phiên ba màu này), `gold`
+  chỉ làm chấm / viền (3,4:1 — không bao giờ làm chữ nhỏ). `signal` giờ gần trùng `navy`:
+  thứ gì vẽ bằng `signal` trên nền navy / footer sẽ vô hình (vệt sáng FinalCTA đã đổi sang
+  `fablab-blue` + `gold`; vòng focus trong footer dùng `eiu-cream`).
+- **Logo FabLab là nguyên ảnh gốc** (mark + chữ "EIU FABLAB" trong ảnh): `fablab-logo.png`
+  203×240, thu từ file 1560×1838 của FabLab (`Logo-Fablab.png` 100×118 cũ vẫn còn cho seed /
+  `images/index.js`, cùng thiết kế). Header `h-12 sm:h-[52px]`, bản MÀU. **Footer dùng bản
+  TRẮNG** (`Logo variant="white"`, người dùng yêu cầu 2026-12-07 — thay ô `bg-white` chứa bản
+  màu): `fablab-logo-white.png` sinh bằng sharp từ bản màu, tô RGB = 255 và GIỮ alpha (bản màu
+  không có điểm ảnh trắng đục nào, các lỗ trong mark là trong suốt nên vẫn khoét đúng). Đổi
+  bản màu thì sinh lại bản trắng. Đừng quay lại chữ gõ bằng font. Logo là ảnh nên sự kiện mùa
+  không đổi được màu nó (bản trắng thì không cần — footer luôn là màu khối tối).
+- **Logo EIU lấy ĐÚNG file của eiu.edu.vn** (người dùng chọn, lượt QA 4):
+  - header: `eiu-logo.png` 217×63 = `cropped-EIU-LOGO-1-1.png` trên header trang trường (chữ
+    EIU XANH, sọc xanh + vàng), chỉ cắt viền trong suốt, KHÔNG phóng (file gốc chỉ cỡ đó).
+    `h-8 sm:h-9` → 110–124px ngang (≥ 100px).
+  - footer: `EiuLogo variant="full"` = `eiu-logo-footer.png` 398×320, từ `image-697-min.png`
+    trên footer trang trường — bản đứng ĐẦY ĐỦ, "EIU" vàng + tên trường kem / vàng.
+    `h-32 lg:h-36` → 159–179px ngang (bản đầy đủ phải ≥ 150px).
+- **Footer: hai logo NẰM NGANG HÀNG**: logo EIU đầy đủ │ vạch `bg-white/30` │ logo FabLab
+  TRẮNG đặt thẳng lên nền, `h-28 sm:h-32 lg:h-36` (95 / 108 / 122px ngang). Cả hàng vừa 320px
+  với khe `gap-3` (mép phải ở 295px) — nới khe / logo thì đo lại. Cột này KHÔNG còn câu mô
+  tả FabLab bên dưới (người dùng bỏ): migration 028 xoá `footer.description` (chốt "còn
+  khoá", `rev` +2), schema giữ khoá dạng tuỳ chọn cho bản lịch sử cũ, descriptor bỏ ô,
+  snapshot / i18n đã gỡ tay.
+- **Hàng liên hệ cuối footer DÀN NGANG** (người dùng yêu cầu): địa chỉ · điện thoại · email
+  chung một hàng `flex-wrap`, mỗi mục một icon kem (`MapPinIcon` / `PhoneIcon` / `MailIcon`).
+  Bản quyền chỉ lên cùng hàng từ `xl` (liên hệ ~750px + bản quyền ~300px). Đã đo: một dòng ở
+  1024px trở lên; 320px thì ba dòng, 390px thì điện thoại + email chung dòng.
+- **Nút về đầu trang** ([BackToTop.jsx](src/components/BackToTop.jsx), góc dưới-phải, đối
+  xứng nút tắt hạt rơi ở góc dưới-trái, cùng kiểu nền trắng mờ + viền, không shadow): hiện khi
+  cuộn quá một màn hình (lúc ẩn là `inert`); bấm thì cuộn về đầu (giảm chuyển động thì nhảy
+  thẳng) và đưa focus về logo navbar (`header a[href="#top"]`) — không về `#top` vì Hero tắt
+  được. Nhãn `nav.backToTop` (migration 029, chốt "chưa có khoá", `rev` +2; schema tuỳ chọn);
+  vắng nhãn thì không vẽ nút. **Footer `pb-20`** để chừa chỗ hai nút nổi: `pb-10` cũ thì cuộn
+  hết trang nút che đuôi dòng bản quyền ở 1280px.
+- **Font:** Montserrat toàn trang; Crimson Text (`font-serif`) cho menu 16px và footer. Montserrat rộng hơn Inter: sàn `display-lg` hạ 40 → 34px vì "the Community"
+  (hai chữ nối U+00A0) lố khung 320px; nhãn Hero dùng `Pill wrap` (prop mới, như `wrap`
+  của Button). Thêm chữ dài không ngắt được ở đầu trang thì đo lại 320px.
+- **Header** = [≡EIU] │ [logo FabLab] (`BrandLockup` trong Navbar), cụm logo ~180–210px nên
+  vừa cả 320px; header cao 80–84px (dưới `scroll-padding-top: 96px` — cao logo thêm thì đo
+  lại). `lg` chật nhất: `whitespace-nowrap` + đệm / khe hẹp ở mục menu. **Dưới `sm` nút
+  VI/EN nằm trong drawer**, không ở header. Logo EIU (bản rút gọn, cả header lẫn footer)
+  phải ≥ 100px ngang — guideline trang 5 (bản đầy đủ thì ≥ 150px).
+- **Popup thiết bị không còn link "Xem trang thiết bị của FabLab"** (người dùng yêu cầu).
+  Migration 027 xoá `equipment.source` / `sourceUrl` (chốt theo từng dòng "còn khoá", `rev`
+  +2); schema giữ hai khoá dạng tuỳ chọn cho bản lịch sử cũ; descriptor bỏ ô. `snapshot.json`
+  đã gỡ tay hai khoá (check:admin đọc snapshot). `modal.source` của khóa học là chuyện khác.
+- **Bảng mã màu gửi phòng truyền thông:** [docs/bang-ma-mau-website-fablab.xlsx](docs/bang-ma-mau-website-fablab.xlsx),
+  dựng bằng script openpyxl đọc HEX từ `@theme` (script ở scratchpad, ngoài git). CMYK /
+  Pantone CHỈ cho EIU Blue / Gold (guideline trang 12) — đừng điền mã in cho màu khác.
+  `steel` (#7d818a, 3,9:1) đang làm chữ chú thích cỡ nhỏ, dưới AA — có từ trước, chưa sửa.
+- Ảnh logo EIU import THẲNG trong [Logo.jsx](src/assets/icons/Logo.jsx), như `logo-mark`.
+- **Footer** mượn bố cục / kiểu của eiu.edu.vn (nền #133F68, Crimson 17px kem — màu ngày
+  thường, lễ hội thì đổi theo, xem "Sự kiện mùa"), nội dung vẫn của FabLab từ database.
+- **Thẻ section Thiết bị theo BA MÀU LOGO FabLab** (người dùng chọn, lượt QA 4): nền
+  `tint-blue` / `tint-red` / `tint-green` (index.css) PHA bằng `color-mix` từ `fablab-blue` /
+  `ember` / `leaf` (10 / 9 / 10% trên trắng → `#eaedf6` / `#fbebec` / `#e7f5ed` ngày thường),
+  icon cùng màu. Vì pha từ token nên lễ hội đổi nền cùng icon (trừ xanh lá — `leaf` cố định).
+  Đừng viết mã hex cố định vào ba token này.
+- **Thẻ thẳng hàng:** Facilities là lưới đều 2 cột dùng **subgrid** (`md:row-span-4
+  md:grid-rows-subgrid`): ảnh / tiêu đề / mô tả / hàng nút là hàng chung giữa hai ô. Thêm
+  phần tử con thứ năm vào thẻ thì tăng `row-span`. Thẻ khóa học: tiêu đề `min-h-[2lh]`,
+  mô tả `line-clamp-2-fixed` (giờ giữ chỗ đủ 2 dòng, không chỉ cắt). Đã đo bằng puppeteer
+  ở 6 bề rộng × 2 ngôn ngữ: lệch 0px.
 
 ## WAF của trường đứng trước trang (từ 2026-11-18)
 

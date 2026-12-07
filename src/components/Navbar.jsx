@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDownIcon, CloseIcon, MenuIcon } from '../assets/icons/Icons'
-import { Logo } from '../assets/icons/Logo'
+import { EiuLogo, Logo } from '../assets/icons/Logo'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { useLiveHref } from '../hooks/useLiveHref'
 import { useMediaQuery } from '../hooks/useMediaQuery'
@@ -13,9 +13,12 @@ import { ActionButton } from './ui/ActionButton'
 /**
  * Class dùng chung cho mọi mục cấp một, dù là link hay nút mở nhánh — viết một
  * chỗ để hai loại mục không lệch nhau khi ai đó chỉnh một cái mà quên cái kia.
+ *
+ * Chữ menu là Crimson Text 16px như eiu.edu.vn (góp ý QA 2026-12-07). Đậm 600 thay
+ * vì 400 của trang trường: chữ có chân nét mảnh, trắng trên pill xanh ở 400 bị mờ.
  */
 const NAV_ITEM =
-  'inline-flex items-center gap-1.5 rounded-pill px-4 py-2 text-body-sm font-medium cursor-pointer transition-colors duration-200 ease-[var(--ease-out-soft)]'
+  'inline-flex items-center gap-1.5 rounded-pill px-2.5 xl:px-4 py-2 font-serif text-[16px] font-semibold whitespace-nowrap cursor-pointer transition-colors duration-200 ease-[var(--ease-out-soft)]'
 const NAV_ITEM_ON = 'bg-signal text-on-signal'
 const NAV_ITEM_OFF = 'text-graphite hover:bg-wash hover:text-signal'
 
@@ -47,6 +50,39 @@ function LanguageToggle({ className = '' }) {
           </button>
         )
       })}
+    </div>
+  )
+}
+
+/**
+ * Cụm nhận diện đầu header: [logo EIU] │ [logo FabLab] — trường là đơn vị chủ quản nên
+ * đứng trước (người dùng chọn, 2026-12-07, theo góp ý QA "chưa thể hiện logo EIU").
+ *
+ * - Logo EIU mở eiu.edu.vn ở tab mới; logo FabLab về đầu trang như trước.
+ * - Hai logo cách nhau một vạch mảnh, mỗi bên ≥ 12px — vùng an toàn của guideline EIU là
+ *   chiều cao chữ "I" (~ 2/3 chiều cao ảnh, tức ~19–24px tính cả khoảng trắng đã cắt).
+ * - Logo EIU là đúng bản trên header eiu.edu.vn (chữ xanh), không bao giờ dưới 100px ngang
+ *   (cỡ tối thiểu trên màn hình): cao 32px là ~110px, 36px là ~124px.
+ * - Logo FabLab là ảnh NGUYÊN BẢN (mark trên, chữ dưới — xem `Logo`), cao 48 → 52px. Cụm
+ *   hai logo chỉ rộng ~180–210px nên vừa mọi bề rộng (đã đo 320 → 1440px, VI + EN),
+ *   không cần ẩn gì theo breakpoint.
+ * - Link FabLab KHÔNG đặt `aria-label`: `alt` của ảnh đã là tên link, kèm dòng phụ.
+ */
+function BrandLockup({ tagline, onNavigate }) {
+  return (
+    <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+      <a
+        href="https://eiu.edu.vn"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="shrink-0"
+      >
+        <EiuLogo className="h-8 sm:h-9" />
+      </a>
+      <span aria-hidden="true" className="h-8 w-px shrink-0 bg-ash sm:h-10" />
+      <a href="#top" onClick={onNavigate} className="shrink-0">
+        <Logo tagline={tagline} className="h-12 sm:h-[52px]" />
+      </a>
     </div>
   )
 }
@@ -131,7 +167,7 @@ function NavBranch({ link, open, activeSection, onToggle, onClose }) {
                     onClick={() => onClose()}
                     aria-current={childActive ? 'true' : undefined}
                     className={[
-                      'block rounded-pill px-4 py-2.5 text-body-sm font-medium whitespace-nowrap',
+                      'block rounded-pill px-4 py-2.5 font-serif text-[16px] font-semibold whitespace-nowrap',
                       'transition-colors duration-200 ease-[var(--ease-out-soft)]',
                       childActive ? NAV_ITEM_ON : NAV_ITEM_OFF,
                     ].join(' ')}
@@ -159,7 +195,7 @@ function DrawerBranch({ link, open, onToggle, onNavigate }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => onToggle(link.id)}
-        className="flex items-center justify-between rounded-pill px-5 py-3.5 text-heading-sm font-display font-bold text-ink cursor-pointer hover:bg-wash transition-colors"
+        className="flex items-center justify-between rounded-pill px-5 py-3.5 font-serif text-[21px] font-semibold text-ink cursor-pointer hover:bg-wash transition-colors"
       >
         {link.label}
         <ChevronDownIcon
@@ -177,7 +213,7 @@ function DrawerBranch({ link, open, onToggle, onNavigate }) {
               key={child.id}
               href={child.href}
               onClick={onNavigate}
-              className="rounded-pill px-5 py-3 text-subheading font-medium text-graphite hover:bg-wash hover:text-signal transition-colors"
+              className="rounded-pill px-5 py-3 font-serif text-[18px] font-semibold text-graphite hover:bg-wash hover:text-signal transition-colors"
             >
               {child.label}
             </a>
@@ -284,11 +320,10 @@ export function Navbar() {
     >
       {/* 320px tiếng Anh: logo (dòng phụ "Digital fabrication lab" dài hơn bản Việt) + VI/EN
           + nút menu từng vượt khung 2px → cả trang kéo ngang được. Khe 8px trên điện thoại,
-          và logo được co (`min-w-0`): chật thì dòng phụ xuống hàng thay vì đẩy tràn. */}
-      <nav ref={navRef} className="container-page flex items-center justify-between gap-2 py-4 sm:gap-6">
-        <a href="#top" className="min-w-0" aria-label="EIU FabLab">
-          <Logo tagline={t.nav.brandTagline} />
-        </a>
+          và cụm logo được co (`min-w-0`). Từ khi có thêm logo EIU (2026-12-07), dưới `sm`
+          nút VI/EN chuyển vào drawer — hai logo + VI/EN + nút menu không vừa 320px. */}
+      <nav ref={navRef} className="container-page flex items-center justify-between gap-2 py-4 sm:gap-6 lg:gap-3 xl:gap-6">
+        <BrandLockup tagline={t.nav.brandTagline} />
 
         {/* Link điều hướng — chỉ hiện từ breakpoint lg trở lên */}
         <ul className="hidden lg:flex items-center gap-1">
@@ -319,8 +354,12 @@ export function Navbar() {
           )}
         </ul>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <LanguageToggle />
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {/* Ẩn/hiện trên phần tử BỌC: gốc của LanguageToggle đã có `inline-flex`, utility
+              đó phát sinh sau `hidden` trong CSS nên sẽ thắng (xem ghi chú ngay dưới). */}
+          <span className="hidden sm:contents">
+            <LanguageToggle />
+          </span>
           {/* Ẩn/hiện đặt trên phần tử BỌC, không đặt lên Button: Button có sẵn
               display inline-flex trong class gốc, và utility đó phát sinh SAU utility
               ẩn trong CSS nên luôn thắng — nút từng hiện cả trên điện thoại, đẩy
@@ -353,8 +392,8 @@ export function Navbar() {
       >
         {drawerOpen && (
           <>
-            <div className="container-page flex items-center justify-between py-4">
-              <Logo tagline={t.nav.brandTagline} />
+            <div className="container-page flex items-center justify-between gap-2 py-4">
+              <BrandLockup tagline={t.nav.brandTagline} onNavigate={closeDrawer} />
               <button
                 type="button"
                 onClick={closeDrawer}
@@ -366,6 +405,11 @@ export function Navbar() {
             </div>
 
             <div className="container-page flex flex-col gap-2 pt-6 pb-10">
+              {/* Dưới `sm` header không còn chỗ cho VI/EN nên nó nằm ở đây; từ `sm` tới `lg`
+                  header đã có, không lặp lại. */}
+              <div className="mb-4 px-5 sm:hidden">
+                <LanguageToggle />
+              </div>
               {links.map((link) =>
                 link.children ? (
                   <DrawerBranch
@@ -380,7 +424,7 @@ export function Navbar() {
                     key={link.id}
                     href={link.href}
                     onClick={closeDrawer}
-                    className="rounded-pill px-5 py-3.5 text-heading-sm font-display font-bold text-ink hover:bg-wash transition-colors"
+                    className="rounded-pill px-5 py-3.5 font-serif text-[21px] font-semibold text-ink hover:bg-wash transition-colors"
                   >
                     {link.label}
                   </a>

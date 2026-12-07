@@ -21,9 +21,20 @@ const SIZES = {
   lg: 'px-5 py-2 text-body-sm md:text-body',
 }
 
-export function Pill({ tone = 'wash', size = 'md', className = '', children, ...props }) {
+export function Pill({
+  tone = 'wash',
+  size = 'md',
+  // `wrap`: chữ được xuống dòng thay vì nằm một dòng — cho nhãn dài ở màn hẹp (nhãn Hero
+  // "Trường Đại học Quốc tế Miền Đông" bằng Montserrat rộng ~306px, lố khung 320px). Là
+  // prop chứ không qua `className`, cùng lý do với `wrap` của Button.
+  wrap = false,
+  className = '',
+  children,
+  ...props
+}) {
   const classes = [
-    'inline-flex items-center gap-2 rounded-pill font-medium whitespace-nowrap',
+    'inline-flex items-center gap-2 rounded-pill font-medium',
+    wrap ? 'max-w-full' : 'whitespace-nowrap',
     SIZES[size] ?? SIZES.md,
     TONES[tone],
     className,

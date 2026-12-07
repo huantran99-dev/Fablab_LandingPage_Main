@@ -45,11 +45,14 @@ function seasonStatus(item) {
 }
 /** Màu mặc định của trang (`@theme` trong src/index.css) — chỉ để hiện mẫu khi ô màu trống. */
 export const DEFAULT_SEASON_COLORS = {
-  colorPrimary: '#1868db',
-  colorSurface: '#e9f2fe',
-  colorDark: '#123263',
-  colorAccent: '#ff613d',
+  // Màu EIU của trang ngày thường (`@theme` trong src/index.css).
+  colorPrimary: '#144069',
+  colorSurface: '#f5f0e8',
+  colorDark: '#0f3354',
+  colorAccent: '#d02028',
 }
+/** Footer ngày thường (`--color-eiu-blue` / `--color-eiu-cream`) — ô màu trống thì giữ. */
+export const DEFAULT_FOOTER_COLORS = { bg: '#133f68', text: '#ded1be' }
 const colorField = (key, label, help) => ({ key, label, type: 'color', optional: true, fallback: DEFAULT_SEASON_COLORS[key], help })
 
 /**
@@ -295,7 +298,12 @@ export const SECTIONS = [
       {
         title: 'Nhãn trợ năng',
         description: 'Trình đọc màn hình đọc các nhãn này; chúng không hiện ra trên trang.',
-        fields: [text('openMenu', 'Mở menu'), text('closeMenu', 'Đóng menu'), text('switchLanguage', 'Chuyển ngôn ngữ')],
+        fields: [
+          text('openMenu', 'Mở menu'),
+          text('closeMenu', 'Đóng menu'),
+          text('switchLanguage', 'Chuyển ngôn ngữ'),
+          text('backToTop', 'Nút về đầu trang (góc dưới-phải)'),
+        ],
       },
     ],
     lists: [
@@ -443,8 +451,6 @@ export const SECTIONS = [
           area('noSpecs', 'Câu khi máy chưa có thông số', { rows: 2 }),
           text('close', 'Nút đóng (trợ năng)'),
           area('imageAlt', 'Mô tả ảnh (alt)', { rows: 2, help: altHelp('{name}', 'tên máy') }),
-          text('source', 'Chữ của link trang gốc'),
-          text('sourceUrl', 'Link trang gốc', { help: 'Mỗi ngôn ngữ trỏ tới trang của ngôn ngữ đó.' }),
         ],
       },
     ],
@@ -1108,7 +1114,7 @@ export const SECTIONS = [
     icon: 'footer',
     description: 'Cột liên kết, liên hệ và mạng xã hội.',
     groups: [
-      { title: 'Chữ chung', fields: [area('description', 'Mô tả'), text('copyright', 'Dòng bản quyền')] },
+      { title: 'Chữ chung', fields: [text('copyright', 'Dòng bản quyền')] },
       {
         title: 'Liên hệ',
         fields: [
@@ -1216,10 +1222,10 @@ export const SECTIONS = [
           { key: 'popupId', label: 'Popup mở ra', type: 'select', options: metaPopupOptions, when: { ctaAction: ['popup'] } },
           text('ctaLabel', 'Chữ trên nút chính', { optional: true, help: 'Để trống khi không có nút chính.' }),
           { ...href, help: 'Chỉ dùng khi nút chính là "Mở đường dẫn".' },
-          colorField('colorPrimary', 'Màu chủ đạo', 'Nút, link, nhãn, mục menu đang chọn.'),
-          colorField('colorSurface', 'Màu nền nhạt', 'Nền pastel của nhãn và các thẻ.'),
-          colorField('colorDark', 'Màu khối tối', 'Khối kêu gọi cuối trang — chữ trên đó luôn trắng.'),
-          colorField('colorAccent', 'Màu phụ', 'Một số biểu tượng và điểm nhấn; cũng là một màu của pháo giấy.'),
+          colorField('colorPrimary', 'Màu chủ đạo', 'Nút, link, nhãn, mục menu đang chọn, biểu tượng trong thẻ.'),
+          colorField('colorSurface', 'Màu nền nhạt', 'Nền pastel của nhãn và các thẻ; cũng là màu chữ ở chân trang.'),
+          colorField('colorDark', 'Màu khối tối', 'Khối kêu gọi cuối trang và nền chân trang — chữ trên đó luôn sáng.'),
+          colorField('colorAccent', 'Màu phụ', 'Một số biểu tượng, chấm nhấn trước nhãn mục; cũng là một màu của pháo giấy.'),
           {
             key: 'motif',
             label: 'Họa tiết',

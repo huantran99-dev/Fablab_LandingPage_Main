@@ -14,13 +14,14 @@ export function FinalCTA() {
         {/* Bề mặt đảo màu — điểm nhấn tối duy nhất của trang, đặt ngay trước
             footer để đóng lại mạch đọc. */}
         <Reveal className="relative overflow-hidden rounded-card-sm md:rounded-card bg-navy px-6 py-16 text-center md:px-16 md:py-20">
-          {/* Vệt sáng trang trí */}
+          {/* Vệt sáng trang trí: xanh dương logo FabLab + vàng EIU. Không dùng `signal` —
+              signal giờ là xanh EIU, gần trùng nền navy nên vệt sáng biến mất. */}
           <span
-            className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-pill bg-signal/25 blur-3xl"
+            className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-pill bg-fablab-blue/45 blur-3xl"
             aria-hidden="true"
           />
           <span
-            className="pointer-events-none absolute -bottom-28 -left-20 size-72 rounded-pill bg-orchid/20 blur-3xl"
+            className="pointer-events-none absolute -bottom-28 -left-20 size-72 rounded-pill bg-gold/25 blur-3xl"
             aria-hidden="true"
           />
 

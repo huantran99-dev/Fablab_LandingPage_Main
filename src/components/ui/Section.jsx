@@ -57,6 +57,9 @@ export function SectionHeading({
     >
       {eyebrow && (
         <Pill tone={tone} size="lg">
+          {/* Chấm vàng EIU — điểm nhấn màu trường. Vàng chỉ ~3,4:1 trên nền sáng nên
+              dùng làm chấm trang trí, không bao giờ làm màu chữ. */}
+          <span aria-hidden="true" className="size-2 shrink-0 rounded-pill bg-gold" />
           {eyebrow}
         </Pill>
       )}

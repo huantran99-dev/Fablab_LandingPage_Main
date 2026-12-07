@@ -231,8 +231,11 @@ export const equipmentSchema = z.strictObject({
   noSpecs: text(300),
   close: text(40),
   imageAlt: text(200),
-  source: text(80),
-  sourceUrl: z.url({ protocol: /^https?$/, error: 'phai la duong dan https://...' }),
+  // Link "Xem trang thiết bị của FabLab" trong popup đã bỏ (2026-12-07, migration 027 xoá
+  // hai khoá khỏi database). Còn ở đây dạng TUỲ CHỌN chỉ để khôi phục bản lịch sử cũ — ghi
+  // lại không qua schema nhưng lượt lưu sau đó thì có — vẫn hợp lệ. Trang không đọc nữa.
+  source: text(80).optional(),
+  sourceUrl: z.url({ protocol: /^https?$/, error: 'phai la duong dan https://...' }).optional(),
   items: z
     .array(
       z.strictObject({
@@ -493,11 +496,15 @@ export const navSchema = z.strictObject({
   openMenu: text(40),
   closeMenu: text(40),
   switchLanguage: text(40),
+  // Nhãn nút về đầu trang (2026-12-07, migration 029). Tuỳ chọn: bản lịch sử cũ không có.
+  backToTop: text(40).optional(),
   links: z.array(navLink).min(1, 'menu phai co it nhat mot muc'),
 })
 
 export const footerSchema = z.strictObject({
-  description: text(400),
+  // Câu mô tả dưới logo đã bỏ khỏi trang (2026-12-07, migration 028 xoá khoá). Giữ dạng
+  // TUỲ CHỌN để khôi phục bản lịch sử cũ vẫn hợp lệ; dashboard không còn ô sửa.
+  description: text(400).optional(),
   copyright: text(200),
   columns: z.array(z.strictObject({ id: idSchema, title: text(60), links: z.array(link) })),
   contact: z.strictObject({ title: text(60), address: text(200), email: text(120), phone: text(60) }),
