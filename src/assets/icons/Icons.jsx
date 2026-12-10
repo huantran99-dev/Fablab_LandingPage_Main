@@ -1,5 +1,5 @@
 /**
- * Icon dùng chung: ba trụ cột, bốn nhóm thiết bị và các icon giao diện
+ * Icon dùng chung: ba trụ cột, các khu vực thiết bị và các icon giao diện
  * (mũi tên, hamburger, đóng). Cùng khung 24×24 và nét 1.6 như CourseIcons để
  * toàn trang nhất quán một ngôn ngữ đồ họa.
  */
@@ -76,7 +76,8 @@ const FACILITY_PATHS = {
       <path d="M2.5 20.5h19" />
     </>
   ),
-  cnc: (
+  // Khu xưởng (CNC, phay, tiện, cưa, cắt laser): giữ hình máy phay của ô "Máy CNC" cũ.
+  workshop: (
     <>
       <rect x="4" y="3" width="16" height="5.5" rx="1.5" />
       <path d="M12 8.5v3" />
@@ -84,12 +85,25 @@ const FACILITY_PATHS = {
       <rect x="2.5" y="17" width="19" height="4" rx="1.5" />
     </>
   ),
-  laser: (
+  study: (
     <>
-      <rect x="3.5" y="3" width="17" height="6" rx="1.8" />
-      <path d="M12 9v4.5" />
-      <path d="M8.8 20.5c1.1-3.2 2.1-5 3.2-6.6 1.1 1.6 2.1 3.4 3.2 6.6" />
-      <path d="M3.5 20.5h17" />
+      <path d="M12 6.5C10.3 5.2 7.6 4.6 3.5 4.8v13.4c4.1-.2 6.8.4 8.5 1.7 1.7-1.3 4.4-1.9 8.5-1.7V4.8c-4.1-.2-6.8.4-8.5 1.7z" />
+      <path d="M12 6.5v13.4" />
+    </>
+  ),
+  'stem-showcase': (
+    <>
+      <ellipse cx="12" cy="8.2" rx="6.5" ry="2.4" />
+      <ellipse cx="12" cy="8.2" rx="6.5" ry="2.4" transform="rotate(60 12 8.2)" />
+      <ellipse cx="12" cy="8.2" rx="6.5" ry="2.4" transform="rotate(-60 12 8.2)" />
+      <path d="M7.5 17.5h9l1.2 3H6.3z" />
+    </>
+  ),
+  'stem-classroom': (
+    <>
+      <rect x="3" y="3.5" width="18" height="11.5" rx="1.5" />
+      <path d="M7 8h7M7 11h4.5" />
+      <path d="M8 15l-2 5.5M16 15l2 5.5M12 15v5.5" />
     </>
   ),
   'electronics-lab': (

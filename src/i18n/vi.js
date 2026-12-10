@@ -29,7 +29,7 @@ export const vi = {
         id: 'fablab',
         label: 'FabLab',
         children: [
-          { id: 'facilities', label: 'Thiết bị', href: '#facilities' },
+          { id: 'facilities', label: 'Không gian FabLab', href: '#facilities-fablab' },
           { id: 'projects', label: 'Dự án', href: '#projects' },
           { id: 'competitions', label: 'Cuộc thi', href: '#competitions' },
         ],
@@ -38,6 +38,7 @@ export const vi = {
         id: 'stemlab',
         label: 'StemLab',
         children: [
+          { id: 'stemlab-space', label: 'Không gian STEM Lab', href: '#facilities-stemlab' },
           { id: 'courses-stem', label: 'Khóa học STEM', href: '#courses-stem' },
           {
             id: 'courses-experience',
@@ -645,21 +646,67 @@ export const vi = {
 
   facilities: {
     eyebrow: 'Thiết bị & Không gian',
-    title: 'Xưởng mở với công nghệ chế tạo số',
+    title: 'Không gian sáng tạo và học tập',
     description:
       'Toàn bộ thiết bị đều mở cho học viên và cộng đồng sử dụng, có kỹ thuật viên hướng dẫn trực tiếp.',
-    // `{title}` được thay bằng tên thiết bị lúc render.
+    // `{title}` được thay bằng tên khu vực lúc render.
     imageAlt: 'Ảnh chụp {title} tại xưởng EIU FabLab',
+    // Hai không gian (từ 2026-12-10, người dùng chia lại theo không gian thật thay vì theo
+    // loại máy). `id` dùng làm neo `#facilities-<id>` cho menu — không dịch.
+    groups: [
+      {
+        id: 'fablab',
+        title: 'FabLab',
+        description:
+          'Xưởng chế tạo số mở cho sinh viên, giảng viên và cộng đồng: từ học tập, nghiên cứu, thiết kế mạch đến gia công và in 3D.',
+      },
+      {
+        id: 'stemlab',
+        title: 'STEM Lab',
+        description: 'Không gian trưng bày và lớp học STEM dành cho học sinh các cấp.',
+      },
+    ],
+    // Ba khu chưa có ảnh thật (`study`, `electronics-lab`, `stem-classroom`): thẻ hiện khung
+    // giữ chỗ. Ảnh cũ của khu điện tử thực ra chụp khu trưng bày STEM → đã chuyển sang đó.
     items: [
       {
-        id: 'printer-3d',
-        title: 'Máy in 3D',
-        description:
-          'Hiện thực hóa mô hình từ bản thiết kế số chỉ trong vài giờ, với nhiều loại vật liệu khác nhau.',
+        id: 'study',
+        group: 'fablab',
+        title: 'Khu vực học tập và nghiên cứu',
+        description: 'Bàn làm việc chung để học tập, thảo luận nhóm và nghiên cứu dự án.',
       },
-      { id: 'cnc', title: 'Máy CNC', description: 'Phay và tiện chính xác trên gỗ, nhựa và kim loại.' },
-      { id: 'laser', title: 'Máy cắt laser', description: 'Cắt và khắc tinh xảo trên nhiều chất liệu tấm.' },
-      { id: 'electronics-lab', title: 'Khu điện tử', description: 'Trạm hàn, đo kiểm và thiết kế mạch in.' },
+      {
+        id: 'electronics-lab',
+        group: 'fablab',
+        title: 'Khu vực điện, điện tử',
+        description: 'Trạm hàn, đo kiểm và thiết kế mạch in.',
+      },
+      {
+        id: 'workshop',
+        group: 'fablab',
+        title: 'Khu vực xưởng',
+        description:
+          'Máy phay CNC, máy tiện, máy cưa lọng và máy cắt laser để gia công gỗ, nhựa, kim loại và vật liệu tấm.',
+      },
+      {
+        id: 'printer-3d',
+        group: 'fablab',
+        title: 'Khu vực in 3D và đồ án',
+        description:
+          'In và scan 3D, cùng không gian thực hiện đồ án từ bản thiết kế số đến mô hình hoàn chỉnh.',
+      },
+      {
+        id: 'stem-showcase',
+        group: 'stemlab',
+        title: 'Khu vực trưng bày STEM',
+        description: 'Trưng bày các bộ kit và mô hình STEM cho học sinh tham quan, khám phá.',
+      },
+      {
+        id: 'stem-classroom',
+        group: 'stemlab',
+        title: 'Khu vực lớp học STEM',
+        description: 'Nơi diễn ra các khóa học STEM và chương trình trải nghiệm STEM.',
+      },
     ],
   },
 
@@ -742,7 +789,7 @@ export const vi = {
       },
       {
         id: 'epilog-mini-helix-18',
-        facility: 'laser',
+        facility: 'workshop',
         name: 'Epilog Mini Helix 18',
         type: 'Máy cắt laser',
         specs: [
@@ -755,7 +802,7 @@ export const vi = {
       },
       {
         id: 'roland-srm-20',
-        facility: 'cnc',
+        facility: 'workshop',
         name: 'Roland SRM-20',
         type: 'Máy phay CNC',
         specs: [
@@ -765,7 +812,7 @@ export const vi = {
       },
       {
         id: 'proxxon-ff500',
-        facility: 'cnc',
+        facility: 'workshop',
         name: 'Proxxon FF500',
         type: 'Máy phay',
         specs: [
@@ -776,7 +823,7 @@ export const vi = {
       },
       {
         id: 'proxxon-pd400',
-        facility: 'cnc',
+        facility: 'workshop',
         name: 'Proxxon PD400',
         type: 'Máy tiện',
         specs: [
@@ -787,7 +834,7 @@ export const vi = {
       },
       {
         id: 'proxxon-ds460',
-        facility: 'cnc',
+        facility: 'workshop',
         name: 'Proxxon DS460',
         type: 'Máy cưa lọng',
         specs: [
@@ -818,6 +865,23 @@ export const vi = {
         specs: [],
       },
     ],
+  },
+
+  // Bộ ảnh từng khu vực (API 27): carousel 3D trong popup mở khi bấm thẻ khu ở section
+  // Thiết bị. Thứ tự carousel: ảnh chính của khu → các ảnh này → ảnh từng máy. Seed chỉ có
+  // ảnh khu máy cắt laser cho khu xưởng; ảnh khác admin tải qua dashboard.
+  facilityGallery: {
+    cta: 'Xem hình ảnh',
+    previous: 'Ảnh trước',
+    next: 'Ảnh tiếp theo',
+    goTo: 'Xem ảnh {n}',
+    counter: '{n} / {total}',
+    empty: 'Khu vực này đang cập nhật hình ảnh.',
+    specsShow: 'Xem thông số',
+    specsHide: 'Ẩn thông số',
+    close: 'Đóng',
+    photoAlt: 'Ảnh {title}',
+    items: [{ id: 'workshop-laser', facility: 'workshop', caption: 'Góc máy cắt laser' }],
   },
 
   // Dự án của FabLab. Nguồn: fablab.eiu.edu.vn/vi/du-an/. Trang gốc KHÔNG ghi trạng

@@ -129,12 +129,26 @@ export const HERO_IMAGE = { src: heroStemWorkshop, width: 1200, height: 900 }
  */
 export const LOGO_MARK = { src: logoMark, width: 94, height: 94 }
 
-/** Khớp với `facilities.items[].id` trong i18n. */
+/**
+ * Khớp với `facilities.items[].id` trong i18n. `lab-workbenches` chụp khu TRƯNG BÀY STEM
+ * (poster STEMLab, bộ kit trên bàn) — trước 2026-12-10 nó bị gắn nhầm cho khu điện tử. Ba
+ * khu chưa có ảnh thật (`study`, `electronics-lab`, `stem-classroom`) cố ý vắng: thẻ hiện
+ * khung giữ chỗ, admin tải ảnh qua dashboard. Ảnh khu laser cũ (`lab-laser-cutter.jpg`) giờ
+ * là một ảnh trong BỘ ẢNH của khu xưởng (`FACILITY_GALLERY_IMAGES`) — khu laser đã gộp vào xưởng.
+ */
 export const FACILITY_IMAGES = {
+  workshop: { src: labMachineShop, width: 760, height: 560 },
   'printer-3d': { src: lab3dPrinters, width: 1000, height: 600 },
-  cnc: { src: labMachineShop, width: 760, height: 560 },
-  laser: { src: labLaserCutter, width: 679, height: 500 },
-  'electronics-lab': { src: labWorkbenches, width: 1000, height: 600 }, // ~ ảnh xưởng chung
+  'stem-showcase': { src: labWorkbenches, width: 1000, height: 600 },
+}
+
+/**
+ * Khớp với `facilityGallery.items[].id` — bộ ảnh của từng khu, hiện trong carousel của popup
+ * khu vực (API 27). Bản seed chỉ có ảnh khu máy cắt laser (ảnh dọc) cho khu xưởng; các khu
+ * khác admin tải qua dashboard ("Ảnh khu vực").
+ */
+export const FACILITY_GALLERY_IMAGES = {
+  'workshop-laser': { src: labLaserCutter, width: 500, height: 679 },
 }
 
 /**

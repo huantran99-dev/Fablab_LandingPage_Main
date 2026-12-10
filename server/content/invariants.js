@@ -258,6 +258,28 @@ export function checkInvariants({ vi, en }, lookups, { imageMaps = null } = {}) 
         fail(`${lang} equipment.items[${device.id}]: facility '${device.facility}' khong co trong facilities.items -> may bien mat khoi trang`)
       }
     }
+    // Ảnh của bộ ảnh khu vực (API 27): cùng luật — ảnh trỏ khu lạ thì không carousel nào hiện.
+    for (const photo of dict.facilityGallery?.items ?? []) {
+      if (!facilityIds.has(photo.facility)) {
+        fail(`${lang} facilityGallery.items[${photo.id}]: facility '${photo.facility}' khong co trong facilities.items -> anh bien mat khoi trang`)
+      }
+    }
+  }
+
+  // --- 3b'. Ô thiết bị: `group` phải là một không gian có thật (từ API 26) ----------
+  //
+  // Vắng `groups` là bản cũ (lưới phẳng) — hợp lệ. Có `groups` thì ô thiếu `group` hay trỏ
+  // id lạ sẽ rơi vào không gian CUỐI (Facilities.jsx): vẫn thấy được, nhưng sai chỗ.
+
+  for (const [lang, dict] of Object.entries(dicts)) {
+    const groups = dict.facilities?.groups
+    if (!groups) continue
+    const groupIds = new Set(groups.map((group) => group.id))
+    for (const item of dict.facilities.items ?? []) {
+      if (!groupIds.has(item.group)) {
+        fail(`${lang} facilities.items[${item.id}]: group '${item.group}' khong co trong facilities.groups -> roi vao khong gian cuoi, sai cho`)
+      }
+    }
   }
 
   // --- 3c. Dự án: `status` (nếu có) phải là một khoá của `projects.statuses` ----
@@ -475,6 +497,8 @@ export function checkInvariants({ vi, en }, lookups, { imageMaps = null } = {}) 
     ['partners.items', vi.partners?.items, 'PARTNER_LOGOS', false],
     // Thiếu ảnh thì popup chỉ bỏ khung ảnh, phần thông số vẫn đủ — nên chỉ ghi chú.
     ['equipment.items', vi.equipment?.items, 'EQUIPMENT_IMAGES', false],
+    // Mục của bộ ảnh khu vực mà chưa gắn file thì carousel bỏ qua nó — mục đó vô dụng.
+    ['facilityGallery.items', vi.facilityGallery?.items, 'FACILITY_GALLERY_IMAGES', true],
     ['team.members', vi.team?.members, 'TEAM_IMAGES', false],
   ]
   for (const [label, items, mapName, card] of IMAGE_TARGETS) {

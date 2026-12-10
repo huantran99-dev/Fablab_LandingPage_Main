@@ -73,13 +73,15 @@ export function getLookups() {
 }
 
 /**
- * Tập neo mà trang THẬT SỰ dựng ra: neo viết cứng + hai họ neo suy từ dữ liệu.
- * Thêm nhóm khóa học hay khối hoạt động là neo tự có. `null` nếu không quét được.
+ * Tập neo mà trang THẬT SỰ dựng ra: neo viết cứng + ba họ neo suy từ dữ liệu.
+ * Thêm nhóm khóa học, khối hoạt động hay không gian thiết bị là neo tự có. `null` nếu
+ * không quét được.
  */
 export function renderedAnchors(dict, lookups) {
   if (!lookups.staticAnchors) return null
   const anchors = new Set(lookups.staticAnchors)
   for (const group of dict.activities?.groups ?? []) anchors.add(group.id)
   for (const group of dict.courses?.groups ?? []) anchors.add(`courses-${group.id}`)
+  for (const group of dict.facilities?.groups ?? []) anchors.add(`facilities-${group.id}`)
   return anchors
 }

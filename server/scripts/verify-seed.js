@@ -94,6 +94,7 @@ const byPath = new Map(attached.vi.map((entry) => [entry.path, entry.image]))
 const declared = [
   ['facilities', 'facilities.items', images.FACILITY_IMAGES],
   ['equipment', 'equipment.items', images.EQUIPMENT_IMAGES],
+  ['facilityGallery', 'facilityGallery.items', images.FACILITY_GALLERY_IMAGES],
   ['projects', 'projects.items', images.PROJECT_IMAGES],
   ['partners', 'partners.items', images.PARTNER_LOGOS],
 ]

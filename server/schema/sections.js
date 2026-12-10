@@ -213,7 +213,17 @@ export const facilitiesSchema = z.strictObject({
   title: text(120),
   description: text(400),
   imageAlt: text(200),
-  items: z.array(z.strictObject({ id: idSchema, title: text(80), description: text(400) })),
+  // Hai không gian FabLab | STEM Lab (từ API 26). Thứ tự trong mảng là thứ tự hiển thị; mỗi ô
+  // trỏ về không gian bằng `group` (trường dùng chung, như `courses.items[].group`). Cả hai
+  // TUỲ CHỌN: bản lịch sử cũ (lưới phẳng 4 ô theo loại máy) vẫn hợp lệ và vẫn vẽ được. Có
+  // `groups` thì mọi ô phải có `group` có thật — invariants kiểm.
+  groups: z
+    .array(z.strictObject({ id: idSchema, title: text(120), description: text(400) }))
+    .min(1, 'phai co it nhat mot khong gian')
+    .optional(),
+  items: z.array(
+    z.strictObject({ id: idSchema, group: idSchema.optional(), title: text(80), description: text(400) }),
+  ),
 })
 
 /**
@@ -247,6 +257,31 @@ export const equipmentSchema = z.strictObject({
       }),
     )
     .min(1, 'phai co it nhat mot thiet bi'),
+})
+
+/**
+ * Bộ ảnh của từng khu vực (từ API 27): carousel trong popup mở khi bấm thẻ khu ở section
+ * Thiết bị. Section RIÊNG chứ không nằm trong `facilities`, cùng lý do với `equipment`: mỗi
+ * section chỉ có một scope ảnh (`facilities.items` đã giữ scope `facility`), tách ra thì mỗi
+ * ảnh là một mục với binding riêng (scope `facility-photo`) và đường ghi dùng lại nguyên si.
+ *
+ * `facility` trỏ về `facilities.items[].id` — luật cắt ngang section, invariants kiểm.
+ * `items` ĐƯỢC rỗng: khu chưa có ảnh thì popup nói "đang cập nhật".
+ */
+export const facilityGallerySchema = z.strictObject({
+  cta: text(60),
+  previous: text(60),
+  next: text(60),
+  goTo: text(60),
+  counter: text(40),
+  empty: text(200),
+  specsShow: text(60),
+  specsHide: text(60),
+  close: text(40),
+  photoAlt: text(200),
+  items: z
+    .array(z.strictObject({ id: idSchema, facility: idSchema, caption: text(160).optional() }))
+    .max(120, 'toi da 120 anh'),
 })
 
 /**
@@ -717,6 +752,7 @@ export const SECTION_SCHEMAS = {
   stats: statsSchema,
   facilities: facilitiesSchema,
   equipment: equipmentSchema,
+  facilityGallery: facilityGallerySchema,
   projects: projectsSchema,
   pillars: pillarsSchema,
   courses: coursesSchema,

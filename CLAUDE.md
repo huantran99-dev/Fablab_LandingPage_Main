@@ -260,9 +260,10 @@ chỉ gom các mục con.
 |---|---|---|---|
 | Về chúng tôi | 1 | `#about` | `<Section id="about">` |
 | Sự kiện | 1 | `#events` | suy từ `activities.groups[].id` |
-| Thiết bị | 2 (FabLab) | `#facilities` | `<Section id="facilities">` |
+| Không gian FabLab | 2 (FabLab) | `#facilities-fablab` | suy từ `` `facilities-${group.id}` `` |
 | Dự án | 2 (FabLab) | `#projects` | `<Section id="projects">` |
 | Cuộc thi | 2 (FabLab) | `#competitions` | suy từ `activities.groups[].id` |
+| Không gian STEM Lab | 2 (StemLab) | `#facilities-stemlab` | suy từ `` `facilities-${group.id}` `` |
 | Khóa học STEM | 2 (StemLab) | `#courses-stem` | suy từ `` `courses-${group.id}` `` |
 | Khóa học trải nghiệm | 2 (StemLab) | `#courses-experience` | như trên |
 
@@ -270,13 +271,13 @@ chỉ gom các mục con.
 "Cuộc thi" — đây là lựa chọn của người dùng, không phải sơ suất. Hai mục cùng trỏ
 vào một section nhưng khác khối, và menu không cần phản chiếu cấu trúc trang.
 
-Bốn neo **được dựng riêng cho menu này** và đều suy từ dữ liệu i18n, không
-viết cứng — thêm nhóm khóa học hay khối hoạt động thì neo tự có. Nhưng `nav.links`
+Sáu neo **được dựng riêng cho menu này** và đều suy từ dữ liệu i18n, không
+viết cứng — thêm nhóm khóa học, khối hoạt động hay không gian thiết bị thì neo tự có. Nhưng `nav.links`
 là dữ liệu, không tự cập nhật: **thêm nhóm mà muốn nó lên menu thì phải tự thêm
 một mục con**.
 
-`Section` của Courses (`#courses`) và Activities (`#activities`) vẫn còn và footer
-vẫn trỏ vào — đừng xoá.
+`Section` của Courses (`#courses`), Activities (`#activities`) và Facilities (`#facilities`)
+vẫn còn và footer / nút Hero "Tham quan FabLab" vẫn trỏ vào — đừng xoá.
 
 **Đừng chép tay danh sách id vào Navbar.** `sectionIds` làm phẳng qua `children`
 của `nav.links` SAU KHI đã lọc link chết (`liveNavLinks` — khối đang tắt); đây là lần thứ hai chỗ này gây lỗi (lần trước là hardcode
@@ -762,10 +763,92 @@ hai cột `[1.15fr_1fr]`, dưới đó xếp dọc. Dải ảnh nhỏ bên dư�
   chuyển động đúng; không lỗi console. Nút tròn bông tuyết đè góc dưới-trái trong ảnh chụp
   điện thoại là nút tắt hạt rơi của sự kiện mùa (cố định), không thuộc section này.
 
-## Popup thông số thiết bị
+## Thiết bị: hai không gian FabLab | STEM Lab (từ 2026-12-10, API 26)
 
-Bốn ô của section Thiết bị giữ nguyên; trong mỗi ô có một hàng nút tên máy, bấm vào
-mở [EquipmentModal.jsx](src/components/EquipmentModal.jsx). Dữ liệu là **section riêng
+Người dùng chia section Thiết bị theo KHÔNG GIAN thật thay vì theo loại máy. Đã chốt: hai
+khối xếp dọc như section Khóa học; menu thêm link; khu chưa có ảnh thì để trống, tải sau.
+
+| Không gian | Khu vực (`id`) | Ảnh | Máy |
+|---|---|---|---|
+| `fablab` | `study` · `electronics-lab` · `workshop` · `printer-3d` | — · — · machine-shop · 3d-printers | điện tử · CNC/Proxxon/Epilog · in + scan 3D |
+| `stemlab` | `stem-showcase` · `stem-classroom` | workbenches · — | — |
+
+- **Dữ liệu theo mẫu nhóm khóa học**: `facilities.groups[]` (thứ tự = thứ tự hiển thị) +
+  `items[].group` (trường dùng chung — `group` vốn đã có trong `SHARED_FIELDS` / `SKIP_KEYS`).
+  Cả hai TUỲ CHỌN ở schema: khôi phục bản lịch sử trước API 26 thì trang vẽ lại lưới phẳng
+  (tên ô h3). Có `groups` thì `group` lạ là lỗi (invariants 3b'); component cho nó rơi vào
+  không gian CUỐI, không biến mất.
+- **Bậc heading: h2 → h3 (không gian) → h4 (khu vực).** Mỗi không gian là
+  `<div id="facilities-<id>">`; neo khai ở `renderedAnchors` (máy chủ) và `sectionAnchors`
+  (trang) — tắt section thì hai link menu tự ẩn.
+- **Ảnh `lab-workbenches` chụp khu TRƯNG BÀY STEM** (poster STEMLab, bộ kit) — trước đó gắn
+  nhầm cho khu điện tử. Ba khu `study`, `electronics-lab`, `stem-classroom` CHƯA có ảnh thật:
+  thẻ vẽ khung GIỮ CHỖ cùng chiều cao với icon lớn, để hàng ảnh của subgrid luôn có mặt và
+  hai ô cạnh nhau thẳng hàng (đã đo: lệch 0px ở 320/390/768/1280, VI + EN). Có ảnh thì admin
+  tải qua dashboard. **Đừng lấp bằng ảnh của khu khác.** `lab-laser-cutter.jpg` còn trong
+  thư mục nhưng không gắn đâu (khu laser gộp vào xưởng).
+- Icon mới ở `FACILITY_PATHS`: `study`, `workshop` (hình máy phay của ô `cnc` cũ),
+  `stem-showcase`, `stem-classroom`. Bỏ `cnc` / `laser`.
+- Dashboard: list "Không gian" (id khoá → neo) + ô chọn "Không gian" trên từng khu
+  (`groupOptions`, dùng chung với nhóm khóa học). Thêm không gian KHÔNG tự lên menu.
+- **Migration 032** (sinh bằng máy từ vi.js / en.js, script ở scratchpad): facilities thay
+  `items` + thêm `groups`, đổi tiêu đề chỉ khi còn nguyên văn — chốt "chưa có `groups` VÀ chỉ
+  có đúng 4 ô cũ" (admin đã thêm ô thì bỏ qua, sửa tay); equipment `cnc`/`laser` → `workshop`;
+  nav đổi "Thiết bị" → "Không gian FabLab" `#facilities-fablab` (chỉ khi còn nguyên nhãn +
+  href) và chèn "Không gian STEM Lab" đầu nhánh StemLab; binding `electronics-lab` →
+  `stem-showcase`, `cnc` → `workshop` (`laser` mồ côi có chủ đích). `rev`: facilities +1,
+  equipment +1, nav +2 mỗi ngôn ngữ. Đã thử trên bản sao database thật: đúng trạng thái,
+  chạy lại không đổi `rev`, invariants + schema sạch, `check:admin` / `check:snapshot` đạt,
+  seed mới + `verify:seed` → `identical`; ghi thử: đổi không gian → 200, `group` lạ hay VI/EN
+  lệch → 422.
+- **Tiêu đề section là "Không gian sáng tạo và học tập" / "A space to create and learn"**
+  (người dùng đổi ngay sau khi 032 đã vào database thật với tiêu đề "Hai không gian sáng tạo:
+  FabLab và STEM Lab"). Migration 033 đổi tiêu đề đó (chốt "còn nguyên văn của 032", `rev` +1
+  mỗi ngôn ngữ); 032 đã sinh lại với tiêu đề mới cho database chưa chạy nó.
+- **`npm run snapshot` áp migration mới vào database thật ngay** (qua `getDb()`). Người dùng có
+  thể tự chạy nó giữa lúc agent đang thử trên bản sao — trước khi chép đè `snapshot.json` từ
+  bản sao lưu, kiểm bảng `migration` của `data/fablab.db` xem đã có gì.
+
+### Thẻ bấm được → popup carousel 3D (từ 2026-12-10, API 27)
+
+Người dùng bỏ hàng nút tên máy trên thẻ; **bấm cả thẻ** mở popup khu vực
+([FacilityModal.jsx](src/components/FacilityModal.jsx)) có carousel **coverflow**
+([Coverflow.jsx](src/components/Coverflow.jsx)). Đã chốt: ảnh = ảnh khu + bộ ảnh admin tải
+cho từng khu + ảnh từng máy; thông số máy GIỮ, mở bằng nút "Xem thông số" dưới slide máy.
+
+- **Bộ ảnh là section riêng `facilityGallery`** (dashboard "Ảnh khu vực"), mỗi ảnh một mục
+  `{ id, facility, caption? }`, scope binding `facility-photo` — cùng lý do tách `equipment`:
+  `bySection` chỉ cho MỘT scope ảnh mỗi section và `facilities.items` đã giữ scope `facility`.
+  Nhãn popup (`cta`, `previous`, `next`, `goTo`, `counter`, `empty`, `specsShow/Hide`, `close`,
+  `photoAlt`) cũng ở đó; vắng section thì Facilities mượn nhãn `equipment` / `projects`.
+  `facility` lạ là lỗi (invariants 3b) → xoá khu còn ảnh trỏ tới bị chặn.
+- Thứ tự slide (`slidesFor` trong Facilities.jsx): ảnh khu → ảnh tải lên (bỏ mục chưa có file)
+  → MỌI máy của khu (máy chưa có ảnh thành slide chữ, để thông số vẫn xem được). 0 slide → câu
+  `empty`. Seed có một ảnh: `workshop-laser` = `lab-laser-cutter.jpg` (ảnh DỌC).
+- Cả thẻ bấm được bằng nút "Xem hình ảnh" ở hàng thứ tư của subgrid + lớp `after:absolute
+  after:inset-0` (mẫu CourseCard; nút KHÔNG được tự `relative`). Hover nhấc thẻ dựa vào rule
+  transition của reveal (bẫy 2) — đừng khai utility transition trên `article`.
+- Coverflow: mọi slide luôn mount, vị trí ghi bằng `style` theo `d = i − current` (bẫy 4 — đổi
+  kiểu phần tử theo vị trí là mất transition). Slide bên bấm được nên chỉ `aria-hidden`, KHÔNG
+  `inert` (`inert` chặn luôn cú bấm). Ảnh luôn `contain` (ảnh khu có dọc lẫn ngang) trên nền
+  chính ảnh đó phóng to + mờ; ảnh máy nền trắng có viền. Bộ não `useSlideshow`, không tự chạy.
+  Dưới `sm` ẩn hàng chấm (7 chấm kẹp giữa hai nút tròn gãy hai dòng ở 320–390px). `key={area.id}`
+  để mở khu khác thì về slide đầu; chú thích `key` theo slide nên đổi slide là bảng thông số thu lại.
+- `equipment.listLabel` không còn hiện; `openLabel` chỉ là nhãn dự phòng của nút thẻ. Giữ trong
+  schema (bỏ phải thêm migration xoá khoá).
+- **Migration 034** chèn section theo từng ngôn ngữ (chốt như 004 / 006), ảnh qua
+  `npm run seed:images` (scope mới chưa có ảnh → điền). Đã thử trên bản sao database thật: `rev`
+  +2, chạy lại không đổi; thêm ảnh → 200, `facility` lạ / VI-EN lệch / xoá khu còn ảnh → 422;
+  seed mới + `verify:seed` → `identical`. Puppeteer 320/390/768/1280 × VI/EN: bấm giữa TIÊU ĐỀ
+  thẻ mở đúng khu, Xưởng 7 slide, nút → / phím → / bấm slide bên / vuốt chạm đều chuyển, bảng
+  thông số mở, Lớp học STEM hiện câu `empty`, Esc đóng + focus về nút của thẻ, thẻ thẳng hàng,
+  không tràn ngang, không lỗi console. Đã áp vào database thật (rev nội dung 371).
+
+## Thông số thiết bị
+
+Từ API 27 không còn popup riêng / hàng nút tên máy: ảnh máy là slide cuối của carousel trong
+popup khu vực, bảng thông số là [EquipmentSpecs.jsx](src/components/EquipmentSpecs.jsx) mở dưới
+slide (xem mục trên). Dữ liệu là **section riêng
 `equipment`** chứ không nằm trong `facilities`: ảnh đi qua bảng `binding`, mà
 `SECTION_IMAGES` chỉ cho **một scope ảnh trên một section**. Tách ra thì đường ghi, lịch
 sử, ảnh và dashboard dùng lại nguyên si.
