@@ -47,9 +47,9 @@ export const vi = {
         ],
       },
       // Đứng riêng ở cấp một chứ không nằm trong FabLab: đây là mục hay được tìm
-      // nhất nên không nên giấu sau một lần bấm. Vẫn trỏ tới khối "Sự kiện & hội
-      // thảo" trong section Hoạt động.
-      { id: 'events', label: 'Sự kiện', href: '#events' },
+      // nhất nên không nên giấu sau một lần bấm. Vẫn trỏ tới khối "Tin tức và sự
+      // kiện" trong section Hoạt động.
+      { id: 'events', label: 'Tin tức và sự kiện', href: '#events' },
     ],
     // Nút trên thanh menu (tối đa 2). Hành động do admin chọn — xem buttonSchema.
     buttons: [{ id: 'register', label: 'Đăng ký ngay', style: 'primary', action: 'register' }],
@@ -968,7 +968,7 @@ export const vi = {
       },
       {
         id: 'events',
-        title: 'Sự kiện & hội thảo',
+        title: 'Tin tức và sự kiện',
         description:
           'Workshop kỹ thuật cho sinh viên, workshop thủ công DIY và buổi hướng dẫn sử dụng FabLab trong năm 2026.',
         kinds: ['seminar', 'workshop', 'partnership'],
@@ -1144,6 +1144,8 @@ export const vi = {
       'Kỹ sư, chuyên viên STEM và giảng viên trực tiếp đứng lớp, vận hành thiết bị và đồng hành cùng bạn trong từng dự án.',
     // `{name}` được thay bằng tên thành viên lúc render.
     photoAlt: 'Ảnh chân dung {name}',
+    previous: 'Xem thành viên trước',
+    next: 'Xem thành viên tiếp theo',
 
     /**
      * Tên và chức danh lấy NGUYÊN VĂN từ trang "Về chúng tôi" trên Google Sites
@@ -1380,12 +1382,13 @@ export const vi = {
       title: 'Liên hệ',
       address: 'Đại học Quốc tế Miền Đông, Thành phố mới Bình Dương, Việt Nam',
       email: 'fablab@eiu.edu.vn',
-      phone: '(0274) 222 0176',
+      phone: 'Hotline: 0945 728 800 | 0274 222 1191',
     },
     social: {
       title: 'Kết nối',
       items: [
-        { id: 'facebook', label: 'Facebook', href: '#' },
+        { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/EIUfablab' },
+        { id: 'zalo', label: 'Zalo', href: 'https://zalo.me/0941844226' },
         { id: 'youtube', label: 'YouTube', href: '#' },
         { id: 'website', label: 'Website EIU', href: '#' },
       ],

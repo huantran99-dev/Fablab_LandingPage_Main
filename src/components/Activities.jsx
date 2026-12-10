@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { ArrowLeftIcon, ArrowRightIcon, ClockIcon, MapPinIcon, PauseIcon, PlayIcon, TicketIcon } from '../assets/icons/Icons'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import { useSlideshow } from '../hooks/useSlideshow'
 import { useT } from '../i18n/context'
 import { eventRegisterLabel } from '../lib/activities'
@@ -86,27 +87,34 @@ function groupActivities(groups, items) {
   return buckets
 }
 
+/** Khe giữa hai thẻ trong hàng (px) — dùng cả cho bề rộng thẻ lẫn quãng trượt. */
+const CARD_GAP = 24
+
 /**
- * Một khối hoạt động dạng carousel truyền thống (khối không bật `videoBanner` — Sự kiện):
- * thẻ trắng ảnh trái / chữ phải, hai nút ← → hai bên (điện thoại: hai bên hàng chấm),
- * chấm tròn bên dưới, tự chạy.
+ * Một khối hoạt động dạng carousel NHIỀU THẺ (khối không bật `videoBanner` — Tin tức và sự
+ * kiện): mỗi lúc thấy 3 thẻ ở `lg`, 2 ở `md`, 1 trên điện thoại (người dùng yêu cầu
+ * 2026-12-10, thay bản một thẻ ảnh trái / chữ phải). Mỗi lượt trượt MỘT thẻ, nên số vị trí
+ * là `tổng − số thẻ thấy + 1`: hết vị trí cuối thì quay về đầu, không có ô trống cuối hàng.
  *
- * Chấm đang chọn là BỘ ĐẾM GIỜ (`SlideProgress variant="dots"`): viên dài tô dần, đầy là
- * sang slide. Dừng khi rê chuột vào thẻ (`pauseOnHover` — thẻ nhỏ, rê vào là chủ ý đọc),
- * khi focus bàn phím, khi ra khỏi khung nhìn, hoặc khi bấm nút ⏸. Giảm chuyển động: không
- * tự chạy, xem `useSlideshow`.
+ * Chấm đang chọn là BỘ ĐẾM GIỜ (`SlideProgress variant="dots"`), một chấm cho mỗi VỊ TRÍ.
+ * Dừng khi rê chuột vào hàng thẻ (`pauseOnHover`), khi focus bàn phím, khi ra khỏi khung
+ * nhìn, hoặc khi bấm nút ⏸. Giảm chuyển động: không tự chạy, xem `useSlideshow`.
  *
- * Các slide chồng cùng một ô grid và hoà vào nhau bằng opacity: thẻ cao bằng slide cao
- * nhất nên không nhảy chiều cao khi chuyển. Poster `object-contain` trên nền pastel —
- * nguồn trộn poster dọc với ảnh chụp ngang, `object-cover` sẽ cắt mất tiêu đề poster
- * hoặc mặt người.
+ * Trượt bằng `transform` trên track luôn mount (không dính bẫy 4). Các thẻ cùng hàng cao
+ * bằng nhau (flex `stretch`), nút đăng ký dồn đáy thẻ. Poster `object-contain` trên nền
+ * pastel — nguồn trộn poster dọc với ảnh chụp ngang, `object-cover` sẽ cắt mất tiêu đề
+ * poster hoặc mặt người. Thẻ nằm ngoài khung: `inert` + `aria-hidden`.
  */
 function ActivityCarousel({ group, items, from }) {
   const t = useT()
   const { openEventRegister } = useRegister()
   const labels = t.activities
   const total = items.length
-  const show = useSlideshow(total, { pauseOnHover: true })
+  const isLg = useMediaQuery('(min-width: 1024px)')
+  const isMd = useMediaQuery('(min-width: 768px)')
+  const perView = Math.min(total, isLg ? 3 : isMd ? 2 : 1) || 1
+  const positions = Math.max(1, total - perView + 1)
+  const show = useSlideshow(positions, { pauseOnHover: true })
   const { current, cycle, go, goTo, autoplay, playing, running, playState, regionProps } = show
 
   // Khối rỗng thì không dựng carousel.
@@ -115,7 +123,10 @@ function ActivityCarousel({ group, items, from }) {
   // Thiếu nhãn (bản lịch sử cũ, database chưa áp migration 010) thì rơi về tiêu đề
   // section — vẫn đọc được, trang không sập.
   const label = (key) => labels[key] ?? labels.title
-  const multiple = total > 1
+  const multiple = positions > 1
+  // Bề rộng một thẻ và quãng trượt mỗi bước: `100%` là bề rộng track (= khung nhìn).
+  const cardBasis = `calc((100% - ${(perView - 1) * CARD_GAP}px) / ${perView})`
+  const offset = `calc(${-current} * (100% + ${CARD_GAP}px) / ${perView})`
 
   const previous = (
     <RoundButton label={label('previous')} onClick={() => go(-1)}>
@@ -146,71 +157,81 @@ function ActivityCarousel({ group, items, from }) {
           role="region"
           aria-roledescription="carousel"
           aria-label={group.title}
-          className="grid min-w-0 flex-1 touch-pan-y select-none overflow-hidden rounded-card-sm border border-ash/60 bg-white outline-none focus-visible:ring-2 focus-visible:ring-signal md:rounded-card"
+          className="min-w-0 flex-1 touch-pan-y select-none overflow-hidden rounded-card-sm outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-4"
         >
-          {items.map((item, index) => {
-            const active = index === current
-            const registerLabel = eventRegisterLabel(t, item)
-            return (
-              <article
-                key={item.id}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${index + 1} / ${total}`}
-                aria-hidden={active ? undefined : true}
-                inert={!active}
-                className={[
-                  'col-start-1 row-start-1 grid transition-opacity duration-700 ease-[var(--ease-out-soft)] md:grid-cols-2',
-                  active ? 'z-10 opacity-100' : 'opacity-0',
-                ].join(' ')}
-              >
-                <div className="flex items-center justify-center bg-wash p-6 md:p-8">
-                  {item.image && (
-                    <img
-                      src={item.image.url}
-                      width={item.image.width}
-                      height={item.image.height}
-                      alt={labels.imageAlt.replace('{title}', item.title)}
-                      loading="lazy"
-                      decoding="async"
-                      draggable={false}
-                      className="max-h-[280px] w-auto rounded-image-sm object-contain md:max-h-[340px]"
-                    />
-                  )}
-                </div>
-
-                <div className="flex flex-col justify-center gap-4 p-6 md:p-10">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {/* `kind` lạ vẫn hiện được nhãn: rơi về sắc mặc định và lấy chính
-                        `kind` làm chữ, thay vì một nhãn trống không đọc được. */}
-                    <Pill tone={KIND_TONES[item.kind] ?? 'outline'}>{labels.kinds[item.kind] ?? item.kind}</Pill>
-                    {item.date && <Pill tone="outline">{item.date}</Pill>}
+          <div
+            className="flex transition-transform duration-700 ease-[var(--ease-out-soft)] motion-reduce:transition-none"
+            style={{ gap: CARD_GAP, transform: `translateX(${offset})` }}
+          >
+            {items.map((item, index) => {
+              const visible = index >= current && index < current + perView
+              const registerLabel = eventRegisterLabel(t, item)
+              return (
+                <article
+                  key={item.id}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} / ${total}`}
+                  aria-hidden={visible ? undefined : true}
+                  inert={!visible}
+                  className="flex shrink-0 flex-col overflow-hidden rounded-card-sm border border-ash/60 bg-white"
+                  style={{ flexBasis: cardBasis }}
+                >
+                  <div className="flex h-[220px] items-center justify-center bg-wash p-4 sm:h-[240px]">
+                    {item.image && (
+                      <img
+                        src={item.image.url}
+                        width={item.image.width}
+                        height={item.image.height}
+                        alt={labels.imageAlt.replace('{title}', item.title)}
+                        loading="lazy"
+                        decoding="async"
+                        draggable={false}
+                        className="max-h-full w-auto max-w-full rounded-image-sm object-contain"
+                      />
+                    )}
                   </div>
-                  <h4 className="text-heading-sm md:text-heading-lg text-ink">{item.title}</h4>
-                  <p className="text-body-sm text-graphite">{item.description}</p>
-                  <EventFacts item={item} labels={labels} />
-                  {/* Nút đăng ký theo loại ("Đăng ký Workshop / hội thảo"): mở form sự kiện,
-                      chọn sẵn hoạt động này. Không vẽ khi loại không có nhãn (lễ hợp tác) hoặc
-                      admin bật "Đóng đăng ký" — luật ở eventRegisterLabel. `wrap`: cột chữ ở
-                      màn 320px chỉ ~240px. */}
-                  {registerLabel && (
-                    <Button
-                      type="button"
-                      wrap
-                      className="mt-2 self-start"
-                      aria-haspopup="dialog"
-                      onClick={() => {
-                        track('cta_click', 'events')
-                        openEventRegister(item.id, 'events')
-                      }}
-                    >
-                      {registerLabel}
-                    </Button>
-                  )}
-                </div>
-              </article>
-            )
-          })}
+
+                  <div className="flex flex-1 flex-col gap-3 p-5 md:p-6">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {/* `kind` lạ vẫn hiện được nhãn: rơi về sắc mặc định và lấy chính
+                          `kind` làm chữ, thay vì một nhãn trống không đọc được. */}
+                      <Pill tone={KIND_TONES[item.kind] ?? 'outline'}>{labels.kinds[item.kind] ?? item.kind}</Pill>
+                      {item.date && <Pill tone="outline">{item.date}</Pill>}
+                    </div>
+                    {/* Giữ chỗ đủ 2 dòng: tiêu đề 1 dòng không kéo mô tả lên cao hơn thẻ bên cạnh. */}
+                    <h4 className="min-h-[2lh] text-heading-sm text-ink">{item.title}</h4>
+                    {/* Mô tả ĐẦY ĐỦ, không cắt: mục không có trang chi tiết nào khác để đọc tiếp. */}
+                    <p className="text-body-sm text-graphite">{item.description}</p>
+                    {/* Giờ · địa điểm · chi phí + nút dồn ĐÁY thẻ (`mt-auto`): mọi thẻ cao bằng
+                        thẻ cao nhất của cả khối, nên chỗ trống dồn lên trên khối này và thông
+                        tin các thẻ cùng hàng thẳng nhau. */}
+                    <div className="mt-auto flex flex-col gap-4 pt-2">
+                      <EventFacts item={item} labels={labels} />
+                      {/* Nút đăng ký theo loại ("Đăng ký Workshop / hội thảo"): mở form sự kiện,
+                          chọn sẵn hoạt động này. Không vẽ khi loại không có nhãn (lễ hợp tác) hoặc
+                          admin bật "Đóng đăng ký" — luật ở eventRegisterLabel. `wrap`: thẻ ở 320px
+                          chỉ ~250px. */}
+                      {registerLabel && (
+                        <Button
+                          type="button"
+                          wrap
+                          className="self-start"
+                          aria-haspopup="dialog"
+                          onClick={() => {
+                            track('cta_click', 'events')
+                            openEventRegister(item.id, 'events')
+                          }}
+                        >
+                          {registerLabel}
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
         </div>
 
         {multiple && <div className="hidden md:block">{next}</div>}
@@ -219,17 +240,17 @@ function ActivityCarousel({ group, items, from }) {
       {/* Đọc slide mới khi người dùng tự chuyển; đang tự chạy thì im (mẫu carousel
           của WAI-ARIA) — đọc mỗi 6,5 giây là quấy rầy. */}
       <p className="sr-only" aria-live={running ? 'off' : 'polite'}>
-        {current + 1} / {total} — {items[current].title}
+        {current + 1} / {positions} — {items[current].title}
       </p>
 
       {/* Điện thoại: hàng chấm riêng một dòng, bên dưới là ← ⏸ → (chen chung một hàng thì
           11 chấm gãy thành 2–3 dòng ở 320–390px). Từ md: chấm + nút dừng chung một hàng,
-          mũi tên đã đứng hai bên thẻ. */}
+          mũi tên đã đứng hai bên hàng thẻ. Một chấm cho mỗi VỊ TRÍ, không phải mỗi thẻ. */}
       {multiple && (
         <Reveal className="mt-6 flex flex-col items-center gap-4 md:flex-row md:justify-center">
           <SlideProgress
             variant="dots"
-            items={items}
+            items={items.slice(0, positions)}
             current={current}
             cycle={cycle}
             autoplay={autoplay}

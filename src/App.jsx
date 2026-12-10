@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from 'react'
 import { ActionProvider } from './components/actions/ActionProvider'
 import { Activities } from './components/Activities'
 import { BackToTop } from './components/BackToTop'
+import { SocialFloat } from './components/SocialFloat'
 import { ContentSyncBar } from './components/ContentSyncBar'
 import { Courses } from './components/Courses'
 import { CustomPopup } from './components/CustomPopup'
@@ -95,6 +96,8 @@ export default function App() {
           {/* Hạt rơi + nút tắt của sự kiện mùa. Sau Footer: nút tắt là điểm dừng Tab CUỐI,
               không chen lên trước menu. */}
           <SeasonEffects />
+          {/* Nút Facebook / Zalo nổi ở góc phải, ngay trên nút về đầu trang. */}
+          <SocialFloat />
           {/* Nút về đầu trang (góc dưới-phải) — đối xứng với nút tắt hạt rơi ở góc dưới-trái. */}
           <BackToTop />
           {/* Thứ tự bốn dialog dưới đây có chủ đích: dialog nào có nút mở dialog khác phải đứng

@@ -27,6 +27,23 @@ const HEADING = 'font-serif text-[17px] font-semibold text-white'
 const CONTACT_LINK =
   'inline-flex items-center gap-2 whitespace-nowrap transition-colors duration-200 hover:text-eiu-cream focus-visible:outline-eiu-cream'
 
+/** Một số điện thoại trong chuỗi: chữ dẫn tuỳ chọn ("Hotline:") + số. */
+const PHONE_NUMBER = /^(.*?)([+(]?\d[\d\s().-]*\d)\s*$/
+
+/**
+ * Tách ô điện thoại thành từng số để MỖI số một link `tel:` (từ 2026-12-10 ô ghi "Hotline:
+ * 0945 728 800 | 0274 222 1191" — một link cho cả chuỗi thì quay ra số ghép 21 chữ số).
+ * Ngăn cách bằng `|`; chữ đứng trước số đầu tiên ("Hotline:") giữ làm chữ thường. Đoạn không
+ * đọc ra số thì giữ nguyên làm chữ. `\s` của JS khớp cả U+00A0 mà tieLastWords chèn vào.
+ */
+function phoneParts(value) {
+  return value.split('|').map((segment) => {
+    const match = segment.trim().match(PHONE_NUMBER)
+    if (!match) return { prefix: segment.trim(), number: null }
+    return { prefix: match[1].trim(), number: match[2].trim() }
+  })
+}
+
 export function Footer() {
   const t = useT()
   const year = new Date().getFullYear()
@@ -92,7 +109,11 @@ export function Footer() {
               <ul className="flex flex-col gap-2.5">
                 {social.items.map((item) => (
                   <li key={item.id}>
-                    <a href={item.href} className={LINK}>
+                    <a
+                      href={item.href}
+                      className={LINK}
+                      {...(/^https?:/.test(item.href) && { target: '_blank', rel: 'noopener noreferrer' })}
+                    >
                       {item.label}
                     </a>
                   </li>
@@ -106,8 +127,12 @@ export function Footer() {
             DÀN HÀNG NGANG (người dùng yêu cầu 2026-12-07), mỗi mục một icon kem; màn hẹp
             thì tự xuống dòng. Bản quyền chỉ lên cùng hàng từ `xl` — liên hệ ~750px cộng bản
             quyền ~300px không vừa màn nhỏ hơn. Tiêu đề "Liên hệ" vẫn có cho screen reader,
-            nhưng không vẽ — trang trường cũng không vẽ. */}
-        <div className="mt-14 flex flex-col gap-6 border-t border-white/15 pt-8 xl:flex-row xl:items-center xl:justify-between">
+            nhưng không vẽ — trang trường cũng không vẽ.
+
+            `pr-14`: chừa cột cho hai nút nổi Facebook / Zalo (SocialFloat, `right-4`, rộng 44px,
+            đứng trên nút về đầu trang). Cuộn hết trang thì cột nút nằm ngang đúng hàng này —
+            không chừa thì nút đè dòng bản quyền (đã đo ở 320–1280px). */}
+        <div className="mt-14 flex flex-col gap-6 border-t border-white/15 pt-8 pr-14 xl:flex-row xl:items-center xl:justify-between">
           <div>
             <h3 className="sr-only">{contact.title}</h3>
             <address className="flex flex-wrap items-center gap-x-7 gap-y-2.5 font-serif text-[16px] text-white not-italic">
@@ -115,10 +140,24 @@ export function Footer() {
                 <MapPinIcon size={18} className="mt-0.5 shrink-0 text-eiu-cream" />
                 {contact.address}
               </span>
-              <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`} className={CONTACT_LINK}>
+              <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
                 <PhoneIcon size={18} className="shrink-0 text-eiu-cream" />
-                {contact.phone}
-              </a>
+                {phoneParts(contact.phone).map((part, index) => (
+                  <span key={index} className="inline-flex items-center gap-2 whitespace-nowrap">
+                    {index > 0 && (
+                      <span aria-hidden="true" className="text-white/50">
+                        |
+                      </span>
+                    )}
+                    {part.prefix && <span>{part.prefix}</span>}
+                    {part.number && (
+                      <a href={`tel:${part.number.replace(/[^\d+]/g, '')}`} className={CONTACT_LINK}>
+                        {part.number}
+                      </a>
+                    )}
+                  </span>
+                ))}
+              </span>
               <a href={`mailto:${contact.email}`} className={CONTACT_LINK}>
                 <MailIcon size={18} className="shrink-0 text-eiu-cream" />
                 {contact.email}

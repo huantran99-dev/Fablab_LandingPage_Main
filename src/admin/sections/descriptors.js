@@ -872,12 +872,17 @@ export const SECTIONS = [
     toggleable: true,
     label: 'Đội ngũ',
     icon: 'team',
-    description: 'Thẻ giám đốc và hai dải thành viên chạy ngang.',
+    description: 'Thẻ giám đốc và hai dải thành viên chạy ngang — lướt được, rê chuột vào thẻ hiện popup.',
     notes: [
       'Người thật: chỉ dùng ảnh của chính người đó. Không có ảnh thì để trống — trang hiện chữ cái đầu. Gán nhầm ảnh là bịa danh tính.',
     ],
     groups: [
       { title: 'Chữ chung', fields: [eyebrow, title, description, text('photoAlt', 'Mô tả ảnh (alt)', { help: altHelp('{name}', 'họ tên') })] },
+      {
+        title: 'Nhãn trợ năng',
+        description: 'Trình đọc màn hình đọc các nhãn này cho hai nút ← → dưới dải thành viên.',
+        fields: [text('previous', 'Nút lùi'), text('next', 'Nút tiến')],
+      },
     ],
     lists: [
       {
@@ -1141,6 +1146,8 @@ export const SECTIONS = [
       {
         path: 'social.items',
         title: 'Kênh mạng xã hội',
+        description:
+          'Kênh có mã "facebook" hoặc "zalo" còn hiện thành nút tròn nổi ở góc phải trang (trừ khi đường dẫn là #). Zalo: https://zalo.me/<số điện thoại>.',
         itemName: 'kênh',
         titleField: 'label',
         columns: [{ label: 'Đường dẫn', value: (item) => item.href }],
