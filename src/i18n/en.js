@@ -48,8 +48,8 @@ export const en = {
       },
       // Promoted out of the FabLab branch to the top level: it is the most
       // sought-after entry, so it should not sit behind an extra click. Still
-      // targets the "Events & seminars" block inside the Activities section.
-      { id: 'events', label: 'Events', href: '#events' },
+      // targets the "News & events" block inside the Activities section.
+      { id: 'events', label: 'News & events', href: '#events' },
     ],
     // Nút trên thanh menu (tối đa 2). Hành động do admin chọn — xem buttonSchema.
     buttons: [{ id: 'register', label: 'Enroll now', style: 'primary', action: 'register' }],
@@ -959,7 +959,7 @@ export const en = {
       },
       {
         id: 'events',
-        title: 'Events & seminars',
+        title: 'News & events',
         description:
           'Technical workshops for students, hands-on DIY craft workshops and FabLab orientation sessions in 2026.',
         kinds: ['seminar', 'workshop', 'partnership'],
@@ -1133,6 +1133,8 @@ export const en = {
       'Engineers, STEM specialists and instructors who teach the classes, run the machines and stay with you through every project.',
     // `{name}` is replaced with the member name at render time.
     photoAlt: 'Portrait of {name}',
+    previous: 'Previous team members',
+    next: 'Next team members',
 
     /**
      * Names and titles taken VERBATIM from FabLab's own "Về chúng tôi" page on
@@ -1353,12 +1355,13 @@ export const en = {
       title: 'Contact',
       address: 'Eastern International University, Binh Duong New City, Vietnam',
       email: 'fablab@eiu.edu.vn',
-      phone: '(0274) 222 0176',
+      phone: 'Hotline: 0945 728 800 | 0274 222 1191',
     },
     social: {
       title: 'Connect',
       items: [
-        { id: 'facebook', label: 'Facebook', href: '#' },
+        { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/EIUfablab' },
+        { id: 'zalo', label: 'Zalo', href: 'https://zalo.me/0941844226' },
         { id: 'youtube', label: 'YouTube', href: '#' },
         { id: 'website', label: 'EIU website', href: '#' },
       ],

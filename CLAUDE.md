@@ -323,11 +323,9 @@ cùng cắt dải quan sát `[88px, 45vh]`, và lấy `entries[0]` sẽ làm lin
 
 ## Marquee: hai chỗ dùng, hai bài học
 
-Dải đối tác ([Partners.jsx](src/components/Partners.jsx)) và đội ngũ
-([Team.jsx](src/components/Team.jsx)) dùng chung `marquee-track`. Team chạy **hai
-hàng ngược chiều nhau** — chiều ngược đặt bằng `animation-direction` inline, không
-cần thêm keyframe (rule tắt chuyển động nhắm `animation-name` nên vẫn hiệu lực với
-cả hai chiều).
+Dải đối tác ([Partners.jsx](src/components/Partners.jsx)) dùng `marquee-track` (CSS thuần).
+**Dải đội ngũ KHÔNG còn dùng marquee CSS từ 2026-12-10** — xem "Đội ngũ lướt được + popup"
+bên dưới; bài học khoảng cách trên từng mục vẫn áp cho nó.
 
 **Khoảng cách giữa các mục phải nằm TRÊN TỪNG MỤC, không được dùng `gap` trên
 track.** Track có N mục cộng một `<span>` chứa N bản sao. Với `gap: g`, track có N
@@ -343,9 +341,35 @@ dung biến mất với đúng nhóm người dùng cần được phục vụ t
 Đặt `overflow: hidden` cả hai trục chứ không chỉ `overflow-x`: một trục `hidden` mà
 trục kia `visible` thì CSS tự nâng trục kia thành `auto` và sinh thanh cuộn dọc.
 
-Cả Team lẫn Partners đều bọc track bằng `marquee-viewport` (Partners được thêm ngày
-2026-10-28 — trước đó nó còn `overflow-hidden` và mất logo khi giảm chuyển động). Thêm
-dải chạy thứ ba thì dùng đúng utility đó, đừng tự đặt `overflow-hidden`.
+Partners bọc track bằng `marquee-viewport` (thêm ngày 2026-10-28 — trước đó nó còn
+`overflow-hidden` và mất logo khi giảm chuyển động). Thêm dải chạy CSS thứ hai thì dùng
+đúng utility đó, đừng tự đặt `overflow-hidden`.
+
+### Đội ngũ lướt được + popup (từ 2026-12-10, API 25)
+
+Người dùng muốn lướt trái / phải dải đội ngũ và rê chuột vào thẻ thì hiện popup; đã chọn
+"vẫn tự chạy + lướt được" và popup "ảnh lớn + thông tin hiện có" (không thêm ô giới thiệu).
+
+- **Dải là khung `overflow-x: auto` THẬT**, tự trôi bằng `scrollLeft` mỗi khung hình
+  ([useAutoScroll](src/hooks/useAutoScroll.js)) — vuốt, touchpad, phím là cuộn gốc của trình
+  duyệt; chuột kéo được (nghe `pointermove` ở `window`, KHÔNG pointer capture, để cú bấm vẫn
+  rơi đúng thẻ; kéo xong nuốt click). Vị trí cộng dồn ở `pos` số thực: `scrollLeft` bị làm
+  tròn, cộng trên số đã tròn thì giật. Gói vòng về `[0, nửa bề rộng)`; dải chiều ngược bắt
+  đầu ở giữa. Dừng khi rê chuột, kéo, focus bàn phím, popup mở, ra khỏi khung nhìn, và
+  1,8 giây sau mỗi lần người xem tự cuộn. Giảm chuyển động: không tự trôi, vẫn cuộn tay.
+- **Thẻ là `<button>`**: rê chuột (trễ 120ms mở / 160ms đóng — đủ đưa chuột lên popup, WCAG
+  1.4.13), focus bàn phím, hoặc chạm. Esc đóng; chạm ra ngoài đóng. Bản sao thứ hai
+  `aria-hidden` + `tabIndex=-1` (KHÔNG `inert`: `inert` chặn luôn hover).
+- **Popup vẽ qua portal vào `<body>`, `position: fixed`** — khung cuộn cắt mọi thứ tràn ra,
+  và `Reveal` bọc ngoài có `transform` (bẫy khung chứa của con `fixed`, như drawer navbar).
+  Vị trí ghi thẳng `style` trong vòng rAF, ưu tiên phía trên thẻ, sát navbar thì lật xuống.
+  `aria-hidden`: chỉ nhắc lại chữ đã có trên thẻ.
+- Nút ← → (cuộn cả hai hàng đúng một thẻ) đọc nhãn `team.previous` / `team.next` — schema
+  TUỲ CHỌN, thiếu thì không vẽ nút. Nhãn đã qua `tieLastWords`: bài thử tìm bằng
+  `/thành\s+viên\s+trước/`.
+- Bài thử puppeteer: rê vào hàng thẻ nằm SÁT MÉP DƯỚI màn hình thì popup tự đóng — reveal
+  (`once: false`) đang trượt hàng đó ±56px nên thẻ rời khỏi con trỏ. Đúng hành vi; cuộn hàng
+  vào giữa màn hình rồi mới thử. Chụp popup dùng `captureBeyondViewport: false`.
 
 ## Marquee đối tác
 
@@ -963,10 +987,17 @@ kết luận "tự chạy hỏng", kiểm luôn Windows có tắt hiệu ứng c
 
 **Carousel Sự kiện (từ 2026-10-23, thay banner ảnh nền navy):**
 
+- **Từ 2026-12-10 khối tên "Tin tức và sự kiện" và hiện NHIỀU THẺ một hàng**: 3 ở `lg`, 2 ở
+  `md`, 1 dưới đó (`useMediaQuery`), mỗi lượt trượt một thẻ → `useSlideshow` nhận số VỊ TRÍ
+  (`tổng − số thẻ thấy + 1`), một chấm mỗi vị trí. Track `flex` trượt bằng `transform`
+  (`calc(-i * (100% + khe) / số thẻ)`), thẻ ngoài khung `inert`. Mọi thẻ cao bằng thẻ cao
+  nhất của CẢ khối (flex stretch) — mô tả cố ý KHÔNG cắt (không có trang chi tiết để đọc
+  tiếp), khối giờ · địa điểm · chi phí + nút dồn đáy thẻ (`mt-auto`), tiêu đề giữ chỗ 2 dòng.
+  Bản một thẻ ảnh trái / chữ phải bên dưới đây là lịch sử.
 - Người dùng muốn "kiểu truyền thống": thẻ trắng (dựng lại theo bản trước commit 5eb524a),
   ← → hai bên thẻ từ `md`. Ẩn/hiện mũi tên đặt trên DIV bọc, không truyền vào `RoundButton`.
-- Các slide chồng cùng một ô grid và hoà vào nhau bằng opacity: thẻ cao bằng slide cao nhất,
-  không nhảy chiều cao. Poster vẫn `object-contain` trên nền `wash`.
+- (Bản một thẻ) Các slide chồng cùng một ô grid và hoà vào nhau bằng opacity. Poster vẫn
+  `object-contain` trên nền `wash`.
 - **Chấm đang chọn là bộ đếm giờ** (viên dài tô dần `signal`). Điện thoại: hàng chấm RIÊNG
   một dòng, ← ⏸ → ở dòng dưới — chen chung một hàng thì 11 chấm gãy 2–3 dòng ở 320–390px.
 - ⚠️ **Giảm chuyển động bật giữa chừng → slide nhấp nháy.** Rule ở `@layer base` ép mọi
@@ -1593,6 +1624,11 @@ Bộ phận kiểm tra chất lượng của trường góp 6 ý. Bảng token v
   chung một hàng `flex-wrap`, mỗi mục một icon kem (`MapPinIcon` / `PhoneIcon` / `MailIcon`).
   Bản quyền chỉ lên cùng hàng từ `xl` (liên hệ ~750px + bản quyền ~300px). Đã đo: một dòng ở
   1024px trở lên; 320px thì ba dòng, 390px thì điện thoại + email chung dòng.
+- **Ô điện thoại là "Hotline: 0945 728 800 | 0274 222 1191"** (từ 2026-12-10, migration 030
+  — cùng file đổi tên khối / mục menu "Tin tức và sự kiện" và thêm nhãn ← → của Đội ngũ, chốt
+  "còn nguyên văn cũ" / "chưa có khoá", `rev` +2 mỗi section). `phoneParts` ở Footer tách theo
+  `|`, mỗi số một link `tel:`, chữ trước số ("Hotline:") là chữ thường. Cùng chuỗi đó còn
+  được điền vào `{phone}` của câu lỗi form ("Vui lòng gọi {phone}").
 - **Nút về đầu trang** ([BackToTop.jsx](src/components/BackToTop.jsx), góc dưới-phải, đối
   xứng nút tắt hạt rơi ở góc dưới-trái, cùng kiểu nền trắng mờ + viền, không shadow): hiện khi
   cuộn quá một màn hình (lúc ẩn là `inert`); bấm thì cuộn về đầu (giảm chuyển động thì nhảy
@@ -1600,6 +1636,17 @@ Bộ phận kiểm tra chất lượng của trường góp 6 ý. Bảng token v
   được. Nhãn `nav.backToTop` (migration 029, chốt "chưa có khoá", `rev` +2; schema tuỳ chọn);
   vắng nhãn thì không vẽ nút. **Footer `pb-20`** để chừa chỗ hai nút nổi: `pb-10` cũ thì cuộn
   hết trang nút che đuôi dòng bản quyền ở 1280px.
+- **Nút Facebook / Zalo nổi góc phải** (từ 2026-12-10, [SocialFloat.jsx](src/components/SocialFloat.jsx)):
+  hai nút tròn `right-4 bottom-[4.5rem]` — ngay TRÊN nút về đầu trang, vị trí cố định (không
+  nhảy khi nút kia hiện / ẩn). **Không có khoá nội dung riêng**: đọc `footer.social.items`
+  (cùng danh sách với cột "Kết nối"), chỉ kênh có id trong `CHANNELS` (`facebook`, `zalo`) và
+  `href` khác `#`. Thêm kênh nổi = thêm id + icon vào `CHANNELS`. Màu thương hiệu (#1877f2 /
+  #0068ff) cố định, KHÔNG đổi theo lễ hội; viền trắng để tách nền footer. Zalo là
+  `https://zalo.me/<số>` (`hrefSchema` chỉ nhận https / mailto / tel / neo) — vào database qua
+  migration 031 (nối vào CUỐI `social.items`, chốt "chưa có id zalo", `rev` +2). Hàng liên hệ
+  cuối footer có **`pr-14`** chừa cột cho hai nút: thiếu thì cuộn hết trang nút đè dòng bản
+  quyền ở mọi bề rộng (đo bằng rect của từng NÚT CHỮ, không phải rect khối `<p>` — khối rộng
+  hết hàng nên luôn "chạm").
 - **Font:** Montserrat toàn trang; Crimson Text (`font-serif`) cho menu 16px và footer. Montserrat rộng hơn Inter: sàn `display-lg` hạ 40 → 34px vì "the Community"
   (hai chữ nối U+00A0) lố khung 320px; nhãn Hero dùng `Pill wrap` (prop mới, như `wrap`
   của Button). Thêm chữ dài không ngắt được ở đầu trang thì đo lại 320px.

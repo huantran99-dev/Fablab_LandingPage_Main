@@ -26,14 +26,14 @@
             "workshop",
             "partnership"
           ],
-          "title": "Events & seminars"
+          "title": "News & events"
         }
       ],
       "imageAlt": "Photo from {title}",
       "items": [
         {
           "date": "6 Jun 2026",
-          "description": "A drone soccer tournament hosted by EIU FabLab. Official matches run from 07:00 to 12:00 in room 101, building B3, Eastern International University.",
+          "description": "EIU FabLab organizes the Drone Soccer Championship, providing an exciting technology playground that inspires a passion for STEM while fostering creative thinking and teamwork skills among young learners.",
           "id": "drone-soccer",
           "image": {
             "height": 640,
@@ -2008,7 +2008,7 @@
       "contact": {
         "address": "81 Nam Ky Khoi Nghia Street, Binh Duong Ward, Ho Chi Minh City",
         "email": "fablab@eiu.edu.vn",
-        "phone": "(0274) 222 0176",
+        "phone": "Hotline: 0945 728 800 | 0274 222 1191",
         "title": "Contact"
       },
       "copyright": "FabLab EIU. Proudly serving the community.",
@@ -2021,13 +2021,13 @@
           },
           {
             "href": "#",
-            "id": "youtube",
-            "label": "YouTube"
-          },
-          {
-            "href": "#",
             "id": "website",
             "label": "EIU website"
+          },
+          {
+            "href": "https://zalo.me/0941844226",
+            "id": "zalo",
+            "label": "Zalo"
           }
         ],
         "title": "Connect"
@@ -2215,7 +2215,7 @@
         {
           "href": "#events",
           "id": "events",
-          "label": "Events"
+          "label": "News & events"
         }
       ],
       "openMenu": "Open menu",
@@ -2591,7 +2591,6 @@
           "colorSurface": "#eef7f0",
           "ctaAction": "link",
           "ctaLabel": "See projects",
-          "enabled": true,
           "end": "2026-12-26",
           "fall": true,
           "href": "#projects",
@@ -2603,7 +2602,6 @@
           },
           "motif": "snow",
           "name": "Christmas",
-          "now": true,
           "popup": true,
           "start": "2026-12-15",
           "title": "Merry Christmas"
@@ -2871,7 +2869,9 @@
           "role": "Student Assistant"
         }
       ],
+      "next": "Next team members",
       "photoAlt": "Portrait of {name}",
+      "previous": "Previous team members",
       "title": "Our Team"
     },
     "testimonials": {
@@ -2903,8 +2903,8 @@
       "title": "What learners say about FabLab EIU"
     }
   },
-  "rev": 326,
-  "updatedAt": "2026-11-11T04:17:32.395Z",
+  "rev": 356,
+  "updatedAt": "2026-12-10T03:41:32.609Z",
   "vi": {
     "activities": {
       "closeDetails": "Đóng",
@@ -2932,14 +2932,14 @@
             "workshop",
             "partnership"
           ],
-          "title": "Sự kiện & hội thảo"
+          "title": "Tin tức và sự kiện"
         }
       ],
       "imageAlt": "Ảnh của {title}",
       "items": [
         {
           "date": "6/6/2026",
-          "description": "Giải đấu bóng đá bằng drone do EIU FabLab tổ chức. Thi đấu chính thức từ 07:00 đến 12:00 tại phòng 101, toà B3 — Đại học Quốc tế Miền Đông.",
+          "description": "EIU FabLab tổ chức Giải đấu Drone Soccer, mang đến sân chơi công nghệ hấp dẫn, khơi dậy đam mê STEM và phát triển tư duy sáng tạo, kỹ năng đồng đội cho thế hệ trẻ.",
           "id": "drone-soccer",
           "image": {
             "height": 640,
@@ -5081,7 +5081,7 @@
       "contact": {
         "address": "81 Nam Kỳ Khởi Nghĩa, phường Bình Dương, TP Hồ Chí Minh",
         "email": "fablab@eiu.edu.vn",
-        "phone": "(0274) 222 0176",
+        "phone": "Hotline: 0945 728 800 | 0274 222 1191",
         "title": "Liên hệ"
       },
       "copyright": "EIU FabLab. Tự hào phục vụ cộng đồng.",
@@ -5094,13 +5094,13 @@
           },
           {
             "href": "#",
-            "id": "youtube",
-            "label": "YouTube"
-          },
-          {
-            "href": "#",
             "id": "website",
             "label": "Website EIU"
+          },
+          {
+            "href": "https://zalo.me/0941844226",
+            "id": "zalo",
+            "label": "Zalo"
           }
         ],
         "title": "Kết nối"
@@ -5288,7 +5288,7 @@
         {
           "href": "#events",
           "id": "events",
-          "label": "Sự kiện"
+          "label": "Tin tức và sự kiện"
         }
       ],
       "openMenu": "Mở menu",
@@ -5664,7 +5664,6 @@
           "colorSurface": "#eef7f0",
           "ctaAction": "link",
           "ctaLabel": "Xem dự án",
-          "enabled": true,
           "end": "2026-12-26",
           "fall": true,
           "href": "#projects",
@@ -5676,7 +5675,6 @@
           },
           "motif": "snow",
           "name": "Giáng sinh",
-          "now": true,
           "popup": true,
           "start": "2026-12-15",
           "title": "Giáng sinh an lành"
@@ -5944,7 +5942,9 @@
           "role": "Sinh viên cộng tác"
         }
       ],
+      "next": "Xem thành viên tiếp theo",
       "photoAlt": "Ảnh chân dung {name}",
+      "previous": "Xem thành viên trước",
       "title": "Đội ngũ của chúng tôi"
     },
     "testimonials": {

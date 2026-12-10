@@ -359,6 +359,10 @@ export const teamSchema = z.strictObject({
   title: text(120),
   description: text(400),
   photoAlt: text(200),
+  // Nhãn trợ năng của nút ← → dưới hai dải (API 25, migration 030). Tuỳ chọn: bản lịch sử
+  // cũ không có vẫn hợp lệ — thiếu thì trang không vẽ hai nút, dải vẫn vuốt / kéo được.
+  previous: text(80).optional(),
+  next: text(80).optional(),
   members: z
     .array(
       z.strictObject({

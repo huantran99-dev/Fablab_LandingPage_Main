@@ -258,3 +258,33 @@ export function QuoteIcon({ className = '', size = 40 }) {
     </svg>
   )
 }
+
+/* --- Mạng xã hội (nút nổi góc phải, SocialFloat.jsx) -------------------- */
+// Tô đặc, không nét: hai mark này đứng trắng trên nền màu thương hiệu.
+export function FacebookIcon({ className = '', size = 22 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M13.6 21.5v-7.9h2.7l.4-3.1h-3.1V8.5c0-.9.3-1.5 1.6-1.5h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.6v3.1h2.7v7.9z" />
+    </svg>
+  )
+}
+
+// Chữ "Zalo" trắng đậm — kiểu nút Zalo quen thuộc trên web Việt. Chữ vẽ bằng font của trang
+// (Montserrat), nên khung 24 vừa đúng bốn ký tự ở cỡ 8.6.
+export function ZaloIcon({ className = '', size = 30 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <text
+        x="12"
+        y="15.2"
+        textAnchor="middle"
+        fontSize="8.6"
+        fontWeight="800"
+        letterSpacing="-0.2"
+        fontFamily="inherit"
+      >
+        Zalo
+      </text>
+    </svg>
+  )
+}

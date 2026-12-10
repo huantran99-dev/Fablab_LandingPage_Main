@@ -211,7 +211,7 @@ Không cần đăng nhập. Trang công khai chỉ gọi `GET /api/content`.
 Máy chủ còn sống không, đang ở bản nội dung nào, phiên bản API nào.
 
 ```json
-{"ok":true,"rev":326,"updatedAt":"2026-11-11T04:10:00.618Z","api":24}
+{"ok":true,"rev":326,"updatedAt":"2026-11-11T04:10:00.618Z","api":25}
 ```
 
 | Trường | Ý nghĩa |
@@ -722,10 +722,14 @@ vòng xoay 3D *(từ API 8)* · `statuses`: record `id → chữ(40)` (nhãn tr�
 ### team *(có ảnh — thiếu thì hiện chữ cái đầu)*
 
 `eyebrow` chữ(80) · `title` chữ(120) · `description` chữ(400) · `photoAlt` chữ(200) ·
+`previous`, `next` chữ(80), tuỳ chọn *(từ API 25)* ·
 `members[]` (≥ 1): `{ id, name: chữ(120), role: chữ(120), education: chữ(160), lead?: true }`
 
 - `lead`: chỉ `true` hoặc **vắng hẳn** (gửi `false` là `422`). **Đúng một** người có `lead`.
 - `name` giống hệt nhau giữa VI và EN.
+- `previous` / `next`: nhãn đọc của hai nút ← → dưới dải thành viên. Vắng thì trang không
+  vẽ hai nút (dải vẫn vuốt / kéo được). Database đã seed nhận qua migration
+  `030_news_team_hotline.sql`.
 
 ### testimonials
 
@@ -777,7 +781,7 @@ Thành viên qua [015_register_member_content.sql](../server/db/migrations/015_r
 | `copyright` | chữ(200) |
 | `columns[]` | `{ id, title: chữ(60), links: [{ id, label: chữ(80), href }] }` |
 | `contact` | `{ title: chữ(60), address: chữ(200), email: chữ(120), phone: chữ(60) }` |
-| `social` | `{ title: chữ(60), items: [{ id, label: chữ(80), href }] }` |
+| `social` | `{ title: chữ(60), items: [{ id, label: chữ(80), href }] }` — mục id `facebook` / `zalo` (href khác `#`) còn hiện thành nút nổi góc phải trang; Zalo thêm ở migration 031 |
 
 ### seasonal *(từ API 13 — có ảnh popup và ảnh trang trí; họa tiết từ API 14)*
 

@@ -258,7 +258,10 @@ chia làm **hai khối riêng**, mỗi khối một carousel độc lập:
 | Khối | Neo | Số mục |
 |---|---|---|
 | Cuộc thi | `#competitions` | 3 |
-| Sự kiện & hội thảo | `#events` | 11 |
+| Tin tức và sự kiện | `#events` | 11 |
+
+Khối Tin tức và sự kiện hiện **3 thẻ trên một hàng** (2 ở tablet, 1 trên điện thoại),
+mỗi lượt trượt một thẻ.
 
 Mười hai mục lấy nguyên từ trang "Sự kiện" của trường; hai cuộc thi 2026
 (EIU Drone Soccer Championship và EIU MCR 2026) lấy từ **poster chính thức do
@@ -307,9 +310,15 @@ component lọc theo cờ chứ không viết cứng `id`, nên bàn giao vai tr
 cờ sang người khác. Thẻ riêng cố ý **không trôi**: một người mà cứ trôi qua trôi
 lại thì mất luôn ý nghĩa "tách riêng".
 
-Mười bốn người còn lại chạy thành **hai hàng marquee ngược chiều nhau** (7 sang
-trái, 7 sang phải), dùng lại đúng cơ chế của dải đối tác: track lặp danh sách hai
-lần rồi trượt `-50%` nên vòng lặp không có mối nối. Rê chuột vào thì dừng để đọc kịp.
+Mười bốn người còn lại chạy thành **hai hàng tự trôi ngược chiều nhau** (7 sang
+trái, 7 sang phải) mà người xem **lướt được** (từ 2026-12-10): vuốt trên điện thoại,
+kéo bằng chuột, cuộn ngang bằng touchpad, hoặc bấm hai nút ← → bên dưới. Danh sách
+vẫn lặp hai lần nên vòng lặp không có mối nối, nhưng dải là một khung cuộn thật do
+[useAutoScroll](src/hooks/useAutoScroll.js) đẩy, không còn là marquee CSS.
+
+**Rê chuột vào một thẻ hiện popup** của người đó: ảnh lớn, họ tên, chức danh, học vấn
+đầy đủ (trên thẻ hai dòng cuối có thể bị cắt). Điện thoại thì chạm vào thẻ; bàn phím
+thì Tab tới thẻ. Popup mở thì cả hai dải đứng yên.
 
 Số người mỗi hàng **suy từ dữ liệu** (`Math.ceil(n / 2)` trên phần còn lại sau khi
 tách `lead`), thêm hay bớt người thì hai hàng tự cân lại.
@@ -318,9 +327,8 @@ tách `lead`), thêm hay bớt người thì hai hàng tự cân lại.
 > track. Với `gap`, bản sao thứ hai lệch đi đúng nửa khoảng cách và vòng lặp sẽ có
 > mối nối nhìn thấy được.
 
-**Khi người dùng tắt chuyển động**, track đứng yên nên phần lớn thẻ nằm ngoài
-khung. Utility `marquee-viewport` vì thế chuyển sang cho **cuộn ngang bằng tay** —
-không ai bị mất nội dung. Dải đối tác dùng chung utility này.
+**Khi người dùng tắt chuyển động**, dải không tự trôi nhưng vẫn cuộn tay được, nên
+không ai bị mất nội dung.
 
 Link "Cơ hội làm việc tại EIU" đã bỏ theo yêu cầu.
 
@@ -457,7 +465,7 @@ dashboard; cột "Hiện tại" là bản dự phòng đã commit (`snapshot.jso
 | Số liệu thống kê | Số liệu | 20.000+ · 30+ · 12.000+ · 20+ — xác nhận đã là số thật chưa |
 | 3 cảm nhận học viên | Cảm nhận | Tên và nội dung **vẫn hư cấu hoàn toàn** |
 | Email · điện thoại · địa chỉ | Chân trang › Liên hệ | Cần xác nhận lại |
-| Link mạng xã hội | Chân trang › Kênh mạng xã hội | Facebook đã có link; YouTube và Website EIU vẫn `#` |
+| Link mạng xã hội | Chân trang › Kênh mạng xã hội | Facebook và Zalo đã có link — hai kênh này còn hiện thành nút nổi góc phải (SocialFloat); YouTube và Website EIU vẫn `#` |
 
 Mọi nút "Đăng ký" (menu, popup khóa học, khối cuối trang) đã mở form đăng ký thật —
 xem mục [Form đăng ký và thống kê](#form-đăng-ký-và-thống-kê).
