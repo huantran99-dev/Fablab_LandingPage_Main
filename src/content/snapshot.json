@@ -1690,7 +1690,7 @@
           "type": "3D scanner"
         },
         {
-          "facility": "laser",
+          "facility": "workshop",
           "id": "epilog-mini-helix-18",
           "image": {
             "height": 545,
@@ -1728,7 +1728,7 @@
           "type": "Laser cutter"
         },
         {
-          "facility": "cnc",
+          "facility": "workshop",
           "id": "roland-srm-20",
           "image": {
             "height": 360,
@@ -1751,7 +1751,7 @@
           "type": "CNC milling machine"
         },
         {
-          "facility": "cnc",
+          "facility": "workshop",
           "id": "proxxon-ff500",
           "image": {
             "height": 800,
@@ -1779,7 +1779,7 @@
           "type": "Milling machine"
         },
         {
-          "facility": "cnc",
+          "facility": "workshop",
           "id": "proxxon-pd400",
           "image": {
             "height": 436,
@@ -1807,7 +1807,7 @@
           "type": "Lathe"
         },
         {
-          "facility": "cnc",
+          "facility": "workshop",
           "id": "proxxon-ds460",
           "image": {
             "height": 623,
@@ -1879,50 +1879,97 @@
     "facilities": {
       "description": "Every machine is open to learners and the community, with technicians on hand to guide you.",
       "eyebrow": "Facilities",
+      "groups": [
+        {
+          "description": "An open digital fabrication workshop for students, faculty and the community — from study, research and circuit design to machining and 3D printing.",
+          "id": "fablab",
+          "title": "FabLab"
+        },
+        {
+          "description": "STEM exhibits and classrooms for school students of every level.",
+          "id": "stemlab",
+          "title": "STEM Lab"
+        }
+      ],
       "imageAlt": "{title} in the FabLab EIU workshop",
       "items": [
         {
-          "description": "Turn a digital design into a physical model within hours, across a range of materials.",
+          "description": "Shared desks for study, group discussion and project research.",
+          "group": "fablab",
+          "id": "study",
+          "title": "Study & research area"
+        },
+        {
+          "description": "Soldering stations, test gear and PCB design.",
+          "group": "fablab",
+          "id": "electronics-lab",
+          "title": "Electrical & electronics area"
+        },
+        {
+          "description": "CNC mills, a lathe, a scroll saw and a laser cutter for wood, plastic, metal and sheet materials.",
+          "group": "fablab",
+          "id": "workshop",
+          "image": {
+            "height": 560,
+            "url": "/media/lab-machine-shop.48f34a61.jpg",
+            "width": 760
+          },
+          "title": "Workshop"
+        },
+        {
+          "description": "3D printing and scanning, plus room to take projects from digital design to finished model.",
+          "group": "fablab",
           "id": "printer-3d",
           "image": {
             "height": 600,
             "url": "/media/lab-3d-printers.6fb93aa4.jpg",
             "width": 1000
           },
-          "title": "3D printers"
+          "title": "3D printing & project area"
         },
         {
-          "description": "Precision milling and turning in wood, plastic and metal.",
-          "id": "cnc",
-          "image": {
-            "height": 560,
-            "url": "/media/lab-machine-shop.48f34a61.jpg",
-            "width": 760
-          },
-          "title": "CNC machines"
-        },
-        {
-          "description": "Fine cutting and engraving across many sheet materials.",
-          "id": "laser",
-          "image": {
-            "height": 500,
-            "url": "/media/lab-laser-cutter.1ae81723.jpg",
-            "width": 679
-          },
-          "title": "Laser cutters"
-        },
-        {
-          "description": "Soldering stations, test gear and PCB design.",
-          "id": "electronics-lab",
+          "description": "STEM kits and models on display for students to see and explore.",
+          "group": "stemlab",
+          "id": "stem-showcase",
           "image": {
             "height": 600,
             "url": "/media/lab-workbenches.c235eaa8.jpg",
             "width": 1000
           },
-          "title": "Electronics bay"
+          "title": "STEM showcase"
+        },
+        {
+          "description": "Home to our STEM courses and STEM experience programs.",
+          "group": "stemlab",
+          "id": "stem-classroom",
+          "title": "STEM classroom"
         }
       ],
-      "title": "An open workshop for digital fabrication"
+      "title": "A space to create and learn"
+    },
+    "facilityGallery": {
+      "close": "Close",
+      "counter": "{n} / {total}",
+      "cta": "View photos",
+      "empty": "Photos of this area are coming soon.",
+      "goTo": "Show photo {n}",
+      "items": [
+        {
+          "caption": "Laser cutting corner",
+          "facility": "workshop",
+          "id": "workshop-laser",
+          "image": {
+            "height": 500,
+            "url": "/media/lab-laser-cutter.eee3ddcd.jpg",
+            "width": 679
+          }
+        }
+      ],
+      "next": "Next photo",
+      "photoAlt": "Photo of {title}",
+      "previous": "Previous photo",
+      "specsHide": "Hide specifications",
+      "specsShow": "View specifications"
     },
     "finalCta": {
       "buttons": [
@@ -2178,9 +2225,9 @@
         {
           "children": [
             {
-              "href": "#facilities",
+              "href": "#facilities-fablab",
               "id": "facilities",
-              "label": "Facilities"
+              "label": "FabLab space"
             },
             {
               "href": "#projects",
@@ -2198,6 +2245,11 @@
         },
         {
           "children": [
+            {
+              "href": "#facilities-stemlab",
+              "id": "stemlab-space",
+              "label": "STEM Lab space"
+            },
             {
               "href": "#courses-stem",
               "id": "courses-stem",
@@ -2903,8 +2955,8 @@
       "title": "What learners say about FabLab EIU"
     }
   },
-  "rev": 356,
-  "updatedAt": "2026-12-10T03:41:32.609Z",
+  "rev": 371,
+  "updatedAt": "2026-12-10T08:36:05.996Z",
   "vi": {
     "activities": {
       "closeDetails": "Đóng",
@@ -4763,7 +4815,7 @@
           "type": "Máy scan 3D"
         },
         {
-          "facility": "laser",
+          "facility": "workshop",
           "id": "epilog-mini-helix-18",
           "image": {
             "height": 545,
@@ -4801,7 +4853,7 @@
           "type": "Máy cắt laser"
         },
         {
-          "facility": "cnc",
+          "facility": "workshop",
           "id": "roland-srm-20",
           "image": {
             "height": 360,
@@ -4824,7 +4876,7 @@
           "type": "Máy phay CNC"
         },
         {
-          "facility": "cnc",
+          "facility": "workshop",
           "id": "proxxon-ff500",
           "image": {
             "height": 800,
@@ -4852,7 +4904,7 @@
           "type": "Máy phay"
         },
         {
-          "facility": "cnc",
+          "facility": "workshop",
           "id": "proxxon-pd400",
           "image": {
             "height": 436,
@@ -4880,7 +4932,7 @@
           "type": "Máy tiện"
         },
         {
-          "facility": "cnc",
+          "facility": "workshop",
           "id": "proxxon-ds460",
           "image": {
             "height": 623,
@@ -4952,50 +5004,97 @@
     "facilities": {
       "description": "Không gian chế tạo mở với hệ thống thiết bị đa dạng, được hỗ trợ trực tiếp bởi đội ngũ chuyên viên trong quá trình nghiên cứu và chế tạo sản phẩm.",
       "eyebrow": "Thiết bị & Không gian",
+      "groups": [
+        {
+          "description": "Xưởng chế tạo số mở cho sinh viên, giảng viên và cộng đồng: từ học tập, nghiên cứu, thiết kế mạch đến gia công và in 3D.",
+          "id": "fablab",
+          "title": "FabLab"
+        },
+        {
+          "description": "Không gian trưng bày và lớp học STEM dành cho học sinh các cấp.",
+          "id": "stemlab",
+          "title": "STEM Lab"
+        }
+      ],
       "imageAlt": "Ảnh chụp {title} tại xưởng EIU FabLab",
       "items": [
         {
-          "description": "Hiện thực hóa mô hình từ bản thiết kế số chỉ trong vài giờ, với nhiều loại vật liệu khác nhau.",
+          "description": "Bàn làm việc chung để học tập, thảo luận nhóm và nghiên cứu dự án.",
+          "group": "fablab",
+          "id": "study",
+          "title": "Khu vực học tập và nghiên cứu"
+        },
+        {
+          "description": "Trạm hàn, đo kiểm và thiết kế mạch in.",
+          "group": "fablab",
+          "id": "electronics-lab",
+          "title": "Khu vực điện, điện tử"
+        },
+        {
+          "description": "Máy phay CNC, máy tiện, máy cưa lọng và máy cắt laser để gia công gỗ, nhựa, kim loại và vật liệu tấm.",
+          "group": "fablab",
+          "id": "workshop",
+          "image": {
+            "height": 560,
+            "url": "/media/lab-machine-shop.48f34a61.jpg",
+            "width": 760
+          },
+          "title": "Khu vực xưởng"
+        },
+        {
+          "description": "In và scan 3D, cùng không gian thực hiện đồ án từ bản thiết kế số đến mô hình hoàn chỉnh.",
+          "group": "fablab",
           "id": "printer-3d",
           "image": {
             "height": 600,
             "url": "/media/lab-3d-printers.6fb93aa4.jpg",
             "width": 1000
           },
-          "title": "Máy in 3D"
+          "title": "Khu vực in 3D và đồ án"
         },
         {
-          "description": "Phay và tiện chính xác trên gỗ, nhựa và kim loại.",
-          "id": "cnc",
-          "image": {
-            "height": 560,
-            "url": "/media/lab-machine-shop.48f34a61.jpg",
-            "width": 760
-          },
-          "title": "Máy CNC"
-        },
-        {
-          "description": "Cắt và khắc tinh xảo trên nhiều chất liệu tấm.",
-          "id": "laser",
-          "image": {
-            "height": 500,
-            "url": "/media/lab-laser-cutter.1ae81723.jpg",
-            "width": 679
-          },
-          "title": "Máy cắt laser"
-        },
-        {
-          "description": "Trạm hàn, đo kiểm và thiết kế mạch in.",
-          "id": "electronics-lab",
+          "description": "Trưng bày các bộ kit và mô hình STEM cho học sinh tham quan, khám phá.",
+          "group": "stemlab",
+          "id": "stem-showcase",
           "image": {
             "height": 600,
             "url": "/media/lab-workbenches.c235eaa8.jpg",
             "width": 1000
           },
-          "title": "Khu điện tử"
+          "title": "Khu vực trưng bày STEM"
+        },
+        {
+          "description": "Nơi diễn ra các khóa học STEM và chương trình trải nghiệm STEM.",
+          "group": "stemlab",
+          "id": "stem-classroom",
+          "title": "Khu vực lớp học STEM"
         }
       ],
-      "title": "Xưởng mở với công nghệ chế tạo số"
+      "title": "Không gian sáng tạo và học tập"
+    },
+    "facilityGallery": {
+      "close": "Đóng",
+      "counter": "{n} / {total}",
+      "cta": "Xem hình ảnh",
+      "empty": "Khu vực này đang cập nhật hình ảnh.",
+      "goTo": "Xem ảnh {n}",
+      "items": [
+        {
+          "caption": "Góc máy cắt laser",
+          "facility": "workshop",
+          "id": "workshop-laser",
+          "image": {
+            "height": 500,
+            "url": "/media/lab-laser-cutter.eee3ddcd.jpg",
+            "width": 679
+          }
+        }
+      ],
+      "next": "Ảnh tiếp theo",
+      "photoAlt": "Ảnh {title}",
+      "previous": "Ảnh trước",
+      "specsHide": "Ẩn thông số",
+      "specsShow": "Xem thông số"
     },
     "finalCta": {
       "buttons": [
@@ -5251,9 +5350,9 @@
         {
           "children": [
             {
-              "href": "#facilities",
+              "href": "#facilities-fablab",
               "id": "facilities",
-              "label": "Thiết bị"
+              "label": "Không gian FabLab"
             },
             {
               "href": "#projects",
@@ -5271,6 +5370,11 @@
         },
         {
           "children": [
+            {
+              "href": "#facilities-stemlab",
+              "id": "stemlab-space",
+              "label": "Không gian STEM Lab"
+            },
             {
               "href": "#courses-stem",
               "id": "courses-stem",

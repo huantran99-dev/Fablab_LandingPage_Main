@@ -29,7 +29,7 @@ export const en = {
         id: 'fablab',
         label: 'FabLab',
         children: [
-          { id: 'facilities', label: 'Facilities', href: '#facilities' },
+          { id: 'facilities', label: 'FabLab space', href: '#facilities-fablab' },
           { id: 'projects', label: 'Projects', href: '#projects' },
           { id: 'competitions', label: 'Competitions', href: '#competitions' },
         ],
@@ -38,6 +38,7 @@ export const en = {
         id: 'stemlab',
         label: 'StemLab',
         children: [
+          { id: 'stemlab-space', label: 'STEM Lab space', href: '#facilities-stemlab' },
           { id: 'courses-stem', label: 'STEM Courses', href: '#courses-stem' },
           {
             id: 'courses-experience',
@@ -640,21 +641,64 @@ export const en = {
 
   facilities: {
     eyebrow: 'Facilities',
-    title: 'An open workshop for digital fabrication',
+    title: 'A space to create and learn',
     description:
       'Every machine is open to learners and the community, with technicians on hand to guide you.',
-    // `{title}` is replaced with the equipment name at render time.
+    // `{title}` is replaced with the area name at render time.
     imageAlt: '{title} in the FabLab EIU workshop',
+    // Two spaces (since 2026-12-10). `id` is the `#facilities-<id>` menu anchor — not translated.
+    groups: [
+      {
+        id: 'fablab',
+        title: 'FabLab',
+        description:
+          'An open digital fabrication workshop for students, faculty and the community — from study, research and circuit design to machining and 3D printing.',
+      },
+      {
+        id: 'stemlab',
+        title: 'STEM Lab',
+        description: 'STEM exhibits and classrooms for school students of every level.',
+      },
+    ],
     items: [
       {
-        id: 'printer-3d',
-        title: '3D printers',
-        description:
-          'Turn a digital design into a physical model within hours, across a range of materials.',
+        id: 'study',
+        group: 'fablab',
+        title: 'Study & research area',
+        description: 'Shared desks for study, group discussion and project research.',
       },
-      { id: 'cnc', title: 'CNC machines', description: 'Precision milling and turning in wood, plastic and metal.' },
-      { id: 'laser', title: 'Laser cutters', description: 'Fine cutting and engraving across many sheet materials.' },
-      { id: 'electronics-lab', title: 'Electronics bay', description: 'Soldering stations, test gear and PCB design.' },
+      {
+        id: 'electronics-lab',
+        group: 'fablab',
+        title: 'Electrical & electronics area',
+        description: 'Soldering stations, test gear and PCB design.',
+      },
+      {
+        id: 'workshop',
+        group: 'fablab',
+        title: 'Workshop',
+        description:
+          'CNC mills, a lathe, a scroll saw and a laser cutter for wood, plastic, metal and sheet materials.',
+      },
+      {
+        id: 'printer-3d',
+        group: 'fablab',
+        title: '3D printing & project area',
+        description:
+          '3D printing and scanning, plus room to take projects from digital design to finished model.',
+      },
+      {
+        id: 'stem-showcase',
+        group: 'stemlab',
+        title: 'STEM showcase',
+        description: 'STEM kits and models on display for students to see and explore.',
+      },
+      {
+        id: 'stem-classroom',
+        group: 'stemlab',
+        title: 'STEM classroom',
+        description: 'Home to our STEM courses and STEM experience programs.',
+      },
     ],
   },
 
@@ -736,7 +780,7 @@ export const en = {
       },
       {
         id: 'epilog-mini-helix-18',
-        facility: 'laser',
+        facility: 'workshop',
         name: 'Epilog Mini Helix 18',
         type: 'Laser cutter',
         specs: [
@@ -749,7 +793,7 @@ export const en = {
       },
       {
         id: 'roland-srm-20',
-        facility: 'cnc',
+        facility: 'workshop',
         name: 'Roland SRM-20',
         type: 'CNC milling machine',
         specs: [
@@ -759,7 +803,7 @@ export const en = {
       },
       {
         id: 'proxxon-ff500',
-        facility: 'cnc',
+        facility: 'workshop',
         name: 'Proxxon FF500',
         type: 'Milling machine',
         specs: [
@@ -770,7 +814,7 @@ export const en = {
       },
       {
         id: 'proxxon-pd400',
-        facility: 'cnc',
+        facility: 'workshop',
         name: 'Proxxon PD400',
         type: 'Lathe',
         specs: [
@@ -781,7 +825,7 @@ export const en = {
       },
       {
         id: 'proxxon-ds460',
-        facility: 'cnc',
+        facility: 'workshop',
         name: 'Proxxon DS460',
         type: 'Scroll saw',
         specs: [
@@ -812,6 +856,21 @@ export const en = {
         specs: [],
       },
     ],
+  },
+
+  // Per-area photo sets (API 27): the 3D carousel in the popup opened by an area card.
+  facilityGallery: {
+    cta: 'View photos',
+    previous: 'Previous photo',
+    next: 'Next photo',
+    goTo: 'Show photo {n}',
+    counter: '{n} / {total}',
+    empty: 'Photos of this area are coming soon.',
+    specsShow: 'View specifications',
+    specsHide: 'Hide specifications',
+    close: 'Close',
+    photoAlt: 'Photo of {title}',
+    items: [{ id: 'workshop-laser', facility: 'workshop', caption: 'Laser cutting corner' }],
   },
 
   // FabLab projects. Source: fablab.eiu.edu.vn/en/projects/. The source page gives no

@@ -211,7 +211,7 @@ Không cần đăng nhập. Trang công khai chỉ gọi `GET /api/content`.
 Máy chủ còn sống không, đang ở bản nội dung nào, phiên bản API nào.
 
 ```json
-{"ok":true,"rev":326,"updatedAt":"2026-11-11T04:10:00.618Z","api":25}
+{"ok":true,"rev":371,"updatedAt":"2026-12-10T08:31:17.623Z","api":27}
 ```
 
 | Trường | Ý nghĩa |
@@ -230,7 +230,7 @@ Toàn bộ nội dung cả hai ngôn ngữ, đúng hình dạng mà component Re
   "generatedAt": "2026-09-15T04:33:22.698Z",
   "updatedAt": "2026-09-14T08:57:52.474Z",
   "vi": { "nav": {…}, "hero": {…}, "pillars": {…}, "stats": {…}, "courses": {…},
-          "facilities": {…}, "equipment": {…}, "projects": {…}, "partners": {…}, "activities": {…}, "team": {…},
+          "facilities": {…}, "equipment": {…}, "facilityGallery": {…}, "projects": {…}, "partners": {…}, "activities": {…}, "team": {…},
           "testimonials": {…}, "finalCta": {…}, "footer": {…} },
   "en": { … cùng khoá … }
 }
@@ -393,7 +393,7 @@ Cặp hai ngôn ngữ của một section, kèm `rev` để gửi lại khi lưu
 | `videos` | *(từ API 10)* Chỉ có ở `activities`: map `idMục → { mediaId, url, width, height, duration, note }` — video nền banner Cuộc thi. Section khác không có khoá này |
 | `decors` | *(từ API 13)* Chỉ có ở `seasonal`: map `idMục → { mediaId, url, width, height, note }` — ảnh trang trí góc khối Hero của sự kiện mùa |
 
-Section có ảnh: `hero`, `courses`, `facilities`, `equipment`, `projects`, `activities`, `partners`, `team`, `seasonal` (ảnh popup), `motifs` (*từ API 17* — ảnh của `shapes[]`, scope `motif-shape`).
+Section có ảnh: `hero`, `courses`, `facilities`, `equipment`, `projects`, `activities`, `partners`, `team`, `seasonal` (ảnh popup), `motifs` (*từ API 17* — ảnh của `shapes[]`, scope `motif-shape`), `facilityGallery` (*từ API 27* — scope `facility-photo`).
 Section có video: `activities`. Section có ảnh trang trí: `seasonal`.
 
 Ba khe media khai ở **một bảng** `MEDIA_SLOTS` trong [assemble.js](../server/content/assemble.js):
@@ -640,12 +640,23 @@ Ràng buộc: `group` phải có trong `groups`, `level` trong `levels`, `stage`
 ### facilities *(có ảnh)*
 
 `eyebrow` chữ(80) · `title` chữ(120) · `description` chữ(400) · `imageAlt` chữ(200) ·
-`items[]`: `{ id, title: chữ(80), description: chữ(400) }`.
+`groups[]?` (≥ 1, *từ API 26*): `{ id, title: chữ(120), description: chữ(400) }` ·
+`items[]`: `{ id, group?, title: chữ(80), description: chữ(400) }`.
+
+- `groups`: các **không gian** (FabLab, STEM Lab), thứ tự trong mảng là thứ tự hiển thị. Mỗi
+  không gian là một khối có neo `#facilities-<id>` (menu trỏ vào). Tuỳ chọn: bản lịch sử cũ
+  không có thì trang vẽ một lưới phẳng.
+- `items[].group` là **trường dùng chung**; có `groups` thì mọi ô phải có `group` nằm trong
+  `groups` (`422`). Ô thiếu ảnh hiện khung giữ chỗ (icon lớn) cùng chiều cao.
+- Database đã seed nhận hai không gian qua migration `032_facilities_spaces.sql` (cùng lúc
+  máy `cnc` / `laser` chuyển về ô `workshop`, menu thêm hai mục).
 
 ### equipment *(có ảnh — không bắt buộc, thiếu thì popup bỏ khung ảnh)* *(từ API 5)*
 
-Popup thông số từng máy. Mỗi máy hiện thành nút trong ô `facilities.items[]` có id bằng
-`facility` của nó.
+Thông số từng máy. *Từ API 27* máy không còn là nút trên thẻ: ảnh máy là các slide cuối của
+carousel trong popup khu vực (bấm thẻ `facilities.items[]` có id bằng `facility` của máy), nút
+"Xem thông số" dưới slide mở bảng. `listLabel` không còn hiện; `openLabel` chỉ còn là nhãn dự
+phòng của nút thẻ khi thiếu `facilityGallery`.
 
 | Trường | Kiểu |
 |---|---|
@@ -663,6 +674,27 @@ Popup thông số từng máy. Mỗi máy hiện thành nút trong ô `facilitie
   chung (số liệu của `stats`), đặt trùng tên là bị đòi bằng nhau giữa VI và EN.
 - Database seed trước ngày có section này nhận nó qua migration
   `006_equipment_content.sql`; ảnh máy thì qua `npm run seed:images`.
+
+### facilityGallery *(có ảnh — scope `facility-photo`)* *(từ API 27)*
+
+Bộ ảnh của từng khu vực, hiện trong carousel 3D (coverflow) của popup mở khi bấm thẻ khu ở
+section Thiết bị. Thứ tự slide: ảnh của ô `facilities.items[]` → các ảnh này (đúng thứ tự mảng)
+→ ảnh từng máy (`equipment`).
+
+| Trường | Kiểu |
+|---|---|
+| `cta`, `previous`, `next`, `goTo`, `specsShow`, `specsHide` | chữ(60) — `goTo` có `{n}` |
+| `counter` | chữ(40), `{n}` / `{total}` |
+| `empty` | chữ(200) — hiện khi khu không có slide nào |
+| `close` | chữ(40) |
+| `photoAlt` | chữ(200), `{title}` thay bằng tên khu — alt của ảnh không có chú thích |
+| `items[]` (≤ 120, **được rỗng**) | `{ id, facility, caption?: chữ(160) }` |
+
+- `facility` là **trường dùng chung** và phải là id có trong `facilities.items` (`422`); xoá
+  một khu còn ảnh trỏ tới bị `422`. `caption` dịch, tuỳ chọn.
+- Mục chưa gắn ảnh: cảnh báo, carousel bỏ qua.
+- Database đã seed nhận section qua migration `034_facility_gallery.sql`; ảnh mẫu
+  (`workshop-laser`) qua `npm run seed:images`.
 
 ### projects *(có ảnh)* *(từ API 7)*
 
@@ -922,6 +954,8 @@ thấy. Danh sách đầy đủ ở [invariants.js](../server/content/invariants
 | Lỗi | `href` `#neo` trỏ tới neo không có trên trang (menu, footer) |
 | Lỗi | Mục menu có cả `href` lẫn `children`, hoặc không có cả hai |
 | Lỗi | `equipment.items[].facility` không phải id trong `facilities.items` |
+| Lỗi | `facilityGallery.items[].facility` không phải id trong `facilities.items` *(từ API 27)* |
+| Lỗi | Có `facilities.groups` nhưng `facilities.items[].group` không phải id trong đó *(từ API 26)* |
 | Lỗi | `projects.items[].status` có mặt nhưng không phải khoá của `projects.statuses` |
 | Lỗi | Nút (`nav` / `hero` / `finalCta` / popup) hoặc nút popup sự kiện mùa: trỏ form / popup / khóa học không có; link mà href rỗng hay `#`; popup trỏ chính nó; nhãn rỗng *(từ API 23)* |
 | Lỗi | Ô chọn của form tự tạo không có lựa chọn *(từ API 23)* |
@@ -1150,7 +1184,7 @@ Số liệu trang Tổng quan và danh sách cho các ô chọn.
     …
   ],
   "anchors": ["about","activities","competitions","contact", …],
-  "facilities": [{"id":"printer-3d","title":"Máy in 3D"},{"id":"cnc","title":"Máy CNC"}, …],
+  "facilities": [{"id":"study","title":"Khu vực học tập và nghiên cứu"},{"id":"workshop","title":"Khu vực xưởng"}, …],
   "icons": { "course": ["automation","plastics","process", …], "pillar": [ … ], "facility": [ … ] },
   "media": {"total":59,"bytes":4554327,"unused":0},
   "overriddenDetails": 0,

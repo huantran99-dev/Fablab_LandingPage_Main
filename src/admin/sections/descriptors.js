@@ -24,7 +24,8 @@ const title = text('title', 'Tiêu đề')
 const description = area('description', 'Mô tả')
 const altHelp = (token, what) => `${token} được thay bằng ${what}.`
 
-const courseGroupOptions = (ctx) => (ctx.vi?.groups ?? []).map((group) => ({ value: group.id, label: group.title }))
+/** Nhóm của chính section (`groups[]`): nhóm khóa học, không gian thiết bị. */
+const groupOptions = (ctx) => (ctx.vi?.groups ?? []).map((group) => ({ value: group.id, label: group.title }))
 /** Ô của section Thiết bị — section khác nên phải lấy qua `/meta`, không qua `ctx.vi`. */
 const facilityOptions = (ctx) => (ctx.meta?.facilities ?? []).map((facility) => ({ value: facility.id, label: facility.title }))
 const statusOptions = (ctx) => Object.entries(ctx.vi?.statuses ?? {}).map(([id, label]) => ({ value: id, label }))
@@ -408,22 +409,37 @@ export const SECTIONS = [
     toggleable: true,
     label: 'Thiết bị',
     icon: 'facilities',
-    description: 'Lưới thiết bị của xưởng.',
+    description: 'Hai không gian FabLab và STEM Lab, mỗi không gian một lưới khu vực.',
     groups: [
       {
         title: 'Chữ chung',
-        fields: [eyebrow, title, description, area('imageAlt', 'Mô tả ảnh (alt)', { rows: 2, help: altHelp('{title}', 'tên thiết bị') })],
+        fields: [eyebrow, title, description, area('imageAlt', 'Mô tả ảnh (alt)', { rows: 2, help: altHelp('{title}', 'tên khu vực') })],
       },
     ],
     lists: [
       {
         path: 'items',
-        title: 'Thiết bị',
-        itemName: 'thiết bị',
+        title: 'Khu vực',
+        itemName: 'khu vực',
         titleField: 'title',
-        image: { label: 'Ảnh' },
-        idHint: 'Icon và bố cục ô tra theo id. Id mới lấy bố cục theo vòng lặp.',
-        fields: [text('title', 'Tên'), area('description', 'Mô tả')],
+        image: { label: 'Ảnh', hint: 'Ảnh trên thẻ (khung rộng, cao cố định — ảnh bị cắt giữa) và ảnh ĐẦU TIÊN của carousel trong popup. Thêm ảnh cho carousel ở trang "Ảnh khu vực". Chưa có ảnh thì thẻ hiện khung giữ chỗ có icon.' },
+        idHint: 'Icon, màu ô, máy (Thông số thiết bị) và ảnh (Ảnh khu vực) tra theo id. Id mới lấy màu theo vòng lặp.',
+        filter: { label: 'Không gian', field: 'group', options: groupOptions },
+        columns: [{ label: 'Không gian', value: (item, ctx) => ctx.vi?.groups?.find((group) => group.id === item.group)?.title ?? item.group ?? '—' }],
+        fields: [
+          { key: 'group', label: 'Không gian', type: 'select', options: groupOptions },
+          text('title', 'Tên khu vực'),
+          area('description', 'Mô tả'),
+        ],
+      },
+      {
+        path: 'groups',
+        title: 'Không gian',
+        itemName: 'không gian',
+        titleField: 'title',
+        minItems: 1,
+        idHint: 'Neo #facilities-<id> sinh từ id không gian (menu đang trỏ tới). Thêm không gian KHÔNG tự lên menu.',
+        fields: [text('title', 'Tên không gian'), area('description', 'Mô tả')],
       },
     ],
   },
@@ -431,9 +447,11 @@ export const SECTIONS = [
     key: 'equipment',
     label: 'Thông số thiết bị',
     icon: 'facilities',
-    description: 'Từng máy hiện thành nút trong ô ở section Thiết bị; bấm vào mở popup thông số.',
+    description: 'Ảnh từng máy là các slide cuối của carousel trong popup khu vực (bấm thẻ khu ở section Thiết bị); nút "Xem thông số" dưới slide mở bảng thông số.',
     notes: [
       'Ô chứa máy chọn ở trường "Thuộc ô". Xoá một ô ở trang Thiết bị khi còn máy trỏ tới là máy chủ từ chối — chuyển máy sang ô khác trước.',
+      'Máy chưa có ảnh thì không có slide nào, nên thông số của nó không xem được trên trang.',
+      'Hai nhãn "Chữ trên nút" không còn hiện trên trang từ khi bỏ hàng nút tên máy (API 27); "Tiền tố nút" vẫn là nhãn dự phòng của nút "Xem hình ảnh".',
       'Máy không có thông số công bố thì để trống danh sách thông số: popup hiện câu "chưa công bố" thay vì một bảng rỗng. Đừng điền số từ nguồn không chính thức.',
     ],
     groups: [
@@ -481,6 +499,55 @@ export const SECTIONS = [
             type: 'sublist',
             itemFields: [text('label', 'Tên thông số'), text('detail', 'Giá trị')],
           },
+        ],
+      },
+    ],
+  },
+  {
+    key: 'facilityGallery',
+    label: 'Ảnh khu vực',
+    icon: 'facilities',
+    description: 'Bộ ảnh của từng khu, hiện trong carousel 3D của popup mở khi bấm thẻ khu ở section Thiết bị.',
+    notes: [
+      'Thứ tự trong carousel: ảnh chính của khu (trang Thiết bị) → các ảnh ở đây theo đúng thứ tự danh sách → ảnh từng máy (Thông số thiết bị).',
+      'Mục chưa gắn ảnh thì không hiện. Khu không có ảnh nào thì popup hiện câu "đang cập nhật".',
+      'Ảnh dọc hay ngang đều được: carousel hiện trọn ảnh, không cắt.',
+    ],
+    groups: [
+      {
+        title: 'Chữ trên thẻ và popup',
+        fields: [
+          text('cta', 'Nút trên thẻ khu', { help: 'Cả thẻ bấm được; nút này là chỗ bấm nhìn thấy được.' }),
+          text('previous', 'Nút ảnh trước (trợ năng)'),
+          text('next', 'Nút ảnh tiếp theo (trợ năng)'),
+          text('goTo', 'Chấm chọn ảnh (trợ năng)', { help: '{n} được thay bằng số thứ tự ảnh.' }),
+          text('counter', 'Bộ đếm', { help: '{n} là ảnh đang xem, {total} là tổng số ảnh.' }),
+          area('empty', 'Câu khi khu chưa có ảnh', { rows: 2 }),
+          text('specsShow', 'Nút mở bảng thông số máy'),
+          text('specsHide', 'Nút thu bảng thông số máy'),
+          text('close', 'Nút đóng (trợ năng)'),
+          area('photoAlt', 'Mô tả ảnh (alt) khi ảnh không có chú thích', { rows: 2, help: altHelp('{title}', 'tên khu vực') }),
+        ],
+      },
+    ],
+    lists: [
+      {
+        path: 'items',
+        title: 'Ảnh',
+        itemName: 'ảnh',
+        titleField: 'caption',
+        image: { label: 'Ảnh' },
+        idHint: 'Id là khoá tra ảnh, vd. xuong-may-phay-1.',
+        columns: [
+          {
+            label: 'Khu vực',
+            value: (item, ctx) => ctx.meta?.facilities?.find((facility) => facility.id === item.facility)?.title ?? item.facility,
+          },
+        ],
+        filter: { label: 'Khu vực', field: 'facility', options: facilityOptions },
+        fields: [
+          { key: 'facility', label: 'Khu vực', type: 'select', options: facilityOptions, help: 'Ảnh hiện trong carousel của khu này.' },
+          text('caption', 'Chú thích', { optional: true, omitEmpty: true, help: 'Hiện dưới ảnh và làm mô tả ảnh (alt). Để trống được.' }),
         ],
       },
     ],
@@ -647,7 +714,7 @@ export const SECTIONS = [
         titleField: 'title',
         image: { label: 'Ảnh thẻ', hint: 'Khung thẻ 760×320 (khoảng 2,4:1), ảnh bị cắt giữa để lấp khung.' },
         courseDetails: true,
-        filter: { label: 'Nhóm', field: 'group', options: courseGroupOptions },
+        filter: { label: 'Nhóm', field: 'group', options: groupOptions },
         columns: [
           { label: 'Nhóm', value: (item, ctx) => ctx.vi?.groups?.find((group) => group.id === item.group)?.title ?? item.group },
           {
@@ -659,7 +726,7 @@ export const SECTIONS = [
           },
         ],
         fields: [
-          { key: 'group', label: 'Nhóm', type: 'select', options: courseGroupOptions },
+          { key: 'group', label: 'Nhóm', type: 'select', options: groupOptions },
           text('title', 'Tên khóa học'),
           area('description', 'Mô tả ngắn trên thẻ'),
         ],

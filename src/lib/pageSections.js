@@ -26,7 +26,7 @@ export const opposite = (side) => (side === 'left' ? 'right' : 'left')
 export function sectionAnchors(key, t) {
   switch (key) {
     case 'facilities':
-      return ['facilities']
+      return ['facilities', ...(t.facilities?.groups ?? []).map((group) => `facilities-${group.id}`)]
     case 'projects':
       return ['projects']
     case 'pillars':

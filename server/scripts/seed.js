@@ -25,7 +25,7 @@ register('./import-hook.mjs', import.meta.url)
 const srcUrl = (...parts) => pathToFileURL(join(ROOT, 'src', ...parts)).href
 
 const SECTION_KEYS = [
-  'nav', 'hero', 'stats', 'facilities', 'equipment', 'projects', 'pillars', 'courses',
+  'nav', 'hero', 'stats', 'facilities', 'equipment', 'facilityGallery', 'projects', 'pillars', 'courses',
   'activities', 'team', 'partners', 'testimonials', 'finalCta', 'register', 'footer', 'seasonal',
   'motifs', 'popups', 'forms',
 ]

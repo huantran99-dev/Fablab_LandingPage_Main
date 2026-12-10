@@ -21,6 +21,7 @@ export function imageScopes(images) {
     ['course', images.COURSE_IMAGES],
     ['facility', images.FACILITY_IMAGES],
     ['equipment', images.EQUIPMENT_IMAGES],
+    ['facility-photo', images.FACILITY_GALLERY_IMAGES],
     ['project', images.PROJECT_IMAGES],
     ['activity', images.ACTIVITY_IMAGES],
     ['partner', images.PARTNER_LOGOS],

@@ -36,6 +36,8 @@ export const MEDIA_SLOTS = [
       course: ['courses', 'items'],
       facility: ['facilities', 'items'],
       equipment: ['equipment', 'items'],
+      // Bộ ảnh từng khu (carousel trong popup khu vực, API 27).
+      'facility-photo': ['facilityGallery', 'items'],
       project: ['projects', 'items'],
       activity: ['activities', 'items'],
       partner: ['partners', 'items'],
