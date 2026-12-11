@@ -4,7 +4,7 @@
  */
 export const intensiveDetailsEn = {
   'the-gioi-robot': {
-    audience: 'primary and lower secondary students',
+    audience: 'elementary and middle school students',
     curriculum: [
       'Session 1 – Exploring the world of robots',
       'Session 2 – Humanoid robots',
@@ -17,12 +17,12 @@ export const intensiveDetailsEn = {
     ],
   },
   'xe-robot-chuyen-sau': {
-    audience: 'primary and lower secondary students',
+    audience: 'elementary and middle school students',
     curriculum: [
       'Session 1 – Getting started with mBlock',
       'Session 2 – Coding with Panda',
       'Session 3 – Conditions and sensors',
-      'Session 4 – A world of colours',
+      'Session 4 – A world of colors',
       'Session 5 – Sound and everyday life',
       'Session 6 – Robots in motion',
       'Session 7 – Multi-purpose robots',
@@ -30,7 +30,7 @@ export const intensiveDetailsEn = {
     ],
   },
   'lap-trinh-ai': {
-    audience: 'primary and lower secondary students',
+    audience: 'elementary and middle school students',
     curriculum: [
       'Session 1 – Getting started with Pictoblox',
       'Session 2 – A drawing app',
@@ -43,7 +43,7 @@ export const intensiveDetailsEn = {
     ],
   },
   'the-gioi-3d': {
-    audience: 'primary and lower secondary students',
+    audience: 'elementary and middle school students',
     curriculum: [
       'Session 1 – Conquering the 3D world',
       'Session 2 – Little architects',
@@ -56,11 +56,11 @@ export const intensiveDetailsEn = {
     ],
   },
   'website-chuyen-sau': {
-    audience: 'upper secondary students',
+    audience: 'high school students',
     curriculum: [
       'Session 1 – Guiding the eye with Gestalt in Figma',
       'Session 2 – Mastering layout with grid systems',
-      'Session 3 – Colour wizardry',
+      'Session 3 – Color wizardry',
       'Session 4 – Mastering typography',
       'Session 5 – Systems thinking with components',
       'Session 6 – Flexible layouts with AutoLayout',
@@ -69,7 +69,7 @@ export const intensiveDetailsEn = {
     ],
   },
   'ai-khoa-hoc-du-lieu': {
-    audience: 'upper secondary students',
+    audience: 'high school students',
     curriculum: [
       'Session 1 – Introduction to artificial intelligence',
       'Session 2 – Teaching computers to think',
@@ -82,7 +82,7 @@ export const intensiveDetailsEn = {
     ],
   },
   'the-gioi-dien-tu': {
-    audience: 'upper secondary students',
+    audience: 'high school students',
     curriculum: [
       'Module: Mini Drone',
       'Module: Mini Robot',

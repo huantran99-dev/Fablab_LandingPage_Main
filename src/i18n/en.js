@@ -39,10 +39,10 @@ export const en = {
         label: 'StemLab',
         children: [
           { id: 'stemlab-space', label: 'STEM Lab space', href: '#facilities-stemlab' },
-          { id: 'courses-stem', label: 'STEM Courses', href: '#courses-stem' },
+          { id: 'courses-stem', label: 'STEM experience topics', href: '#courses-stem' },
           {
             id: 'courses-experience',
-            label: 'STEM Experience Programs',
+            label: 'STEM experience programs',
             href: '#courses-experience',
           },
         ],
@@ -53,7 +53,7 @@ export const en = {
       { id: 'events', label: 'News & events', href: '#events' },
     ],
     // Nút trên thanh menu (tối đa 2). Hành động do admin chọn — xem buttonSchema.
-    buttons: [{ id: 'register', label: 'Enroll now', style: 'primary', action: 'register' }],
+    buttons: [{ id: 'register', label: 'Register now', style: 'primary', action: 'register' }],
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     switchLanguage: 'Switch language',
@@ -64,14 +64,14 @@ export const en = {
     eyebrow: 'Eastern International University',
     title: 'Proudly Serving the Community',
     description:
-      'EIU FabLab is a typical digital fabrication workshop with many advanced technologies, machinery and equipment, dynamic and creative open spaces and diverse activities to serve the community.community.',
+      'EIU FabLab is an open, dynamic and creative digital fabrication space that connects knowledge with practice, turning ideas into products through research, technology development and the promotion of STEM education.',
     // Nút có hành động do admin chọn (API 23): mở form đăng ký / form / popup tự tạo, hoặc link.
     buttons: [
       { id: 'primary', label: 'Explore courses', style: 'primary', arrow: true, action: 'link', href: '#courses' },
-      { id: 'secondary', label: 'Visit the lab', style: 'secondary', action: 'link', href: '#facilities' },
+      { id: 'secondary', label: 'Explore FabLab', style: 'secondary', action: 'link', href: '#facilities' },
     ],
     imageAlt:
-      'A FabLab EIU instructor helping three children assemble a STEM kit at a workbench.',
+      'An EIU FabLab instructor helping three children assemble a STEM kit at a workbench.',
     floatingBadges: [
       { id: 'open', label: 'Open to the community' },
       { id: 'hands-on', label: '100% hands-on learning' },
@@ -81,10 +81,10 @@ export const en = {
   stats: {
     // TODO: replace with real FabLab EIU figures
     items: [
-      { id: 'visitors', value: 20000, suffix: '+', label: 'Student visits' },
-      { id: 'courses', value: 30, suffix: '+', label: 'STEM courses' },
-      { id: 'learners', value: 12000, suffix: '+', label: 'Learners trained' },
-      { id: 'partners', value: 20, suffix: '+', label: 'Community projects' },
+      { id: 'visitors', value: 20000, suffix: '+', label: 'Students visited' },
+      { id: 'courses', value: 30, suffix: '+', label: 'STEM experience topics' },
+      { id: 'learners', value: 12000, suffix: '+', label: 'Students in our classes' },
+      { id: 'partners', value: 20, suffix: '+', label: 'Partners' },
     ],
   },
 
@@ -102,7 +102,7 @@ export const en = {
     visionHighlights: [
       { id: 'technology', label: 'Modern technology and equipment' },
       { id: 'open-space', label: 'A dynamic, creative open space' },
-      { id: 'startup', label: 'Turning ideas into reality and start-ups' },
+      { id: 'startup', label: 'Turning ideas into reality, fostering start-ups' },
     ],
     valuesTitle: 'Core values',
     // Condensed from the "Core Values" block on fablab.eiu.edu.vn/en/.
@@ -136,7 +136,7 @@ export const en = {
       {
         id: 'achievement',
         title: 'Achievement',
-        description: 'What EIU FabLab aims for: boosting creativity, development and positive values in the community.',
+        description: 'What EIU FabLab strives for: fueling innovation and creativity in the community to create positive value for society.',
       },
     ],
     items: [
@@ -156,16 +156,16 @@ export const en = {
         id: 'entrepreneurship',
         title: 'Entrepreneurship',
         description:
-          'Drive the commercialisation of products built from successful pilot projects.',
+          'Drive the commercialization of products built from successful pilot projects.',
       },
     ],
   },
 
   courses: {
-    eyebrow: 'STEM courses',
+    eyebrow: 'STEM experience topics',
     title: 'Find the path that fits you',
     description:
-      'From your first lines of code to operating industrial machines — every course begins by getting your hands on the work.',
+      'A journey of discovery where learners get hands-on, create and build skills through real-world activities.',
     /**
      * The two course groups, in the order they appear on the page.
      *
@@ -176,15 +176,15 @@ export const en = {
     groups: [
       {
         id: 'stem',
-        title: 'STEM Courses',
+        title: 'STEM experience topics',
         description:
-          'Eight-session courses that go deep into one robotics or AIoT topic, for primary, lower and upper secondary students.',
+          'In-depth STEM programs built on an 8-session pathway, tailored to each age group and ability level from elementary through high school.',
       },
       {
         id: 'experience',
-        title: 'STEM Experience Programs',
+        title: 'STEM experience programs',
         description:
-          'Thirty short programmes that dive straight into a single field. Filter by school level and topic to find the right fit fast.',
+          'More than 30 hands-on STEM topics that help students explore science, engage with technology and practice creativity in every session.',
         // Only this group shows filters — driven by a flag, never guessed from count.
         filterable: true,
       },
@@ -198,14 +198,14 @@ export const en = {
      * `short` is what fits on the card, `label` is the full name on the filter row.
      */
     stages: [
-      { id: 'th', short: 'Primary', label: 'Primary school' },
-      { id: 'thcs', short: 'Secondary', label: 'Lower secondary school' },
-      { id: 'thpt', short: 'High school', label: 'Upper secondary school' },
+      { id: 'th', short: 'Elementary', label: 'Elementary school' },
+      { id: 'thcs', short: 'Middle school', label: 'Middle school' },
+      { id: 'thpt', short: 'High school', label: 'High school' },
       // Intensive courses for both primary and lower secondary (slides 36–39).
-      { id: 'th-thcs', short: 'Primary/Secondary', label: 'Primary & lower secondary' },
+      { id: 'th-thcs', short: 'Elem./Middle', label: 'Elementary & middle school' },
     ],
     topics: [
-      { id: 'science', label: 'Natural science & life' },
+      { id: 'science', label: 'Natural & life sciences' },
       { id: 'robotics', label: 'Engineering & robotics' },
       { id: 'aiot', label: 'AIoT & digital technology' },
     ],
@@ -213,7 +213,7 @@ export const en = {
       all: 'All',
       stage: 'School level',
       topic: 'Topic',
-      empty: 'No programme matches this selection.',
+      empty: 'No program matches this selection.',
     },
 
     // Only the four `stem` courses use `levels` / `duration` / `age`; the experience
@@ -228,18 +228,18 @@ export const en = {
     // Label for courses flagged `comingSoon` (since API 21).
     comingSoon: 'Coming soon',
     // `{title}` is replaced with the course name at render time.
-    imageAlt: 'Activity at FabLab EIU illustrating the {title} course',
+    imageAlt: 'Activity at EIU FabLab illustrating the {title} course',
 
     // Labels for the course detail modal. Real content lives in `details` below.
     modal: {
       close: 'Close',
       overview: 'About this course',
-      audience: 'Who it is for',
-      knowledge: 'What you will know',
+      audience: 'Who it\'s for',
+      knowledge: 'What you will learn',
       skills: 'What you will be able to do',
       curriculum: 'Course curriculum',
       source: 'View the original course page',
-      register: 'Enroll in this course',
+      register: 'Register for this course',
       empty: 'Detailed content for this course has not been published yet.',
       viOnly: 'Detailed content for this course is currently only available in Vietnamese.',
     },
@@ -267,7 +267,7 @@ export const en = {
         icon: 'energy',
         title: 'The power of nature',
         description:
-          'The seasons, weather phenomena and natural disasters, then build a simulation model to understand how to prepare.',
+          'Explore the seasons, weather and natural disasters, then build a simulation model to learn how to prepare.',
       },
       {
         id: 'nang-luong-cuoc-song',
@@ -307,7 +307,7 @@ export const en = {
         icon: 'photonics',
         title: 'Fiber optics and lasers',
         description:
-          'Refraction and total internal reflection, how light travels through optical fibre, closing with a Morse code challenge.',
+          'Refraction and total internal reflection, how light travels through optical fiber, closing with a Morse code challenge.',
       },
       {
         id: 'polymer',
@@ -335,9 +335,9 @@ export const en = {
         stage: 'thpt',
         topic: 'science',
         icon: 'water',
-        title: 'Water environment technology',
+        title: 'Water treatment technology',
         description:
-          'What causes water pollution and how it is treated; measuring pH, disinfecting, decolourising and testing pool water.',
+          'What causes water pollution and how it is treated; measuring pH, disinfecting, decolorizing and testing pool water.',
       },
       {
         id: 'nganh-nhua',
@@ -379,7 +379,7 @@ export const en = {
         icon: 'robotic-arm',
         title: 'Robot arms in manufacturing',
         description:
-          'How a robot arm is built and works, with hands-on programming through the "Colour sorting station" game.',
+          'How a robot arm is built and works, with hands-on programming through the "Color sorting station" game.',
       },
       {
         id: 'robot-sinh-hoc',
@@ -387,9 +387,9 @@ export const en = {
         stage: 'thcs',
         topic: 'robotics',
         icon: 'humanoid',
-        title: 'Biological robots',
+        title: 'Bio-inspired robots',
         description:
-          'Recognising animal and plant species, assembling and operating a biological robot model, then playing with it.',
+          'Recognizing animal and plant species, assembling and operating a biological robot model, then playing with it.',
       },
       {
         id: 'kham-pha-dien',
@@ -409,7 +409,7 @@ export const en = {
         icon: 'mechanics',
         title: 'Exploring mechanical design',
         description:
-          'Reading and analysing technical drawings, projections and conventions; designing, machining and assembling.',
+          'Reading and analyzing technical drawings, projections and conventions; designing, machining and assembling.',
       },
       {
         id: 'co-dien-tu',
@@ -457,7 +457,7 @@ export const en = {
         stage: 'thpt',
         topic: 'robotics',
         icon: 'water',
-        title: 'Smart water level monitoring',
+        title: 'Smart water level monitoring & control',
         description:
           'Pump motor control and sensor data, using feedback control and voice recognition to manage water level.',
       },
@@ -499,7 +499,7 @@ export const en = {
         stage: 'thpt',
         topic: 'aiot',
         icon: 'electronics',
-        title: 'Computer architecture',
+        title: 'Inside the computer',
         description:
           'The role of the CPU, mainboard, RAM and SSD/HDD, and how to pick hardware that fits a given need.',
       },
@@ -519,7 +519,7 @@ export const en = {
         stage: 'thpt',
         topic: 'aiot',
         icon: 'process',
-        title: 'Blockchain and digital data secrets',
+        title: 'Blockchain and the secrets of digital data',
         description:
           'From the history of money to blockchain, how hash links keep blocks secure, and simulating block validation.',
       },
@@ -541,7 +541,7 @@ export const en = {
         icon: 'photonics',
         title: 'Getting to know computer vision',
         description:
-          'What machine learning is for and how it is categorised, working a pipeline with a convolutional neural network.',
+          'What machine learning is for and how it is categorized, working a pipeline with a convolutional neural network.',
       },
       {
         id: 'xac-suat-hoc-may',
@@ -551,7 +551,7 @@ export const en = {
         icon: 'process',
         title: 'Probability in machine learning',
         description:
-          'Applying Naïve Bayes to historical customer data to predict behaviour, then evaluating the accuracy.',
+          'Applying Naïve Bayes to historical customer data to predict behavior, then evaluating the accuracy.',
       },
       {
         id: 'thiet-ke-website',
@@ -571,7 +571,7 @@ export const en = {
         stage: 'th-thcs',
         topic: 'robotics',
         icon: 'humanoid',
-        title: 'World of Robots',
+        title: 'World of robots',
         description:
           'Eight sessions from humanoid robots and mobile robots to robotic arms in manufacturing, wrapped up with a final project.',
       },
@@ -581,9 +581,9 @@ export const en = {
         stage: 'th-thcs',
         topic: 'robotics',
         icon: 'robot-car',
-        title: 'Robot Car Discovery',
+        title: 'Robot car discovery',
         description:
-          'Program a robot car in mBlock through sensors, colours, sound and motion, wrapped up with a final project.',
+          'Program a robot car in mBlock through sensors, colors, sound and motion, wrapped up with a final project.',
       },
       {
         id: 'lap-trinh-ai',
@@ -601,7 +601,7 @@ export const en = {
         stage: 'th-thcs',
         topic: 'aiot',
         icon: 'process',
-        title: 'Conquering the 3D World',
+        title: 'Conquering the 3D world',
         description:
           '3D design from architecture and interiors to a Newton\'s cradle and animated characters in SimLab, wrapped up with a final project.',
       },
@@ -611,9 +611,9 @@ export const en = {
         stage: 'thpt',
         topic: 'aiot',
         icon: 'scratch',
-        title: 'Website Design',
+        title: 'Website design',
         description:
-          'Interface design in Figma with Gestalt, grids, colour, typography, components, AutoLayout and prototypes, finishing with a landing page.',
+          'Interface design in Figma with Gestalt, grids, color, typography, components, AutoLayout and prototypes, finishing with a landing page.',
       },
       {
         id: 'ai-khoa-hoc-du-lieu',
@@ -621,7 +621,7 @@ export const en = {
         stage: 'thpt',
         topic: 'aiot',
         icon: 'photonics',
-        title: 'AI and Data Science',
+        title: 'AI and data science',
         description:
           'From artificial intelligence and Python to object detection with YOLO: training and evaluating models and building an AI app.',
       },
@@ -632,7 +632,7 @@ export const en = {
         topic: 'robotics',
         icon: 'electronics',
         comingSoon: true,
-        title: 'World of Electronics',
+        title: 'World of electronics',
         description:
           'Three modules: Mini Drone, Mini Robot and IoT smart kit.',
       },
@@ -640,12 +640,12 @@ export const en = {
   },
 
   facilities: {
-    eyebrow: 'Facilities',
+    eyebrow: 'Spaces & equipment',
     title: 'A space to create and learn',
     description:
-      'Every machine is open to learners and the community, with technicians on hand to guide you.',
+      'An open making space with a wide range of equipment, where our specialists support you directly as you research and build your products.',
     // `{title}` is replaced with the area name at render time.
-    imageAlt: '{title} in the FabLab EIU workshop',
+    imageAlt: '{title} in the EIU FabLab workshop',
     // Two spaces (since 2026-12-10). `id` is the `#facilities-<id>` menu anchor — not translated.
     groups: [
       {
@@ -676,7 +676,7 @@ export const en = {
       {
         id: 'workshop',
         group: 'fablab',
-        title: 'Workshop',
+        title: 'Machine shop',
         description:
           'CNC mills, a lathe, a scroll saw and a laser cutter for wood, plastic, metal and sheet materials.',
       },
@@ -690,7 +690,7 @@ export const en = {
       {
         id: 'stem-showcase',
         group: 'stemlab',
-        title: 'STEM showcase',
+        title: 'STEM showcase area',
         description: 'STEM kits and models on display for students to see and explore.',
       },
       {
@@ -721,7 +721,7 @@ export const en = {
         type: 'Resin 3D printer',
         specs: [
           { id: 'technology', label: 'Printing technology', detail: 'SLA – Stereolithography Apparatus; LFS – Low Force Stereolithography' },
-          { id: 'print-size', label: 'Maximum print size', detail: '145x145x185 mm (W – D – H)' },
+          { id: 'print-size', label: 'Maximum print size', detail: '145 × 145 × 185 mm (W × D × H)' },
           { id: 'layer', label: 'Layer thickness', detail: '25 – 300 µm' },
           { id: 'material', label: 'Material', detail: 'Resin' },
         ],
@@ -733,7 +733,7 @@ export const en = {
         type: '3D printer',
         specs: [
           { id: 'technology', label: 'Printing technology', detail: 'FFF – Fused Filament Fabrication' },
-          { id: 'print-size', label: 'Maximum print size', detail: '150x150x150 mm (W – D – H)' },
+          { id: 'print-size', label: 'Maximum print size', detail: '150 × 150 × 150 mm (W × D × H)' },
           { id: 'layer', label: 'Layer thickness', detail: '150 – 300 µm (minimum 100 µm)' },
           { id: 'material-diameter', label: 'Material diameter', detail: '1.75 mm' },
           { id: 'material', label: 'Material', detail: 'ABS, PLA, TPU' },
@@ -751,7 +751,7 @@ export const en = {
         type: '3D printer',
         specs: [
           { id: 'technology', label: 'Printing technology', detail: 'FFF – Fused Filament Fabrication' },
-          { id: 'print-size', label: 'Maximum print size', detail: '240x190x200 mm (W – D – H)' },
+          { id: 'print-size', label: 'Maximum print size', detail: '240 × 190 × 200 mm (W × D × H)' },
           { id: 'layer', label: 'Layer thickness', detail: '150 – 300 µm (minimum 100 µm)' },
           { id: 'material-diameter', label: 'Material diameter', detail: '1.75 mm' },
           { id: 'material', label: 'Material', detail: 'ABS, PLA, TPU' },
@@ -769,8 +769,8 @@ export const en = {
         type: '3D scanner',
         specs: [
           { id: 'mode', label: 'Mode', detail: 'Fixed scan – Automatic scan' },
-          { id: 'min-size', label: 'Minimum object size', detail: '30x30x30 mm' },
-          { id: 'max-size', label: 'Maximum object size', detail: '200x200x200 mm' },
+          { id: 'min-size', label: 'Minimum object size', detail: '30 × 30 × 30 mm' },
+          { id: 'max-size', label: 'Maximum object size', detail: '200 × 200 × 200 mm' },
           { id: 'speed', label: 'Scanning speed', detail: '4 s' },
           { id: 'formats', label: 'Output formats', detail: 'OBJ, STL, ASC, PLY' },
           { id: 'camera', label: 'Camera resolution', detail: '1.3 megapixels' },
@@ -784,11 +784,11 @@ export const en = {
         name: 'Epilog Mini Helix 18',
         type: 'Laser cutter',
         specs: [
-          { id: 'table-size', label: 'Table size', detail: '18″ x 12″ (457 x 305 mm)' },
+          { id: 'table-size', label: 'Table size', detail: '18″ × 12″ (457 × 305 mm)' },
           { id: 'thickness', label: 'Material thickness (max)', detail: '4″ (102 mm)' },
           { id: 'power', label: 'Laser power', detail: '40 W' },
           { id: 'resolution', label: 'Resolution', detail: '75 – 1200 DPI' },
-          { id: 'connection', label: 'Connection', detail: 'Ethernet T-Base cable or USB' },
+          { id: 'connection', label: 'Connection', detail: 'Ethernet or USB' },
         ],
       },
       {
@@ -797,8 +797,8 @@ export const en = {
         name: 'Roland SRM-20',
         type: 'CNC milling machine',
         specs: [
-          { id: 'table-size', label: 'Table size', detail: '100 x 100 mm' },
-          { id: 'connection', label: 'Connection', detail: 'Ethernet T-Base cable or USB' },
+          { id: 'table-size', label: 'Table size', detail: '100 × 100 mm' },
+          { id: 'connection', label: 'Connection', detail: 'Ethernet or USB' },
         ],
       },
       {
@@ -807,9 +807,9 @@ export const en = {
         name: 'Proxxon FF500',
         type: 'Milling machine',
         specs: [
-          { id: 'machine-size', label: 'Machine size', detail: '400 x 125 x 780 mm (W – D – H)' },
-          { id: 'workpiece-size', label: 'Workpiece size', detail: '450 x 270 x 60 mm (W – D – H)' },
-          { id: 'power', label: 'Spindle power', detail: 'BLDC 400 W' },
+          { id: 'machine-size', label: 'Machine size', detail: '400 × 125 × 780 mm (W × D × H)' },
+          { id: 'workpiece-size', label: 'Workpiece size', detail: '450 × 270 × 60 mm (L × W × H)' },
+          { id: 'power', label: 'Motor power', detail: 'BLDC 400 W' },
         ],
       },
       {
@@ -818,9 +818,9 @@ export const en = {
         name: 'Proxxon PD400',
         type: 'Lathe',
         specs: [
-          { id: 'machine-size', label: 'Machine size', detail: '900 x 400 x 300 mm (W – D – H)' },
-          { id: 'workpiece-size', label: 'Workpiece size', detail: '450 x 270 mm (L – D)' },
-          { id: 'power', label: 'Spindle power', detail: '550 W' },
+          { id: 'machine-size', label: 'Machine size', detail: '900 × 400 × 300 mm (L × W × H)' },
+          { id: 'workpiece-size', label: 'Workpiece size', detail: '450 × 270 × 60 mm (L × W × H)' },
+          { id: 'power', label: 'Motor power', detail: '550 W' },
         ],
       },
       {
@@ -829,9 +829,9 @@ export const en = {
         name: 'Proxxon DS460',
         type: 'Scroll saw',
         specs: [
-          { id: 'machine-size', label: 'Machine size', detail: '900 x 400 x 300 mm (W – D – H)' },
-          { id: 'workpiece-size', label: 'Workpiece size', detail: '450 x 270 x 60 mm (W – D – H)' },
-          { id: 'power', label: 'Power', detail: '550 W' },
+          { id: 'machine-size', label: 'Machine size', detail: '900 × 400 × 300 mm (L × W × H)' },
+          { id: 'workpiece-size', label: 'Workpiece size', detail: '450 × 270 × 60 mm (L × W × H)' },
+          { id: 'power', label: 'Motor power', detail: '550 W' },
         ],
       },
       {
@@ -870,7 +870,7 @@ export const en = {
     specsHide: 'Hide specifications',
     close: 'Close',
     photoAlt: 'Photo of {title}',
-    items: [{ id: 'workshop-laser', facility: 'workshop', caption: 'Laser cutting corner' }],
+    items: [{ id: 'workshop-laser', facility: 'workshop', caption: 'Laser cutter station' }],
   },
 
   // FabLab projects. Source: fablab.eiu.edu.vn/en/projects/. The source page gives no
@@ -878,7 +878,7 @@ export const en = {
   projects: {
     eyebrow: 'Projects',
     title: 'Made in our workshop',
-    description: 'Models and products designed and built at FabLab EIU — from STEM teaching kits to robots and medical models.',
+    description: 'Research projects, models and technology products designed, built and developed at EIU FabLab.',
     imageAlt: 'Photo of the {title} project',
     previous: 'Previous project',
     next: 'Next project',
@@ -910,25 +910,25 @@ export const en = {
         id: 'jaw-model',
         title: 'Skull model for surgery',
         description:
-          'A skull model made by 3D printing so that doctors can practise before operating on a real patient.',
+          'A skull model made by 3D printing so that doctors can practice before operating on a real patient.',
       },
       {
         id: 'smart-light',
         title: 'Micro:bit smart light',
         description:
-          'The light changes colour and brightness with a push button or from a phone, or turns on automatically when someone is present in low light.',
+          'The light changes color and brightness with a push button or from a phone, or turns on automatically when someone is present in low light.',
       },
       {
         id: 'refraction-model',
         title: 'Physics training kit',
         description:
-          'A physics teaching kit for the Laser & Fibre Optics STEM class that shows the refraction of light.',
+          'A physics teaching kit for the Laser & Fiber Optics STEM class that shows the refraction of light.',
       },
       {
         id: 'mcr-racing-car',
-        title: 'EIU – MCR racing car',
+        title: 'MCR race car – EIU',
         description:
-          'Racing car models help students improve their specialised knowledge.',
+          'The MCR race car model helps students deepen their specialized knowledge through hands-on building.',
       },
       {
         id: 'hydroponic-garden',
@@ -941,9 +941,9 @@ export const en = {
 
   partners: {
     eyebrow: 'Partners',
-    title: 'The organisations behind FabLab EIU',
+    title: 'Partnering with EIU FabLab',
     description:
-      'The institutions and schools cooperate with EIU FabLab to bring technology closer to the community.',
+      'Organizations and schools working with EIU FabLab to bring technology closer to the community.',
     // `{name}` is replaced with the partner name at render time.
     logoAlt: '{name} logo',
 
@@ -953,7 +953,7 @@ export const en = {
      * do NOT source a logo elsewhere and attach it here.
      */
     items: [
-      { id: 'eiu', name: 'Trường Đại học Quốc tế Miền Đông' },
+      { id: 'eiu', name: 'Eastern International University' },
       // { id: 'becamex', name: 'Becamex' },
       // { id: 'bbi', name: 'Becamex Business Incubator' },
       { id: 'vietanh', name: 'Hệ thống trường Việt Anh' },
@@ -970,7 +970,7 @@ export const en = {
     eyebrow: 'Events',
     title: 'Annual activities & competitions',
     description:
-      'Competitions, seminars and workshops run by FabLab EIU for students, pupils and the wider community.',
+      'Competitions, seminars and workshops run by EIU FabLab for university students, school students and the wider community.',
     previous: 'Previous activity',
     next: 'Next activity',
     goTo: 'Go to activity',
@@ -994,7 +994,7 @@ export const en = {
     kinds: {
       competition: 'Competition',
       seminar: 'Seminar',
-      workshop: 'Workshop',
+      workshop: 'Machine shop',
       partnership: 'Partnership',
     },
 
@@ -1011,7 +1011,7 @@ export const en = {
         id: 'competitions',
         title: 'Competitions',
         description:
-          'Two annual contests run by FabLab EIU, open to university and high-school students across southern Vietnam.',
+          'Two annual contests run by EIU FabLab, open to university and high-school students across southern Vietnam.',
         kinds: ['competition'],
         // Full-width video banner (each competition's video is attached in the dashboard).
         videoBanner: true,
@@ -1037,7 +1037,7 @@ export const en = {
       {
         id: 'drone-soccer',
         kind: 'competition',
-        date: '6 Jun 2026',
+        date: 'Jun 6, 2026',
         title: 'EIU Drone Soccer Championship 2026',
         description:
           'A drone soccer tournament hosted by EIU FabLab. Official matches run from 07:00 to 12:00 in room 101, building B3, Eastern International University.',
@@ -1045,10 +1045,10 @@ export const en = {
       {
         id: 'mcr-2026',
         kind: 'competition',
-        date: '21–29 Mar 2026',
-        title: 'EIU MCR 2026 — Autonomous car programming',
+        date: 'Mar 21–29, 2026',
+        title: 'EIU MCR 2026 — Autonomous race car programming',
         description:
-          'EIU Microcontroller Car Rally, 2026 season: heat 1 on 21 March, heat 2 on 22 March and the grand final on 29 March. Registration runs from 4 January to 28 February 2026.',
+          'EIU Microcontroller Car Rally, 2026 season: qualifying round 1 on March 21, qualifying round 2 on March 22 and the grand final on March 29. Registration runs from January 4 to February 28, 2026.',
       },
       {
         id: 'racing-cup',
@@ -1061,7 +1061,7 @@ export const en = {
       {
         id: 'ws26-fablab-intro',
         kind: 'workshop',
-        date: '21 Oct 2026',
+        date: 'Oct 21, 2026',
         title: 'Getting started with FabLab',
         description:
           'An introduction to the FabLab creative space for students. Participants got to know the technology equipment, learned how to use it and how to apply it in study, research and practice — turning ideas into real products.',
@@ -1071,10 +1071,10 @@ export const en = {
       {
         id: 'ws26-lantern',
         kind: 'workshop',
-        date: '23 Sep 2026',
+        date: 'Sep 23, 2026',
         title: 'Mid-Autumn lantern making',
         description:
-          'Make your own Mid-Autumn lantern from wood and acrylic, cut and engraved on the laser cutter. Participants were guided through sketching ideas and choosing a design, assembling it, then decorating and finishing the lantern.',
+          'A workshop making Mid-Autumn lanterns from wood and acrylic, cut and engraved on the laser cutter. Participants were guided through sketching ideas and choosing a design, assembling it, then decorating and finishing their lantern.',
         time: 'Wednesday, 2:00–4:00 pm',
         venue: 'Room 204, Block B11, EIU FabLab',
         fee: '60,000 VND',
@@ -1083,10 +1083,10 @@ export const en = {
       {
         id: 'ws26-bouquet',
         kind: 'workshop',
-        date: '12 Aug 2026',
-        title: 'Youthful bouquets',
+        date: 'Aug 12, 2026',
+        title: 'Bouquets of youth',
         description:
-          'A DIY workshop making handmade bouquets for loved ones or for yourself. Participants combined small flower stems with hand-modelled characters into a bouquet of their own, with a wish carried in every detail.',
+          'A DIY workshop making handmade bouquets for loved ones or for yourself. Participants combined small flower stems with hand-modeled characters into a bouquet of their own, with a wish carried in every detail.',
         time: 'Wednesday, 2:00–4:00 pm',
         venue: 'Room 202, Block B11, EIU FabLab',
         registerClosed: true,
@@ -1094,11 +1094,11 @@ export const en = {
       {
         id: 'ws26-decoden',
         kind: 'workshop',
-        date: '22 Jul 2026',
-        title: 'Decoden cream-glue decorating',
+        date: 'Jul 22, 2026',
+        title: 'Decoden (whipped-cream glue) decorating',
         description:
           'A DIY workshop decorating everyday items with cream glue and charms. Participants decorated hairbrushes, phone cases, mirrors and other accessories, each with its own personality.',
-        time: 'Wednesday, morning 9:00–11:00 am, afternoon 2:00–4:00 pm',
+        time: 'Wednesday, 9:00–11:00 am & 2:00–4:00 pm',
         venue: 'Room 202, Block B11, EIU FabLab',
         fee: '35,000 VND per person',
         registerClosed: true,
@@ -1106,10 +1106,10 @@ export const en = {
       {
         id: 'ws26-beads',
         kind: 'workshop',
-        date: '1 Jul 2026',
+        date: 'Jul 1, 2026',
         title: 'Beaded bracelets',
         description:
-          'Part of the DIY craft workshop series. Participants designed and strung beads into a bracelet of their own, free to choose colours and details, and took it home. Each piece is a small gift showing the care and personality of its maker.',
+          'Part of the DIY craft workshop series. Participants designed and strung beads into a bracelet of their own, free to choose colors and details, and took it home. Each piece is a small gift showing the care and personality of its maker.',
         time: 'Wednesday, morning and afternoon sessions',
         venue: 'Room 305, Block B11, EIU FabLab',
         registerClosed: true,
@@ -1117,11 +1117,11 @@ export const en = {
       {
         id: 'ws26-glass',
         kind: 'workshop',
-        date: '10 Jun 2026',
+        date: 'Jun 10, 2026',
         title: 'Glass painting',
         description:
           'A cheerful, relaxing DIY workshop for students after class. Everyone designed and decorated a glass in their own style. The session was lively, and every glass became a piece bearing its maker’s mark.',
-        time: 'Wednesday, morning 9:00–11:00 am, afternoon 2:00–4:00 pm',
+        time: 'Wednesday, 9:00–11:00 am & 2:00–4:00 pm',
         venue: 'Room 305, Block B11, EIU FabLab',
         fee: '35,000 VND per person (materials included)',
         registerClosed: true,
@@ -1129,11 +1129,11 @@ export const en = {
       {
         id: 'ws26-clay',
         kind: 'workshop',
-        date: '27 May 2026',
+        date: 'May 27, 2026',
         title: 'Creating with Clay',
         description:
           'A DIY workshop to unwind and connect after class. Participants used Mont Marte air-dry clay and acrylic paint to model small, cute pieces to take home. Students and university staff joined in together.',
-        time: 'Wednesday, session 1 9:00–11:00 am, session 2 2:00–4:00 pm',
+        time: 'Wednesday, session 1: 9:00–11:00 am, session 2: 2:00–4:00 pm',
         venue: 'Room 209, Block B11, EIU FabLab',
         fee: '35,000 VND per person (materials included)',
         registerClosed: true,
@@ -1141,10 +1141,10 @@ export const en = {
       {
         id: 'ws26-git',
         kind: 'workshop',
-        date: '20 May 2026',
+        date: 'May 20, 2026',
         title: 'Getting started with Git and GitHub',
         description:
-          'A workshop on managing source code, working in teams and “rescuing code” for course projects. Participants learned Git and GitHub from scratch: the pull → add → commit → push workflow, working with branches (branch, merge) and hands-on teamwork. Many programming enthusiasts took part.',
+          'A workshop on managing source code, working in teams and “rescuing code” for coursework projects. Participants learned Git and GitHub from scratch: the pull → add → commit → push workflow, branching and merging, and hands-on teamwork. Many programming enthusiasts took part.',
         time: 'Wednesday, 2:00–4:00 pm',
         venue: 'Room 305, Block B11, EIU FabLab',
         registerClosed: true,
@@ -1152,10 +1152,10 @@ export const en = {
       {
         id: 'ws26-mech-design',
         kind: 'workshop',
-        date: '15 Apr 2026',
+        date: 'Apr 15, 2026',
         title: 'Mechanical design basics',
         description:
-          'For engineering-minded students who need mechanical design for course or personal projects. Topics covered mechanical design thinking, technical standards and hands-on design in software, with a sharing session and plenty of focused practice.',
+          'For engineering-minded students who need to learn mechanical design for course or personal projects. Topics covered mechanical design thinking, technical standards and hands-on design in software, with a sharing session and plenty of focused practice.',
         time: 'Wednesday, 2:00–4:00 pm',
         venue: 'Room 305, Block B11, EIU FabLab',
         registerClosed: true,
@@ -1163,22 +1163,22 @@ export const en = {
       {
         id: 'uav-f1tenth',
         kind: 'workshop',
-        date: '27 Jan 2026',
+        date: 'Jan 27, 2026',
         title: 'UAV & F1TENTH workshop series',
         description:
-          'A long-running workshop series for students interested in autonomous robots, starting 27 January 2026. Phase 1 builds the foundations: Ubuntu and Linux, core maths, ROS 2 and its key concepts, and ROS 2 programming in simulation before moving to real drones and F1TENTH cars — preparing for the advanced phase 2.',
+          'A long-running workshop series for students interested in autonomous robots, starting January 27, 2026. Phase 1 builds the foundations: Ubuntu and Linux, core math, ROS 2 and its key concepts, and ROS 2 programming in simulation before moving to real drones and F1TENTH cars — preparing for the advanced phase 2.',
         details:
-          'Getting started with Ubuntu and the Linux environment.\n\nCore maths review: calculus, linear algebra, probability and statistics.\n\nROS 2 and its core concepts: Workspace, Package, Node, Topic, Service, Action.\n\nROS 2 programming in simulation, then connecting to real models such as drones and F1TENTH cars.',
+          'Getting started with Ubuntu and the Linux environment.\n\nCore math review: calculus, linear algebra, probability and statistics.\n\nROS 2 and its core concepts: Workspace, Package, Node, Topic, Service, Action.\n\nROS 2 programming in simulation, then connecting to real models such as drones and F1TENTH cars.',
         registerClosed: true,
       },
       {
         id: 'ws26-machines',
         kind: 'workshop',
-        date: '14 Jan 2026',
+        date: 'Jan 14, 2026',
         title: 'Using the FabLab workshop machines',
         description:
-          'For students who love making, engineering and DIY, or who need machines for course and personal projects. Participants learned the procedures and safety rules for working at FabLab and practised hands-on with basic mechanical machines, so they can use them confidently for study, research and building products.',
-        time: 'Wednesday, morning 9:00–11:00 am, afternoon 2:00–4:00 pm',
+          'For students who love making, engineering and DIY, or who need machines for course and personal projects. Participants learned the procedures and safety rules for working at FabLab and practiced hands-on with basic mechanical machines, so they can use them confidently for study, research and building products.',
+        time: 'Wednesday, 9:00–11:00 am & 2:00–4:00 pm',
         venue: 'Room 204, Block B11, EIU FabLab',
         registerClosed: true,
       },
@@ -1187,13 +1187,13 @@ export const en = {
 
   team: {
     eyebrow: 'Our team',
-    title: 'Our Team',
+    title: 'Our team',
     description:
       'Engineers, STEM specialists and instructors who teach the classes, run the machines and stay with you through every project.',
     // `{name}` is replaced with the member name at render time.
     photoAlt: 'Portrait of {name}',
-    previous: 'Previous team members',
-    next: 'Next team members',
+    previous: 'Previous team member',
+    next: 'Next team member',
 
     /**
      * Names and titles taken VERBATIM from FabLab's own "Về chúng tôi" page on
@@ -1227,21 +1227,21 @@ export const en = {
       { id: 'phuoc', name: 'Nguyễn Hữu Phước', role: 'STEM Specialist', education: 'MSc in Materials Science' },
       { id: 'hien', name: 'Lư Thị Thu Hiền', role: 'STEM Specialist', education: 'MSc in Inorganic Chemistry' },
       { id: 'minh', name: 'Trần Hán Minh', role: 'STEM Specialist', education: 'BEng in Software Engineering' },
-      { id: 'manh', name: 'Đinh Thế Mạnh', role: 'STEM Specialist', education: 'BSc in Electrical & Electronics' },
-      { id: 'thy', name: 'Nguyễn Nam Thy', role: 'STEM Specialist', education: 'BSc in Physics' },
+      { id: 'manh', name: 'Đinh Thế Mạnh', role: 'STEM Specialist', education: 'BSc in Electrical and Electronic Engineering' },
+      { id: 'thy', name: 'Nguyễn Nam Thy', role: 'STEM Specialist', education: 'BSc in Nuclear Physics' },
       { id: 'tran', name: 'Thạch Thị Huyền Trân', role: 'STEM Specialist', education: 'BSc in Theoretical Physics' },
       { id: 'huan', name: 'Trần Khắc Huân', role: 'STEM Specialist', education: 'BEng in Software Engineering' },
       { id: 'phuong', name: 'Hoàng Ngọc Phương', role: 'STEM Specialist', education: 'MSc in Mechatronics' },
       { id: 'linh', name: 'Võ Đoàn Linh', role: 'Technician', education: 'BEng in Automation Engineering' },
       { id: 'nhat', name: 'Trần Duy Nhất', role: 'Technician', education: 'BEng in Automation Engineering' },
-      { id: 'tinh', name: 'Đỗ Trung Tính', role: 'Technician', education: 'BEng in Electrical & Electronics' },
+      { id: 'tinh', name: 'Đỗ Trung Tính', role: 'Technician', education: 'BEng in Electrical and Electronic Engineering' },
       { id: 'nhi', name: 'Võ Hoàng Yến Nhi', role: 'Technician', education: 'BEng in Automation Engineering' },
     ],
   },
 
   testimonials: {
     eyebrow: 'Testimonials',
-    title: 'What learners say about FabLab EIU',
+    title: 'What learners say about EIU FabLab',
     previous: 'Previous testimonial',
     next: 'Next testimonial',
     goTo: 'Go to testimonial',
@@ -1252,7 +1252,7 @@ export const en = {
         quote:
           'It was the first time I saw my own drawing become something I could hold in my hand. That feeling is why I want to study engineering.',
         name: 'Nguyen Minh Anh',
-        role: 'CNC Machining course',
+        role: 'CNC Machining course student',
       },
       {
         id: 't2',
@@ -1274,9 +1274,9 @@ export const en = {
   finalCta: {
     title: 'Your idea deserves to be built',
     description:
-      'Enroll in a course, or simply drop by to see what we are making. The door at FabLab EIU is always open.',
+      'Register for a course, or simply drop by to see what we are making. The door at EIU FabLab is always open.',
     buttons: [
-      { id: 'primary', label: 'Enroll in a course', style: 'primary', arrow: true, action: 'register' },
+      { id: 'primary', label: 'Register for a course', style: 'primary', arrow: true, action: 'register' },
       { id: 'secondary', label: 'Get in touch', style: 'secondary', action: 'link', href: '#contact' },
     ],
   },
@@ -1287,18 +1287,18 @@ export const en = {
     description: 'Leave your details and EIU FabLab will get back to you with advice on a suitable course.',
     tabs: {
       label: 'Registration type',
-      member: 'FabLab membership',
-      course: 'Courses',
+      member: 'Membership',
+      course: 'Course',
     },
     course: 'Course of interest',
     courseNone: 'Not sure yet — please advise',
-    studentHeading: 'Student',
+    studentHeading: 'Student details',
     studentName: 'Student full name',
     studentGrade: 'Year of birth or grade',
     studentGradeHint: 'E.g. 2014 or grade 6',
     school: 'Current school',
-    parentHeading: 'Parent or guardian',
-    parentName: 'Parent full name',
+    parentHeading: 'Parent/guardian details',
+    parentName: 'Parent or guardian full name',
     phone: 'Phone number',
     email: 'Email',
     note: 'Note',
@@ -1307,11 +1307,11 @@ export const en = {
     optional: 'optional',
     consent: 'I agree that EIU FabLab may process the information above to contact me about courses.',
     privacy:
-      'Your information is used only for course advice and class placement, is managed by EIU FabLab (Eastern International University) and kept for at most 12 months. You can withdraw consent or ask for deletion at {email} (Decree 13/2023/ND-CP).',
-    submit: 'Send registration',
+      'Your information is used only for course advice and class placement. It is managed by EIU FabLab (Eastern International University) and kept for no more than 12 months. You can withdraw consent or request deletion by emailing {email} (Decree No. 13/2023/ND-CP).',
+    submit: 'Submit registration',
     submitting: 'Sending…',
     close: 'Close',
-    errorSummary: 'Please check {count} fields below.',
+    errorSummary: 'Please review the fields below ({count}).',
     errors: {
       required: 'Please fill in this field.',
       phone: 'Phone number looks wrong (e.g. 0912 345 678).',
@@ -1320,10 +1320,10 @@ export const en = {
       tooLong: 'This is too long.',
       rateLimited: 'Too many attempts in a row. Please try again in a few minutes.',
       paused: 'Online registration is paused. Please call {phone}.',
-      network: 'Could not send. Please try again or call {phone}.',
+      network: 'We couldn\'t send your registration. Please try again or call {phone}.',
       age: 'Members must be 16 or older. Younger students, please register for a course.',
       birthYear: 'Year of birth looks wrong (e.g. 2004).',
-      role: 'Please choose one.',
+      role: 'Please choose an option.',
       event: 'This event is not taking online registrations right now. Please reload the page or contact FabLab.',
     },
     success: {
@@ -1341,29 +1341,29 @@ export const en = {
       birthYearHint: 'E.g. 2004',
       role: 'You are',
       roleNone: 'Choose one',
-      organization: 'School or organisation',
+      organization: 'School or organization',
       interests: 'Areas of interest',
       notePlaceholder: 'Projects you want to build, when you can come to the lab…',
       consent: 'I agree that EIU FabLab may process the information above to contact me about membership.',
       privacy:
-        'Your information is used only for contacting you and managing membership, is managed by EIU FabLab (Eastern International University) and kept for at most 12 months. You can withdraw consent or ask for deletion at {email} (Decree 13/2023/ND-CP).',
+        'Your information is used only to contact you and manage membership. It is managed by EIU FabLab (Eastern International University) and kept for no more than 12 months. You can withdraw consent or request deletion by emailing {email} (Decree No. 13/2023/ND-CP).',
     },
     event: {
       description: 'Leave your details and EIU FabLab will contact you to confirm your place.',
       eventLabel: 'Registering for',
-      heading: 'Participant',
+      heading: 'Participant details',
       fullName: 'Participant full name',
       birthYear: 'Year of birth',
       birthYearHint: 'E.g. 2008',
-      organization: 'School or organisation',
+      organization: 'School or organization',
       parentName: 'Parent or guardian full name',
       parentNote:
-        'Participants under 16: a parent or guardian fills in their own name and phone number and gives consent on their behalf.',
+        'Participants under 16: a parent or guardian enters their own name and phone number and gives consent on the participant\'s behalf.',
       notePlaceholder: 'Questions for FabLab, support you need…',
       consent:
-        'I am the participant and aged 16 or over, or the parent / guardian of the participant, and I agree that EIU FabLab may process the information above to contact me about the event.',
+        'I am the participant and am 16 or older, or I am the participant\'s parent or guardian, and I agree that EIU FabLab may process the information above to contact me about the event.',
       privacy:
-        'Your information is used only for contacting you and running the event, is managed by EIU FabLab (Eastern International University) and kept for at most 12 months. You can withdraw consent or ask for deletion at {email} (Decree 13/2023/ND-CP).',
+        'Your information is used only to contact you and run the event. It is managed by EIU FabLab (Eastern International University) and kept for no more than 12 months. You can withdraw consent or request deletion by emailing {email} (Decree No. 13/2023/ND-CP).',
     },
     memberRoles: {
       'eiu-student': 'EIU student',
@@ -1390,10 +1390,10 @@ export const en = {
         links: [
           { id: 'about', label: 'About us', href: '#about' },
           // Points at the whole section; the label must stay generic so it does
-          // not clash with the "STEM Courses" link in the Programmes column,
+          // not clash with the "STEM experience topics" link in the Programmes column,
           // which targets the `#courses-stem` anchor specifically.
-          { id: 'courses', label: 'Courses', href: '#courses' },
-          { id: 'facilities', label: 'Facilities', href: '#facilities' },
+          { id: 'courses', label: 'Course', href: '#courses' },
+          { id: 'facilities', label: 'Spaces & equipment', href: '#facilities' },
           { id: 'projects', label: 'Projects', href: '#projects' },
           { id: 'activities', label: 'Activities & competitions', href: '#activities' },
         ],
@@ -1402,10 +1402,10 @@ export const en = {
         id: 'programs',
         title: 'Programs',
         links: [
-          { id: 'stem', label: 'STEM Courses', href: '#courses-stem' },
-          { id: 'experience', label: 'STEM Experience Programs', href: '#courses-experience' },
-          { id: 'community', label: 'Community projects', href: '#about' },
-          { id: 'research', label: 'Research & Startups', href: '#about' },
+          { id: 'stem', label: 'STEM experience topics', href: '#courses-stem' },
+          { id: 'experience', label: 'STEM experience programs', href: '#courses-experience' },
+          { id: 'community', label: 'Partners', href: '#about' },
+          { id: 'research', label: 'Research & start-ups', href: '#about' },
         ],
       },
     ],
@@ -1425,7 +1425,7 @@ export const en = {
         { id: 'website', label: 'EIU website', href: '#' },
       ],
     },
-    copyright: 'FabLab EIU. Proudly serving the community.',
+    copyright: 'EIU FabLab. Proudly serving the community.',
   },
     // Seasonal events — see the note in vi.js.
   seasonal: {
@@ -1440,7 +1440,7 @@ export const en = {
         popup: true,
         start: '2027-01-28',
         end: '2027-02-14',
-        title: 'Happy Lunar New Year 2027',
+        title: 'Happy Lunar New Year 2027 – Year of the Goat',
         body: 'EIU FabLab wishes you and your family a peaceful new year full of fresh ideas. Start the year with a creative course at FabLab.',
         ctaAction: 'register',
         ctaLabel: 'Register for a course',
@@ -1459,9 +1459,9 @@ export const en = {
         start: '2027-09-08',
         end: '2027-09-16',
         title: 'A joyful Mid-Autumn Festival with EIU FabLab',
-        body: 'Wishing every child a happy moon festival. Explore our hands-on STEM programmes for school students.',
+        body: 'Wishing every child a happy Mid-Autumn Festival. Explore our hands-on STEM programs for school students.',
         ctaAction: 'link',
-        ctaLabel: 'See programmes',
+        ctaLabel: 'See programs',
         href: '#courses-experience',
         colorPrimary: '#b34700',
         colorSurface: '#fff1dc',
@@ -1495,9 +1495,9 @@ export const en = {
         start: '2026-10-25',
         end: '2026-11-01',
         title: 'A creative Halloween with EIU FabLab',
-        body: 'EIU FabLab wishes you a fun Halloween. Explore our hands-on STEM programmes and make something of your very own.',
+        body: 'EIU FabLab wishes you a fun Halloween. Explore our hands-on STEM programs and make something of your very own.',
         ctaAction: 'link',
-        ctaLabel: 'See programmes',
+        ctaLabel: 'See programs',
         href: '#courses-experience',
         colorPrimary: '#c2410c',
         colorSurface: '#fff7ed',
@@ -1549,7 +1549,7 @@ export const en = {
     birthYear: 'Year of birth',
     birthYearHint: 'E.g. 2004',
     parentName: 'Parent or guardian full name',
-    parentNote: 'Under 16: a parent or guardian fills in their own name and gives consent on their behalf.',
+    parentNote: 'Under 16: a parent or guardian enters their own name and gives consent on the participant\'s behalf.',
     adultOnly: 'This form is for people aged 16 or over.',
     closedMessage: 'This form is no longer accepting submissions.',
     invalid: 'This value is not valid.',
@@ -1559,13 +1559,13 @@ export const en = {
         id: 'gop-y',
         title: 'Feedback / Contact',
         description:
-          'Send EIU FabLab a question or feedback. We will get back to you by the phone number or email you leave.',
+          'Send EIU FabLab a question or feedback. We will get back to you using the phone number or email you provide.',
         submitLabel: 'Send',
         successTitle: 'Sent',
         successBody: 'Thank you. EIU FabLab will get back to you soon.',
         consent: 'I agree that EIU FabLab may process the information above to get back to me.',
         privacy:
-          'Your information is used only to get back to you, is managed by EIU FabLab (Eastern International University) and kept for at most 12 months. You can withdraw consent or ask for deletion at {email} (Decree 13/2023/ND-CP).',
+          'Your information is used only to get back to you. It is managed by EIU FabLab (Eastern International University) and kept for no more than 12 months. You can withdraw consent or request deletion by emailing {email} (Decree No. 13/2023/ND-CP).',
         closed: true,
         fields: [
           { id: 'ho-ten', label: 'Full name', help: '', fieldType: 'text', required: true },
