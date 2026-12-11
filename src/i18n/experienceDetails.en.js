@@ -35,7 +35,7 @@ export const experienceDetailsEn = {
       'Learn about sound sources and the vibrations that create sound.',
       'Learn how sound travels and which media carry it.',
       'Explore how the ear picks up sound and sends signals to the brain.',
-      'Practise transmitting sound through an interactive game.',
+      'Practice transmitting sound through an interactive game.',
     ],
   },
   'nam-cham': {
@@ -49,7 +49,7 @@ export const experienceDetailsEn = {
   'cap-quang': {
     curriculum: [
       'Learn about the refraction of light and total internal reflection.',
-      'Explore how light travels through an optical fibre.',
+      'Explore how light travels through an optical fiber.',
       'Run experiments transmitting light using refraction and total internal reflection.',
       'Take on the Morse code message challenge.',
     ],
@@ -74,7 +74,7 @@ export const experienceDetailsEn = {
     curriculum: [
       'Learn what causes water pollution.',
       'Explore the methods used to treat wastewater.',
-      'Run experiments: measuring pH, disinfecting and decolourising water, testing pool water.',
+      'Run experiments: measuring pH, disinfecting and decolorizing water, testing pool water.',
       'Apply the experiment kit to treat water.',
     ],
   },
@@ -82,7 +82,7 @@ export const experienceDetailsEn = {
     curriculum: [
       'Learn what polymers are and how they are classified.',
       'Learn about the physical and chemical properties of polymers.',
-      'Explore the difference between synthesising and processing polymers.',
+      'Explore the difference between synthesizing and processing polymers.',
       'Sort plastics by type and run polymer-making experiments.',
     ],
   },
@@ -100,7 +100,7 @@ export const experienceDetailsEn = {
     curriculum: [
       'Learn about drones and how they are used in the real world.',
       'Explore the principles of drone flight.',
-      'Practise programming a drone to fly.',
+      'Practice programming a drone to fly.',
       'Try out the Drone Soccer challenge.',
     ],
   },
@@ -108,13 +108,13 @@ export const experienceDetailsEn = {
     curriculum: [
       'Learn about the characteristics and uses of robot arms in manufacturing.',
       'Explore how a robot arm is built and how it works.',
-      'Practise programming a robot arm.',
-      'Take on the "Colour sorting station" game challenge.',
+      'Practice programming a robot arm.',
+      'Take on the "Color sorting station" game challenge.',
     ],
   },
   'robot-sinh-hoc': {
     curriculum: [
-      'Learn to recognise different animal and plant species.',
+      'Learn to recognize different animal and plant species.',
       'Explore how a biological robot model works.',
       'Assemble and operate a biological robot model.',
       'Play a game using the biological robot model.',
@@ -131,7 +131,7 @@ export const experienceDetailsEn = {
   'thiet-ke-co-khi': {
     curriculum: [
       'Learn about technical drawings, projections and drawing conventions.',
-      'Explore how to read and analyse a technical drawing.',
+      'Explore how to read and analyze a technical drawing.',
       'Design a sample product.',
       'Machine and assemble the product from the drawing.',
     ],
@@ -237,7 +237,7 @@ export const experienceDetailsEn = {
   'thi-giac-may-tinh': {
     curriculum: [
       'Get a brief introduction to machine learning.',
-      'Explore what machine learning is for and how it is categorised in practice.',
+      'Explore what machine learning is for and how it is categorized in practice.',
       'Work through a machine learning pipeline using a convolutional neural network.',
       'Apply machine learning to object recognition.',
     ],
@@ -245,8 +245,8 @@ export const experienceDetailsEn = {
   'xac-suat-hoc-may': {
     curriculum: [
       'Learn about the Naïve Bayes theorem.',
-      'Collect and analyse historical customer data.',
-      'Apply the Naïve Bayes algorithm to predict customer behaviour from that data.',
+      'Collect and analyze historical customer data.',
+      'Apply the Naïve Bayes algorithm to predict customer behavior from that data.',
       'Evaluate performance based on accuracy.',
     ],
   },

@@ -1186,6 +1186,38 @@ fanpage FabLab – EIU.
 - Nút "tiếp" của carousel có nhãn `Hoạt động tiếp theo` đã bị nối U+00A0. Bài thử tìm bằng
   `/tiếp\s+theo/`.
 
+## Bản tiếng Anh: quy ước (từ 2026-12-11, migration 035)
+
+Người dùng nhờ rà toàn bộ bản EN và đã chốt các quy ước dưới đây. Viết chữ EN mới (corpus, migration, gợi ý
+cho admin) thì theo đúng các quy ước này:
+- **Bản VI là chuẩn.** Bản EN không thêm hay bớt ý so với VI. Lượt rà này bắt được 4 nhãn số liệu lệch
+  nghĩa ("Community projects" gán cho số đối tác), cùng mô tả Hero / Khóa học / Thiết bị / Dự án còn là câu
+  cũ.
+- **Chính tả Anh-Mỹ** (color, program, organization, fiber, practice, analyze…).
+- **Thương hiệu "EIU FabLab"**, không viết "FabLab EIU". Đi với mạo từ thì là "an EIU FabLab …".
+- **Cấp học theo hệ Mỹ**: Elementary school / Middle school / High school. Chip là `Elementary` /
+  `Middle school` / `High school` / `Elem./Middle`.
+- **Động từ đăng ký là "Register"** (Register now, Register for a course). Không dùng "Enroll".
+- **Ngày trên thẻ hoạt động viết kiểu Mỹ**: `Jun 6, 2026`, `Mar 21–29, 2026`.
+- **Tiêu đề và tên khóa viết sentence case**: "STEM courses", "World of robots".
+
+Migration 035 sinh bằng máy:
+- Mỗi chuỗi được chốt "còn nguyên văn cũ", dùng `json_replace` chứ không dùng `json_set`, để đường dẫn đã
+  mất thì không tạo khoá `null`.
+- Mỗi section `en` có chuỗi được sửa thì `rev` +1. Đổi 186 chuỗi; bản VI không đổi.
+- Có cả 21 chuỗi popup ở `course_detail` (chỉ dòng `handwritten`), kèm `content_counter` +1.
+- Đã thử trên bản sao database thật: đủ 18 section +1, bảng đăng ký khớp mã băm, chạy lại không đổi gì,
+  seed mới + `verify:seed` → `identical`.
+
+Corpus `hero.description` từng dính lỗi gõ "community.community.". Đã thay luôn bằng câu mới.
+
+Chưa đổi, chờ người dùng quyết:
+- **Tên đối tác** (trừ EIU) ở bản EN vẫn là tiếng Việt, chờ tên tiếng Anh chính thức. Đừng tự dịch tên tổ
+  chức có thật.
+- Tên người ở Cảm nhận bỏ dấu, còn ở Đội ngũ thì giữ dấu.
+- Bản VI có hai chỗ lệch tên: menu ghi "Khóa học trải nghiệm" còn nhóm ghi "Chương trình trải nghiệm STEM";
+  menu ghi "StemLab" còn các chỗ khác ghi "STEM Lab".
+
 ## Bẫy khi sửa i18n bằng regex
 
 `nav.switchLanguage` chứa nguyên văn chuỗi con `age: '` (switchLangu**age: '**).

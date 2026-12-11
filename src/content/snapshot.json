@@ -2,14 +2,14 @@
   "en": {
     "activities": {
       "closeDetails": "Close",
-      "description": "Competitions, seminars and workshops run by FabLab EIU for students, pupils and the wider community.",
+      "description": "Competitions, seminars and workshops run by EIU FabLab for university students, school students and the wider community.",
       "detailLink": "Visit the competition page",
       "eyebrow": "Events",
       "feeLabel": "Fee",
       "goTo": "Go to activity",
       "groups": [
         {
-          "description": "Two annual contests run by FabLab EIU, open to university and high-school students across southern Vietnam.",
+          "description": "Two annual contests run by EIU FabLab, open to university and high-school students across southern Vietnam.",
           "id": "competitions",
           "kinds": [
             "competition",
@@ -32,8 +32,8 @@
       "imageAlt": "Photo from {title}",
       "items": [
         {
-          "date": "6 Jun 2026",
-          "description": "EIU FabLab organizes the Drone Soccer Championship, providing an exciting technology playground that inspires a passion for STEM while fostering creative thinking and teamwork skills among young learners.",
+          "date": "Jun 6, 2026",
+          "description": "EIU FabLab hosted the Drone Soccer Championship, an exciting tech arena that sparks a passion for STEM and builds creative thinking and teamwork among young people.",
           "id": "drone-soccer",
           "image": {
             "height": 640,
@@ -51,8 +51,8 @@
           }
         },
         {
-          "date": "21–29 Mar 2026",
-          "description": "EIU Microcontroller Car Rally, 2026 season: heat 1 on 21 March, heat 2 on 22 March and the grand final on 29 March. Registration runs from 4 January to 28 February 2026.",
+          "date": "Mar 21–29, 2026",
+          "description": "EIU Microcontroller Car Rally, 2026 season: qualifying round 1 on March 21, qualifying round 2 on March 22 and the grand final on March 29. Registration runs from January 4 to February 28, 2026.",
           "id": "mcr-2026",
           "image": {
             "height": 640,
@@ -61,7 +61,7 @@
           },
           "kind": "competition",
           "registerClosed": true,
-          "title": "EIU MCR 2026 — Autonomous car programming",
+          "title": "EIU MCR 2026 — Autonomous race car programming",
           "video": {
             "duration": 28.9,
             "height": 482,
@@ -71,7 +71,7 @@
         },
         {
           "date": "",
-          "description": "A series of hands-on STEM activities covering diverse topics, giving students rich knowledge and practical experience.",
+          "description": "A series of hands-on STEM activities on a wide range of topics, helping students broaden their knowledge and experience.",
           "id": "trai-nghiem-stem",
           "image": {
             "height": 1066,
@@ -79,7 +79,7 @@
             "width": 1600
           },
           "kind": "activity",
-          "title": "STEM learning experience",
+          "title": "STEM experiences",
           "video": {
             "duration": 27,
             "height": 1080,
@@ -88,7 +88,7 @@
           }
         },
         {
-          "date": "21 Oct 2026",
+          "date": "Oct 21, 2026",
           "description": "An introduction to the FabLab creative space for students. Participants got to know the technology equipment, learned how to use it and how to apply it in study, research and practice — turning ideas into real products.",
           "id": "ws26-fablab-intro",
           "image": {
@@ -102,8 +102,8 @@
           "venue": "EIU FabLab, Block B11"
         },
         {
-          "date": "23 Sep 2026",
-          "description": "Make your own Mid-Autumn lantern from wood and acrylic, cut and engraved on the laser cutter. Participants were guided through sketching ideas and choosing a design, assembling it, then decorating and finishing the lantern.",
+          "date": "Sep 23, 2026",
+          "description": "A workshop making Mid-Autumn lanterns from wood and acrylic, cut and engraved on the laser cutter. Participants were guided through sketching ideas and choosing a design, assembling it, then decorating and finishing their lantern.",
           "fee": "60,000 VND",
           "id": "ws26-lantern",
           "image": {
@@ -118,8 +118,8 @@
           "venue": "Room 204, Block B11, EIU FabLab"
         },
         {
-          "date": "12 Aug 2026",
-          "description": "A DIY workshop making handmade bouquets for loved ones or for yourself. Participants combined small flower stems with hand-modelled characters into a bouquet of their own, with a wish carried in every detail.",
+          "date": "Aug 12, 2026",
+          "description": "A DIY workshop making handmade bouquets for loved ones or for yourself. Participants combined small flower stems with hand-modeled characters into a bouquet of their own, with a wish carried in every detail.",
           "id": "ws26-bouquet",
           "image": {
             "height": 489,
@@ -129,11 +129,11 @@
           "kind": "workshop",
           "registerClosed": true,
           "time": "Wednesday, 2:00–4:00 pm",
-          "title": "Youthful bouquets",
+          "title": "Bouquets of youth",
           "venue": "Room 202, Block B11, EIU FabLab"
         },
         {
-          "date": "22 Jul 2026",
+          "date": "Jul 22, 2026",
           "description": "A DIY workshop decorating everyday items with cream glue and charms. Participants decorated hairbrushes, phone cases, mirrors and other accessories, each with its own personality.",
           "fee": "35,000 VND per person",
           "id": "ws26-decoden",
@@ -144,13 +144,13 @@
           },
           "kind": "workshop",
           "registerClosed": true,
-          "time": "Wednesday, morning 9:00–11:00 am, afternoon 2:00–4:00 pm",
-          "title": "Decoden cream-glue decorating",
+          "time": "Wednesday, 9:00–11:00 am & 2:00–4:00 pm",
+          "title": "Decoden (whipped-cream glue) decorating",
           "venue": "Room 202, Block B11, EIU FabLab"
         },
         {
-          "date": "1 Jul 2026",
-          "description": "Part of the DIY craft workshop series. Participants designed and strung beads into a bracelet of their own, free to choose colours and details, and took it home. Each piece is a small gift showing the care and personality of its maker.",
+          "date": "Jul 1, 2026",
+          "description": "Part of the DIY craft workshop series. Participants designed and strung beads into a bracelet of their own, free to choose colors and details, and took it home. Each piece is a small gift showing the care and personality of its maker.",
           "id": "ws26-beads",
           "image": {
             "height": 489,
@@ -164,7 +164,7 @@
           "venue": "Room 305, Block B11, EIU FabLab"
         },
         {
-          "date": "10 Jun 2026",
+          "date": "Jun 10, 2026",
           "description": "A cheerful, relaxing DIY workshop for students after class. Everyone designed and decorated a glass in their own style. The session was lively, and every glass became a piece bearing its maker’s mark.",
           "fee": "35,000 VND per person (materials included)",
           "id": "ws26-glass",
@@ -175,12 +175,12 @@
           },
           "kind": "workshop",
           "registerClosed": true,
-          "time": "Wednesday, morning 9:00–11:00 am, afternoon 2:00–4:00 pm",
+          "time": "Wednesday, 9:00–11:00 am & 2:00–4:00 pm",
           "title": "Glass painting",
           "venue": "Room 305, Block B11, EIU FabLab"
         },
         {
-          "date": "27 May 2026",
+          "date": "May 27, 2026",
           "description": "A DIY workshop to unwind and connect after class. Participants used Mont Marte air-dry clay and acrylic paint to model small, cute pieces to take home. Students and university staff joined in together.",
           "fee": "35,000 VND per person (materials included)",
           "id": "ws26-clay",
@@ -191,13 +191,13 @@
           },
           "kind": "workshop",
           "registerClosed": true,
-          "time": "Wednesday, session 1 9:00–11:00 am, session 2 2:00–4:00 pm",
+          "time": "Wednesday, session 1: 9:00–11:00 am, session 2: 2:00–4:00 pm",
           "title": "Creating with Clay",
           "venue": "Room 209, Block B11, EIU FabLab"
         },
         {
-          "date": "20 May 2026",
-          "description": "A workshop on managing source code, working in teams and “rescuing code” for course projects. Participants learned Git and GitHub from scratch: the pull → add → commit → push workflow, working with branches (branch, merge) and hands-on teamwork. Many programming enthusiasts took part.",
+          "date": "May 20, 2026",
+          "description": "A workshop on managing source code, working in teams and “rescuing code” for coursework projects. Participants learned Git and GitHub from scratch: the pull → add → commit → push workflow, branching and merging, and hands-on teamwork. Many programming enthusiasts took part.",
           "id": "ws26-git",
           "image": {
             "height": 487,
@@ -211,8 +211,8 @@
           "venue": "Room 305, Block B11, EIU FabLab"
         },
         {
-          "date": "15 Apr 2026",
-          "description": "For engineering-minded students who need mechanical design for course or personal projects. Topics covered mechanical design thinking, technical standards and hands-on design in software, with a sharing session and plenty of focused practice.",
+          "date": "Apr 15, 2026",
+          "description": "For engineering-minded students who need to learn mechanical design for course or personal projects. Topics covered mechanical design thinking, technical standards and hands-on design in software, with a sharing session and plenty of focused practice.",
           "id": "ws26-mech-design",
           "image": {
             "height": 489,
@@ -226,9 +226,9 @@
           "venue": "Room 305, Block B11, EIU FabLab"
         },
         {
-          "date": "27 Jan 2026",
-          "description": "A long-running workshop series for students interested in autonomous robots, starting 27 January 2026. Phase 1 builds the foundations: Ubuntu and Linux, core maths, ROS 2 and its key concepts, and ROS 2 programming in simulation before moving to real drones and F1TENTH cars — preparing for the advanced phase 2.",
-          "details": "Getting started with Ubuntu and the Linux environment.\n\nCore maths review: calculus, linear algebra, probability and statistics.\n\nROS 2 and its core concepts: Workspace, Package, Node, Topic, Service, Action.\n\nROS 2 programming in simulation, then connecting to real models such as drones and F1TENTH cars.",
+          "date": "Jan 27, 2026",
+          "description": "A long-running workshop series for students interested in autonomous robots, starting January 27, 2026. Phase 1 builds the foundations: Ubuntu and Linux, core math, ROS 2 and its key concepts, and ROS 2 programming in simulation before moving to real drones and F1TENTH cars — preparing for the advanced phase 2.",
+          "details": "Getting started with Ubuntu and the Linux environment.\n\nCore math review: calculus, linear algebra, probability and statistics.\n\nROS 2 and its core concepts: Workspace, Package, Node, Topic, Service, Action.\n\nROS 2 programming in simulation, then connecting to real models such as drones and F1TENTH cars.",
           "id": "uav-f1tenth",
           "image": {
             "height": 899,
@@ -246,8 +246,8 @@
           }
         },
         {
-          "date": "14 Jan 2026",
-          "description": "For students who love making, engineering and DIY, or who need machines for course and personal projects. Participants learned the procedures and safety rules for working at FabLab and practised hands-on with basic mechanical machines, so they can use them confidently for study, research and building products.",
+          "date": "Jan 14, 2026",
+          "description": "For students who love making, engineering and DIY, or who need machines for course and personal projects. Participants learned the procedures and safety rules for working at FabLab and practiced hands-on with basic mechanical machines, so they can use them confidently for study, research and building products.",
           "id": "ws26-machines",
           "image": {
             "height": 489,
@@ -256,7 +256,7 @@
           },
           "kind": "workshop",
           "registerClosed": true,
-          "time": "Wednesday, morning 9:00–11:00 am, afternoon 2:00–4:00 pm",
+          "time": "Wednesday, 9:00–11:00 am & 2:00–4:00 pm",
           "title": "Using the FabLab workshop machines",
           "venue": "Room 204, Block B11, EIU FabLab"
         }
@@ -286,10 +286,10 @@
       "ageLabel": "Ages",
       "cardCta": "Learn more",
       "comingSoon": "Coming soon",
-      "description": "From your first lines of code to operating industrial machines — every course begins by getting your hands on the work.",
+      "description": "A journey of discovery where learners get hands-on, create and build skills through real-world activities.",
       "details": {
         "ai-khoa-hoc-du-lieu": {
-          "audience": "upper secondary students",
+          "audience": "high school students",
           "curriculum": [
             "Session 1 – Introduction to artificial intelligence",
             "Session 2 – Teaching computers to think",
@@ -306,7 +306,7 @@
             "Learn about sound sources and the vibrations that create sound.",
             "Learn how sound travels and which media carry it.",
             "Explore how the ear picks up sound and sends signals to the brain.",
-            "Practise transmitting sound through an interactive game."
+            "Practice transmitting sound through an interactive game."
           ]
         },
         "automation": {
@@ -334,14 +334,14 @@
           "curriculum": [
             "Learn about the characteristics and uses of robot arms in manufacturing.",
             "Explore how a robot arm is built and how it works.",
-            "Practise programming a robot arm.",
-            "Take on the \"Colour sorting station\" game challenge."
+            "Practice programming a robot arm.",
+            "Take on the \"Color sorting station\" game challenge."
           ]
         },
         "cap-quang": {
           "curriculum": [
             "Learn about the refraction of light and total internal reflection.",
-            "Explore how light travels through an optical fibre.",
+            "Explore how light travels through an optical fiber.",
             "Run experiments transmitting light using refraction and total internal reflection.",
             "Take on the Morse code message challenge."
           ]
@@ -382,7 +382,7 @@
           "curriculum": [
             "Learn about drones and how they are used in the real world.",
             "Explore the principles of drone flight.",
-            "Practise programming a drone to fly.",
+            "Practice programming a drone to fly.",
             "Try out the Drone Soccer challenge."
           ]
         },
@@ -484,7 +484,7 @@
           ]
         },
         "lap-trinh-ai": {
-          "audience": "primary and lower secondary students",
+          "audience": "elementary and middle school students",
           "curriculum": [
             "Session 1 – Getting started with Pictoblox",
             "Session 2 – A drawing app",
@@ -541,7 +541,7 @@
           "curriculum": [
             "Learn what causes water pollution.",
             "Explore the methods used to treat wastewater.",
-            "Run experiments: measuring pH, disinfecting and decolourising water, testing pool water.",
+            "Run experiments: measuring pH, disinfecting and decolorizing water, testing pool water.",
             "Apply the experiment kit to treat water."
           ]
         },
@@ -581,7 +581,7 @@
           "curriculum": [
             "Learn what polymers are and how they are classified.",
             "Learn about the physical and chemical properties of polymers.",
-            "Explore the difference between synthesising and processing polymers.",
+            "Explore the difference between synthesizing and processing polymers.",
             "Sort plastics by type and run polymer-making experiments."
           ]
         },
@@ -704,7 +704,7 @@
         },
         "robot-sinh-hoc": {
           "curriculum": [
-            "Learn to recognise different animal and plant species.",
+            "Learn to recognize different animal and plant species.",
             "Explore how a biological robot model works.",
             "Assemble and operate a biological robot model.",
             "Play a game using the biological robot model."
@@ -745,7 +745,7 @@
           "viOnly": true
         },
         "the-gioi-3d": {
-          "audience": "primary and lower secondary students",
+          "audience": "elementary and middle school students",
           "curriculum": [
             "Session 1 – Conquering the 3D world",
             "Session 2 – Little architects",
@@ -766,7 +766,7 @@
           ]
         },
         "the-gioi-dien-tu": {
-          "audience": "upper secondary students",
+          "audience": "high school students",
           "curriculum": [
             "Module: Mini Drone",
             "Module: Mini Robot",
@@ -774,7 +774,7 @@
           ]
         },
         "the-gioi-robot": {
-          "audience": "primary and lower secondary students",
+          "audience": "elementary and middle school students",
           "curriculum": [
             "Session 1 – Exploring the world of robots",
             "Session 2 – Humanoid robots",
@@ -789,7 +789,7 @@
         "thi-giac-may-tinh": {
           "curriculum": [
             "Get a brief introduction to machine learning.",
-            "Explore what machine learning is for and how it is categorised in practice.",
+            "Explore what machine learning is for and how it is categorized in practice.",
             "Work through a machine learning pipeline using a convolutional neural network.",
             "Apply machine learning to object recognition."
           ]
@@ -813,7 +813,7 @@
         "thiet-ke-co-khi": {
           "curriculum": [
             "Learn about technical drawings, projections and drawing conventions.",
-            "Explore how to read and analyse a technical drawing.",
+            "Explore how to read and analyze a technical drawing.",
             "Design a sample product.",
             "Machine and assemble the product from the drawing."
           ]
@@ -831,11 +831,11 @@
           "viOnly": true
         },
         "website-chuyen-sau": {
-          "audience": "upper secondary students",
+          "audience": "high school students",
           "curriculum": [
             "Session 1 – Guiding the eye with Gestalt in Figma",
             "Session 2 – Mastering layout with grid systems",
-            "Session 3 – Colour wizardry",
+            "Session 3 – Color wizardry",
             "Session 4 – Mastering typography",
             "Session 5 – Systems thinking with components",
             "Session 6 – Flexible layouts with AutoLayout",
@@ -846,8 +846,8 @@
         "xac-suat-hoc-may": {
           "curriculum": [
             "Learn about the Naïve Bayes theorem.",
-            "Collect and analyse historical customer data.",
-            "Apply the Naïve Bayes algorithm to predict customer behaviour from that data.",
+            "Collect and analyze historical customer data.",
+            "Apply the Naïve Bayes algorithm to predict customer behavior from that data.",
             "Evaluate performance based on accuracy."
           ]
         },
@@ -860,12 +860,12 @@
           ]
         },
         "xe-robot-chuyen-sau": {
-          "audience": "primary and lower secondary students",
+          "audience": "elementary and middle school students",
           "curriculum": [
             "Session 1 – Getting started with mBlock",
             "Session 2 – Coding with Panda",
             "Session 3 – Conditions and sensors",
-            "Session 4 – A world of colours",
+            "Session 4 – A world of colors",
             "Session 5 – Sound and everyday life",
             "Session 6 – Robots in motion",
             "Session 7 – Multi-purpose robots",
@@ -877,27 +877,27 @@
       "eyebrow": "STEM courses",
       "filters": {
         "all": "All",
-        "empty": "No programme matches this selection.",
+        "empty": "No program matches this selection.",
         "stage": "School level",
         "topic": "Topic"
       },
       "groups": [
         {
-          "description": "Eight-session courses that go deep into one robotics or AIoT topic, for primary, lower and upper secondary students.",
+          "description": "In-depth STEM programs built on an 8-session pathway, tailored to each age group and ability level from elementary through high school.",
           "id": "stem",
-          "title": "STEM Courses"
+          "title": "STEM courses"
         },
         {
-          "description": "Thirty short programmes that dive straight into a single field. Filter by school level and topic to find the right fit fast.",
+          "description": "More than 30 hands-on STEM topics that help students explore science, engage with technology and practice creativity in every session.",
           "filterable": true,
           "id": "experience",
-          "title": "STEM Experience Programs"
+          "title": "STEM experience programs"
         }
       ],
-      "imageAlt": "Activity at FabLab EIU illustrating the {title} course",
+      "imageAlt": "Activity at EIU FabLab illustrating the {title} course",
       "items": [
         {
-          "description": "The seasons, weather phenomena and natural disasters, then build a simulation model to understand how to prepare.",
+          "description": "Explore the seasons, weather and natural disasters, then build a simulation model to learn how to prepare.",
           "group": "experience",
           "icon": "energy",
           "id": "thien-nhien",
@@ -953,7 +953,7 @@
           "topic": "science"
         },
         {
-          "description": "Refraction and total internal reflection, how light travels through optical fibre, closing with a Morse code challenge.",
+          "description": "Refraction and total internal reflection, how light travels through optical fiber, closing with a Morse code challenge.",
           "group": "experience",
           "icon": "photonics",
           "id": "cap-quang",
@@ -995,7 +995,7 @@
           "topic": "science"
         },
         {
-          "description": "What causes water pollution and how it is treated; measuring pH, disinfecting, decolourising and testing pool water.",
+          "description": "What causes water pollution and how it is treated; measuring pH, disinfecting, decolorizing and testing pool water.",
           "group": "experience",
           "icon": "water",
           "id": "moi-truong-nuoc",
@@ -1005,7 +1005,7 @@
             "width": 760
           },
           "stage": "thpt",
-          "title": "Water environment technology",
+          "title": "Water treatment technology",
           "topic": "science"
         },
         {
@@ -1051,7 +1051,7 @@
           "topic": "robotics"
         },
         {
-          "description": "How a robot arm is built and works, with hands-on programming through the \"Colour sorting station\" game.",
+          "description": "How a robot arm is built and works, with hands-on programming through the \"Color sorting station\" game.",
           "group": "experience",
           "icon": "robotic-arm",
           "id": "canh-tay-robot",
@@ -1065,7 +1065,7 @@
           "topic": "robotics"
         },
         {
-          "description": "Recognising animal and plant species, assembling and operating a biological robot model, then playing with it.",
+          "description": "Recognizing animal and plant species, assembling and operating a biological robot model, then playing with it.",
           "group": "experience",
           "icon": "humanoid",
           "id": "robot-sinh-hoc",
@@ -1075,7 +1075,7 @@
             "width": 760
           },
           "stage": "thcs",
-          "title": "Biological robots",
+          "title": "Bio-inspired robots",
           "topic": "robotics"
         },
         {
@@ -1093,7 +1093,7 @@
           "topic": "robotics"
         },
         {
-          "description": "Reading and analysing technical drawings, projections and conventions; designing, machining and assembling.",
+          "description": "Reading and analyzing technical drawings, projections and conventions; designing, machining and assembling.",
           "group": "experience",
           "icon": "mechanics",
           "id": "thiet-ke-co-khi",
@@ -1173,7 +1173,7 @@
             "width": 760
           },
           "stage": "thpt",
-          "title": "Smart water level monitoring",
+          "title": "Smart water level monitoring & control",
           "topic": "robotics"
         },
         {
@@ -1229,7 +1229,7 @@
             "width": 760
           },
           "stage": "thpt",
-          "title": "Computer architecture",
+          "title": "Inside the computer",
           "topic": "aiot"
         },
         {
@@ -1257,7 +1257,7 @@
             "width": 760
           },
           "stage": "thpt",
-          "title": "Blockchain and digital data secrets",
+          "title": "Blockchain and the secrets of digital data",
           "topic": "aiot"
         },
         {
@@ -1275,7 +1275,7 @@
           "topic": "aiot"
         },
         {
-          "description": "What machine learning is for and how it is categorised, working a pipeline with a convolutional neural network.",
+          "description": "What machine learning is for and how it is categorized, working a pipeline with a convolutional neural network.",
           "group": "experience",
           "icon": "photonics",
           "id": "thi-giac-may-tinh",
@@ -1289,7 +1289,7 @@
           "topic": "aiot"
         },
         {
-          "description": "Applying Naïve Bayes to historical customer data to predict behaviour, then evaluating the accuracy.",
+          "description": "Applying Naïve Bayes to historical customer data to predict behavior, then evaluating the accuracy.",
           "group": "experience",
           "icon": "process",
           "id": "xac-suat-hoc-may",
@@ -1327,11 +1327,11 @@
             "width": 760
           },
           "stage": "th-thcs",
-          "title": "World of Robots",
+          "title": "World of robots",
           "topic": "robotics"
         },
         {
-          "description": "Program a robot car in mBlock through sensors, colours, sound and motion, wrapped up with a final project.",
+          "description": "Program a robot car in mBlock through sensors, colors, sound and motion, wrapped up with a final project.",
           "group": "stem",
           "icon": "robot-car",
           "id": "xe-robot-chuyen-sau",
@@ -1341,7 +1341,7 @@
             "width": 760
           },
           "stage": "th-thcs",
-          "title": "Robot Car Discovery",
+          "title": "Robot car discovery",
           "topic": "robotics"
         },
         {
@@ -1369,11 +1369,11 @@
             "width": 760
           },
           "stage": "th-thcs",
-          "title": "Conquering the 3D World",
+          "title": "Conquering the 3D world",
           "topic": "aiot"
         },
         {
-          "description": "Interface design in Figma with Gestalt, grids, colour, typography, components, AutoLayout and prototypes, finishing with a landing page.",
+          "description": "Interface design in Figma with Gestalt, grids, color, typography, components, AutoLayout and prototypes, finishing with a landing page.",
           "group": "stem",
           "icon": "scratch",
           "id": "website-chuyen-sau",
@@ -1383,7 +1383,7 @@
             "width": 760
           },
           "stage": "thpt",
-          "title": "Website Design",
+          "title": "Website design",
           "topic": "aiot"
         },
         {
@@ -1397,7 +1397,7 @@
             "width": 760
           },
           "stage": "thpt",
-          "title": "AI and Data Science",
+          "title": "AI and data science",
           "topic": "aiot"
         },
         {
@@ -1412,7 +1412,7 @@
             "width": 760
           },
           "stage": "thpt",
-          "title": "World of Electronics",
+          "title": "World of electronics",
           "topic": "robotics"
         }
       ],
@@ -1422,13 +1422,13 @@
         "intermediate": "Intermediate"
       },
       "modal": {
-        "audience": "Who it is for",
+        "audience": "Who it's for",
         "close": "Close",
         "curriculum": "Course curriculum",
         "empty": "Detailed content for this course has not been published yet.",
-        "knowledge": "What you will know",
+        "knowledge": "What you will learn",
         "overview": "About this course",
-        "register": "Enroll in this course",
+        "register": "Register for this course",
         "skills": "What you will be able to do",
         "source": "View the original course page",
         "viOnly": "Detailed content for this course is currently only available in Vietnamese."
@@ -1438,30 +1438,30 @@
       "stages": [
         {
           "id": "th",
-          "label": "Primary school",
-          "short": "Primary"
+          "label": "Elementary school",
+          "short": "Elementary"
         },
         {
           "id": "thcs",
-          "label": "Lower secondary school",
-          "short": "Secondary"
+          "label": "Middle school",
+          "short": "Middle school"
         },
         {
           "id": "thpt",
-          "label": "Upper secondary school",
+          "label": "High school",
           "short": "High school"
         },
         {
           "id": "th-thcs",
-          "label": "Primary & lower secondary",
-          "short": "Primary/Secondary"
+          "label": "Elementary & middle school",
+          "short": "Elem./Middle"
         }
       ],
       "title": "Find the path that fits you",
       "topics": [
         {
           "id": "science",
-          "label": "Natural science & life"
+          "label": "Natural & life sciences"
         },
         {
           "id": "robotics",
@@ -1493,7 +1493,7 @@
               "label": "Printing technology"
             },
             {
-              "detail": "145x145x185 mm (W – D – H)",
+              "detail": "145 × 145 × 185 mm (W × D × H)",
               "id": "print-size",
               "label": "Maximum print size"
             },
@@ -1526,7 +1526,7 @@
               "label": "Printing technology"
             },
             {
-              "detail": "150x150x150 mm (W – D – H)",
+              "detail": "150 × 150 × 150 mm (W × D × H)",
               "id": "print-size",
               "label": "Maximum print size"
             },
@@ -1589,7 +1589,7 @@
               "label": "Printing technology"
             },
             {
-              "detail": "240x190x200 mm (W – D – H)",
+              "detail": "240 × 190 × 200 mm (W × D × H)",
               "id": "print-size",
               "label": "Maximum print size"
             },
@@ -1652,12 +1652,12 @@
               "label": "Mode"
             },
             {
-              "detail": "30x30x30 mm",
+              "detail": "30 × 30 × 30 mm",
               "id": "min-size",
               "label": "Minimum object size"
             },
             {
-              "detail": "200x200x200 mm",
+              "detail": "200 × 200 × 200 mm",
               "id": "max-size",
               "label": "Maximum object size"
             },
@@ -1700,7 +1700,7 @@
           "name": "Epilog Mini Helix 18",
           "specs": [
             {
-              "detail": "18″ x 12″ (457 x 305 mm)",
+              "detail": "18″ × 12″ (457 × 305 mm)",
               "id": "table-size",
               "label": "Table size"
             },
@@ -1720,7 +1720,7 @@
               "label": "Resolution"
             },
             {
-              "detail": "Ethernet T-Base cable or USB",
+              "detail": "Ethernet or USB",
               "id": "connection",
               "label": "Connection"
             }
@@ -1738,12 +1738,12 @@
           "name": "Roland SRM-20",
           "specs": [
             {
-              "detail": "100 x 100 mm",
+              "detail": "100 × 100 mm",
               "id": "table-size",
               "label": "Table size"
             },
             {
-              "detail": "Ethernet T-Base cable or USB",
+              "detail": "Ethernet or USB",
               "id": "connection",
               "label": "Connection"
             }
@@ -1761,19 +1761,19 @@
           "name": "Proxxon FF500",
           "specs": [
             {
-              "detail": "400 x 125 x 780 mm (W – D – H)",
+              "detail": "400 × 125 × 780 mm (W × D × H)",
               "id": "machine-size",
               "label": "Machine size"
             },
             {
-              "detail": "450 x 270 x 60 mm (W – D – H)",
+              "detail": "450 × 270 × 60 mm (L × W × H)",
               "id": "workpiece-size",
               "label": "Workpiece size"
             },
             {
               "detail": "BLDC 400 W",
               "id": "power",
-              "label": "Spindle power"
+              "label": "Motor power"
             }
           ],
           "type": "Milling machine"
@@ -1789,19 +1789,19 @@
           "name": "Proxxon PD400",
           "specs": [
             {
-              "detail": "900 x 400 x 300 mm (W – D – H)",
+              "detail": "900 × 400 × 300 mm (L × W × H)",
               "id": "machine-size",
               "label": "Machine size"
             },
             {
-              "detail": "450 x 270 mm (L – D)",
+              "detail": "450 × 270 × 60 mm (L × W × H)",
               "id": "workpiece-size",
               "label": "Workpiece size"
             },
             {
               "detail": "550 W",
               "id": "power",
-              "label": "Spindle power"
+              "label": "Motor power"
             }
           ],
           "type": "Lathe"
@@ -1817,19 +1817,19 @@
           "name": "Proxxon DS460",
           "specs": [
             {
-              "detail": "900 x 400 x 300 mm (W – D – H)",
+              "detail": "900 × 400 × 300 mm (L × W × H)",
               "id": "machine-size",
               "label": "Machine size"
             },
             {
-              "detail": "450 x 270 x 60 mm (W – D – H)",
+              "detail": "450 × 270 × 60 mm (L × W × H)",
               "id": "workpiece-size",
               "label": "Workpiece size"
             },
             {
               "detail": "550 W",
               "id": "power",
-              "label": "Power"
+              "label": "Motor power"
             }
           ],
           "type": "Scroll saw"
@@ -1877,8 +1877,8 @@
       "specsTitle": "Technical specifications"
     },
     "facilities": {
-      "description": "Every machine is open to learners and the community, with technicians on hand to guide you.",
-      "eyebrow": "Facilities",
+      "description": "An open making space with a wide range of equipment, where our specialists support you directly as you research and build your products.",
+      "eyebrow": "Spaces & equipment",
       "groups": [
         {
           "description": "An open digital fabrication workshop for students, faculty and the community — from study, research and circuit design to machining and 3D printing.",
@@ -1891,7 +1891,7 @@
           "title": "STEM Lab"
         }
       ],
-      "imageAlt": "{title} in the FabLab EIU workshop",
+      "imageAlt": "{title} in the EIU FabLab workshop",
       "items": [
         {
           "description": "Shared desks for study, group discussion and project research.",
@@ -1914,7 +1914,7 @@
             "url": "/media/lab-machine-shop.48f34a61.jpg",
             "width": 760
           },
-          "title": "Workshop"
+          "title": "Machine shop"
         },
         {
           "description": "3D printing and scanning, plus room to take projects from digital design to finished model.",
@@ -1936,7 +1936,7 @@
             "url": "/media/lab-workbenches.c235eaa8.jpg",
             "width": 1000
           },
-          "title": "STEM showcase"
+          "title": "STEM showcase area"
         },
         {
           "description": "Home to our STEM courses and STEM experience programs.",
@@ -1955,7 +1955,7 @@
       "goTo": "Show photo {n}",
       "items": [
         {
-          "caption": "Laser cutting corner",
+          "caption": "Laser cutter station",
           "facility": "workshop",
           "id": "workshop-laser",
           "image": {
@@ -1977,19 +1977,19 @@
           "action": "register",
           "arrow": true,
           "id": "primary",
-          "label": "Enroll in a course",
+          "label": "Register for a course",
           "registerKind": "course",
           "style": "primary"
         },
         {
           "action": "register",
           "id": "secondary",
-          "label": "Become a Member",
+          "label": "Become a member",
           "registerKind": "member",
           "style": "secondary"
         }
       ],
-      "description": "Enroll in a course, or simply drop by to see what we are making. The door at FabLab EIU is always open.",
+      "description": "Register for a course, or simply drop by to see what we are making. The door at EIU FabLab is always open.",
       "title": "Your idea deserves to be built"
     },
     "footer": {
@@ -2031,12 +2031,12 @@
             {
               "href": "#courses-stem",
               "id": "stem",
-              "label": "STEM Courses"
+              "label": "STEM courses"
             },
             {
               "href": "#courses-experience",
               "id": "experience",
-              "label": "STEM Experience Programs"
+              "label": "STEM experience programs"
             },
             {
               "href": "#about",
@@ -2046,7 +2046,7 @@
             {
               "href": "#about",
               "id": "research",
-              "label": "Research & Startups"
+              "label": "Research & start-ups"
             }
           ],
           "title": "Programs"
@@ -2058,7 +2058,7 @@
         "phone": "Hotline: 0945 728 800 | 0274 222 1191",
         "title": "Contact"
       },
-      "copyright": "FabLab EIU. Proudly serving the community.",
+      "copyright": "EIU FabLab. Proudly serving the community.",
       "social": {
         "items": [
           {
@@ -2090,7 +2090,7 @@
         {
           "closed": true,
           "consent": "I agree that EIU FabLab may process the information above to get back to me.",
-          "description": "Send EIU FabLab a question or feedback. We will get back to you by the phone number or email you leave.",
+          "description": "Send EIU FabLab a question or feedback. We will get back to you using the phone number or email you provide.",
           "fields": [
             {
               "fieldType": "text",
@@ -2121,7 +2121,7 @@
             }
           ],
           "id": "gop-y",
-          "privacy": "Your information is used only to get back to you, is managed by EIU FabLab (Eastern International University) and kept for at most 12 months. You can withdraw consent or ask for deletion at {email} (Decree 13/2023/ND-CP).",
+          "privacy": "Your information is used only to get back to you. It is managed by EIU FabLab (Eastern International University) and kept for no more than 12 months. You can withdraw consent or request deletion by emailing {email} (Decree No. 13/2023/ND-CP).",
           "submitLabel": "Send",
           "successBody": "Thank you. EIU FabLab will get back to you soon.",
           "successTitle": "Sent",
@@ -2129,7 +2129,7 @@
         }
       ],
       "parentName": "Parent or guardian full name",
-      "parentNote": "Under 16: a parent or guardian fills in their own name and gives consent on their behalf.",
+      "parentNote": "Under 16: a parent or guardian enters their own name and gives consent on the participant's behalf.",
       "selectPlaceholder": "Choose one"
     },
     "hero": {
@@ -2146,11 +2146,11 @@
           "action": "link",
           "href": "#facilities",
           "id": "secondary",
-          "label": "Visit the lab",
+          "label": "Explore FabLab",
           "style": "secondary"
         }
       ],
-      "description": "EIU FabLab is a typical digital fabrication workshop with many advanced technologies, machinery and equipment, dynamic and creative open spaces and diverse activities to serve the community.",
+      "description": "EIU FabLab is an open, dynamic and creative digital fabrication space that connects knowledge with practice, turning ideas into products through research, technology development and the promotion of STEM education.",
       "eyebrow": "Eastern International University",
       "floatingBadges": [
         {
@@ -2167,7 +2167,7 @@
         "url": "/media/hero-stem-workshop.62c85a50.jpg",
         "width": 1200
       },
-      "imageAlt": "A FabLab EIU instructor helping three children assemble a STEM kit at a workbench.",
+      "imageAlt": "An EIU FabLab instructor helping three children assemble a STEM kit at a workbench.",
       "title": "Proudly Serving the Community"
     },
     "motifs": {
@@ -2211,7 +2211,7 @@
         {
           "action": "register",
           "id": "register",
-          "label": "Enroll now",
+          "label": "Register now",
           "style": "primary"
         }
       ],
@@ -2253,12 +2253,12 @@
             {
               "href": "#courses-stem",
               "id": "courses-stem",
-              "label": "STEM Courses"
+              "label": "STEM courses"
             },
             {
               "href": "#courses-experience",
               "id": "courses-experience",
-              "label": "STEM Experience Programs"
+              "label": "STEM experience programs"
             }
           ],
           "id": "stemlab",
@@ -2274,7 +2274,7 @@
       "switchLanguage": "Switch language"
     },
     "partners": {
-      "description": "The institutions and schools cooperate with EIU FabLab to bring technology closer to the community.",
+      "description": "Organizations and schools working with EIU FabLab to bring technology closer to the community.",
       "eyebrow": "Partners",
       "items": [
         {
@@ -2284,7 +2284,7 @@
             "url": "/media/partner-eiu.a2c06ea4.png",
             "width": 149
           },
-          "name": "Trường Đại học Quốc tế Miền Đông"
+          "name": "Eastern International University"
         },
         {
           "id": "vietanh",
@@ -2351,7 +2351,7 @@
         }
       ],
       "logoAlt": "{name} logo",
-      "title": "The organisations behind FabLab EIU"
+      "title": "Partnering with EIU FabLab"
     },
     "pillars": {
       "description": "A fabrication laboratory that gives the community access to the equipment, techniques and technology they need — a shared space to learn, research, design, create and start up together.",
@@ -2368,7 +2368,7 @@
           "title": "Research and development"
         },
         {
-          "description": "Drive the commercialisation of products built from successful pilot projects.",
+          "description": "Drive the commercialization of products built from successful pilot projects.",
           "id": "entrepreneurship",
           "title": "Entrepreneurship"
         }
@@ -2402,7 +2402,7 @@
           "title": "Sharing and collaboration"
         },
         {
-          "description": "What EIU FabLab aims for: boosting creativity, development and positive values in the community.",
+          "description": "What EIU FabLab strives for: fueling innovation and creativity in the community to create positive value for society.",
           "id": "achievement",
           "title": "Achievement"
         }
@@ -2423,7 +2423,7 @@
         },
         {
           "id": "startup",
-          "label": "Turning ideas into reality and start-ups"
+          "label": "Turning ideas into reality, fostering start-ups"
         }
       ]
     },
@@ -2447,13 +2447,13 @@
       ]
     },
     "projects": {
-      "description": "Models and products designed and built at FabLab EIU — from STEM teaching kits to robots and medical models.",
+      "description": "Research projects, models and technology products designed, built and developed at EIU FabLab.",
       "eyebrow": "Projects",
       "goTo": "Go to project",
       "imageAlt": "Photo of the {title} project",
       "items": [
         {
-          "description": "Racing car models help students improve their specialised knowledge.",
+          "description": "The MCR race car model helps students deepen their specialized knowledge through hands-on building.",
           "id": "mcr-racing-car",
           "image": {
             "height": 229,
@@ -2461,10 +2461,10 @@
             "width": 517
           },
           "status": "done",
-          "title": "EIU – MCR racing car"
+          "title": "MCR race car – EIU"
         },
         {
-          "description": "The delivery robot is integrated with an intuitive control screen, allowing users to select a destination on the map and send movement requests. The system enables the robot to self-localize, navigate, and move to designated locations to execute delivery tasks",
+          "description": "The delivery robot features an intuitive control screen that lets users pick a destination on a map and send it on its way. It localizes itself, navigates and travels to designated points to complete deliveries.",
           "id": "robot-giao-hang",
           "image": {
             "height": 496,
@@ -2472,10 +2472,10 @@
             "width": 983
           },
           "status": "ongoing",
-          "title": "The delivery robot"
+          "title": "Delivery robot"
         },
         {
-          "description": "STEM Platform is an educational STEM platform developed by EIU FabLab. Integrating interactive simulations and Augmented Reality (AR) technology, it provides an environment for learners to explore, program, and test engineering models across fields such as electronics, robotics, drones, and automation.",
+          "description": "STEM Platform is an educational STEM platform developed by EIU FabLab. Integrating interactive simulations and augmented reality (AR) technology, it provides an environment for learners to explore, program, and test engineering models across fields such as electronics, robotics, drones, and automation.",
           "id": "stem-platform",
           "image": {
             "height": 851,
@@ -2493,7 +2493,7 @@
         "done": "Completed",
         "ongoing": "In progress"
       },
-      "title": "FabLab Research Products"
+      "title": "Research products from EIU FabLab"
     },
     "register": {
       "close": "Close",
@@ -2502,34 +2502,34 @@
       "courseNone": "Not sure yet — please advise",
       "description": "Leave your details and EIU FabLab will get back to you with advice on a suitable course.",
       "email": "Email",
-      "errorSummary": "Please check {count} fields below.",
+      "errorSummary": "Please review the fields below ({count}).",
       "errors": {
         "age": "Members must be 16 or older. Younger students, please register for a course.",
         "birthYear": "Year of birth looks wrong (e.g. 2004).",
         "consent": "We need your consent to contact you.",
         "email": "Email address looks wrong.",
         "event": "This event is not taking online registrations right now. Please reload the page or contact FabLab.",
-        "network": "Could not send. Please try again or call {phone}.",
+        "network": "We couldn't send your registration. Please try again or call {phone}.",
         "paused": "Online registration is paused. Please call {phone}.",
         "phone": "Phone number looks wrong (e.g. 0912 345 678).",
         "rateLimited": "Too many attempts in a row. Please try again in a few minutes.",
         "required": "Please fill in this field.",
-        "role": "Please choose one.",
+        "role": "Please choose an option.",
         "tooLong": "This is too long."
       },
       "event": {
         "birthYear": "Year of birth",
         "birthYearHint": "E.g. 2008",
-        "consent": "I am the participant and aged 16 or over, or the parent / guardian of the participant, and I agree that EIU FabLab may process the information above to contact me about the event.",
+        "consent": "I am the participant and am 16 or older, or I am the participant's parent or guardian, and I agree that EIU FabLab may process the information above to contact me about the event.",
         "description": "Leave your details and EIU FabLab will contact you to confirm your place.",
         "eventLabel": "Registering for",
         "fullName": "Participant full name",
-        "heading": "Participant",
+        "heading": "Participant details",
         "notePlaceholder": "Questions for FabLab, support you need…",
-        "organization": "School or organisation",
+        "organization": "School or organization",
         "parentName": "Parent or guardian full name",
-        "parentNote": "Participants under 16: a parent or guardian fills in their own name and phone number and gives consent on their behalf.",
-        "privacy": "Your information is used only for contacting you and running the event, is managed by EIU FabLab (Eastern International University) and kept for at most 12 months. You can withdraw consent or ask for deletion at {email} (Decree 13/2023/ND-CP)."
+        "parentNote": "Participants under 16: a parent or guardian enters their own name and phone number and gives consent on the participant's behalf.",
+        "privacy": "Your information is used only to contact you and run the event. It is managed by EIU FabLab (Eastern International University) and kept for no more than 12 months. You can withdraw consent or request deletion by emailing {email} (Decree No. 13/2023/ND-CP)."
       },
       "member": {
         "ageNote": "For people aged 16 and over. Younger students, please ask a parent to register for a course.",
@@ -2541,8 +2541,8 @@
         "heading": "About you",
         "interests": "Areas of interest",
         "notePlaceholder": "Projects you want to build, when you can come to the lab…",
-        "organization": "School or organisation",
-        "privacy": "Your information is used only for contacting you and managing membership, is managed by EIU FabLab (Eastern International University) and kept for at most 12 months. You can withdraw consent or ask for deletion at {email} (Decree 13/2023/ND-CP).",
+        "organization": "School or organization",
+        "privacy": "Your information is used only to contact you and manage membership. It is managed by EIU FabLab (Eastern International University) and kept for no more than 12 months. You can withdraw consent or request deletion by emailing {email} (Decree No. 13/2023/ND-CP).",
         "role": "You are",
         "roleNone": "Choose one"
       },
@@ -2564,17 +2564,17 @@
       "note": "Note",
       "notePlaceholder": "Preferred schedule, questions for FabLab…",
       "optional": "optional",
-      "parentHeading": "Parent or guardian",
-      "parentName": "Parent full name",
+      "parentHeading": "Parent/guardian details",
+      "parentName": "Parent or guardian full name",
       "phone": "Phone number",
-      "privacy": "Your information is used only for course advice and class placement, is managed by EIU FabLab (Eastern International University) and kept for at most 12 months. You can withdraw consent or ask for deletion at {email} (Decree 13/2023/ND-CP).",
+      "privacy": "Your information is used only for course advice and class placement. It is managed by EIU FabLab (Eastern International University) and kept for no more than 12 months. You can withdraw consent or request deletion by emailing {email} (Decree No. 13/2023/ND-CP).",
       "required": "required",
       "school": "Current school",
       "studentGrade": "Year of birth or grade",
       "studentGradeHint": "E.g. 2014 or grade 6",
-      "studentHeading": "Student",
+      "studentHeading": "Student details",
       "studentName": "Student full name",
-      "submit": "Send registration",
+      "submit": "Submit registration",
       "submitting": "Sending…",
       "success": {
         "close": "Close",
@@ -2582,9 +2582,9 @@
         "title": "Registration received!"
       },
       "tabs": {
-        "course": "Courses",
+        "course": "Course",
         "label": "Registration type",
-        "member": "FabLab membership"
+        "member": "Membership"
       },
       "title": "Register"
     },
@@ -2615,16 +2615,16 @@
           "name": "Lunar New Year",
           "popup": true,
           "start": "2027-01-28",
-          "title": "Happy Lunar New Year 2027"
+          "title": "Happy Lunar New Year 2027 – Year of the Goat"
         },
         {
-          "body": "Wishing every child a happy moon festival. Explore our hands-on STEM programmes for school students.",
+          "body": "Wishing every child a happy Mid-Autumn Festival. Explore our hands-on STEM programs for school students.",
           "colorAccent": "#f2b134",
           "colorDark": "#3b2a5c",
           "colorPrimary": "#b34700",
           "colorSurface": "#fff1dc",
           "ctaAction": "link",
-          "ctaLabel": "See programmes",
+          "ctaLabel": "See programs",
           "end": "2027-09-16",
           "fall": true,
           "href": "#courses-experience",
@@ -2659,13 +2659,13 @@
           "title": "Merry Christmas"
         },
         {
-          "body": "EIU FabLab wishes you a fun Halloween. Explore our hands-on STEM programmes and make something of your very own.",
+          "body": "EIU FabLab wishes you a fun Halloween. Explore our hands-on STEM programs and make something of your very own.",
           "colorAccent": "#7c3aed",
           "colorDark": "#3b0764",
           "colorPrimary": "#c2410c",
           "colorSurface": "#fff7ed",
           "ctaAction": "link",
-          "ctaLabel": "See programmes",
+          "ctaLabel": "See programs",
           "end": "2026-11-01",
           "fall": true,
           "href": "#courses-experience",
@@ -2682,25 +2682,25 @@
       "items": [
         {
           "id": "visitors",
-          "label": "Student visits",
+          "label": "Students visited",
           "suffix": "+",
           "value": 20000
         },
         {
           "id": "courses",
-          "label": "STEM courses",
+          "label": "STEM experience topics",
           "suffix": "+",
           "value": 30
         },
         {
           "id": "learners",
-          "label": "Learners trained",
+          "label": "Students in our classes",
           "suffix": "+",
           "value": 12000
         },
         {
           "id": "partners",
-          "label": "Community projects",
+          "label": "Partners",
           "suffix": "+",
           "value": 20
         }
@@ -2778,7 +2778,7 @@
           "role": "STEM Specialist"
         },
         {
-          "education": "BSc in Electrical & Electronics",
+          "education": "BSc in Electrical and Electronic Engineering",
           "id": "manh",
           "image": {
             "height": 240,
@@ -2789,7 +2789,7 @@
           "role": "STEM Specialist"
         },
         {
-          "education": "BSc in Physics",
+          "education": "BSc in Nuclear Physics",
           "id": "thy",
           "image": {
             "height": 240,
@@ -2855,7 +2855,7 @@
           "role": "Technician"
         },
         {
-          "education": "BEng in Electrical & Electronics",
+          "education": "BEng in Electrical and Electronic Engineering",
           "id": "tinh",
           "image": {
             "height": 240,
@@ -2877,7 +2877,7 @@
           "role": "Technician"
         },
         {
-          "education": "BSc in Physics",
+          "education": "BSc in Nuclear Engineering",
           "id": "thuy",
           "image": {
             "height": 1282,
@@ -2885,10 +2885,10 @@
             "width": 1262
           },
           "name": "Trần Thị Nhân Kim Thủy",
-          "role": "Executive"
+          "role": "STEM Specialist"
         },
         {
-          "education": "Software Engineer Student",
+          "education": "Software Engineering student",
           "id": "au-duong-tai",
           "image": {
             "height": 709,
@@ -2899,7 +2899,7 @@
           "role": "Student Assistant"
         },
         {
-          "education": "Electrical Engineering Student",
+          "education": "Electrical Engineering student",
           "id": "dao-le-ngoc-thuy",
           "image": {
             "height": 1153,
@@ -2910,7 +2910,7 @@
           "role": "Student Assistant"
         },
         {
-          "education": "Student of Control and Automation Engineering",
+          "education": "Control and Automation Engineering student",
           "id": "pham-phuong-thanh",
           "image": {
             "height": 1449,
@@ -2921,10 +2921,10 @@
           "role": "Student Assistant"
         }
       ],
-      "next": "Next team members",
+      "next": "Next team member",
       "photoAlt": "Portrait of {name}",
-      "previous": "Previous team members",
-      "title": "Our Team"
+      "previous": "Previous team member",
+      "title": "Our team"
     },
     "testimonials": {
       "eyebrow": "Testimonials",
@@ -2935,7 +2935,7 @@
           "id": "t1",
           "name": "Nguyen Minh Anh",
           "quote": "It was the first time I saw my own drawing become something I could hold in my hand. That feeling is why I want to study engineering.",
-          "role": "CNC Machining course"
+          "role": "CNC Machining course student"
         },
         {
           "id": "t2",
@@ -2952,11 +2952,11 @@
       ],
       "next": "Next testimonial",
       "previous": "Previous testimonial",
-      "title": "What learners say about FabLab EIU"
+      "title": "What learners say about EIU FabLab"
     }
   },
-  "rev": 371,
-  "updatedAt": "2026-12-10T08:36:05.996Z",
+  "rev": 390,
+  "updatedAt": "2026-12-11T04:34:08.296Z",
   "vi": {
     "activities": {
       "closeDetails": "Đóng",
