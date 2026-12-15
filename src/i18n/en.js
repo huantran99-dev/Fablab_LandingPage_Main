@@ -1576,4 +1576,110 @@ export const en = {
       },
     ],
   },
+
+  // FabBot virtual assistant (API 28) — see the note in vi.js.
+  chatbot: {
+    name: 'FabBot',
+    tagline: 'EIU FabLab virtual assistant',
+    launcherLabel: 'Chat with FabBot',
+    bubble: 'Hi there! Ask me about FabLab.',
+    nudges: {
+      facilities: 'Wondering what machines we have? Just ask me!',
+      projects: 'Curious about our projects? I can tell you more!',
+      courses: 'Not sure which course to pick? I can suggest one by school level!',
+      activities: 'Want to see our events and workshops? Just ask me!',
+      team: "Looking for someone on the team? I'll point the way!",
+      contact: "Need our hotline or address? I've got it!",
+    },
+    greeting:
+      'Hi, I am FabBot, the EIU FabLab virtual assistant. I can help you find courses, equipment, events, our team or contact details. What would you like to know?',
+    placeholder: 'Type your question…',
+    send: 'Send',
+    close: 'Close chat',
+    reset: 'Start a new conversation',
+    thinking: 'FabBot is looking for an answer…',
+    you: 'You',
+    privacy:
+      'FabBot answers from the content of this page. Questions are stored anonymously for up to 90 days to improve the assistant, so please do not enter personal information.',
+    suggestions: [
+      { id: 'courses', label: 'What courses do you offer?' },
+      { id: 'elementary', label: 'Courses for elementary students' },
+      { id: 'equipment', label: 'What equipment does FabLab have?' },
+      { id: 'events', label: 'Recent events' },
+      { id: 'contact', label: 'How can I contact FabLab?' },
+    ],
+    replies: {
+      greeting: 'Hi! How can I help you?',
+      thanks: 'Happy to help! If you have more questions, just ask.',
+      fallback:
+        'Sorry, I could not find a matching answer. Try asking another way, pick a suggestion below, or call {phone} to talk to us directly.',
+      results: 'Here is what I found:',
+      contact: 'You can reach EIU FabLab by:',
+      courses: 'EIU FabLab offers {count} courses in these groups:',
+      coursesByStage: 'There are {count} courses for {stage}:',
+      coursesInGroup: '{group} include {count} courses:',
+      more: '{count} more on the page.',
+      facilities: 'EIU FabLab has these areas:',
+      events: 'Some recent EIU FabLab events:',
+      competitions: 'Competitions organized by EIU FabLab:',
+      team: 'The EIU FabLab team has {count} members, led by {lead} ({role}).',
+      projects: 'Some featured projects at EIU FabLab:',
+      partners: 'EIU FabLab works with these partners:',
+      about: 'A quick look at EIU FabLab:',
+      register: 'You can register online right here, and EIU FabLab will get back to you:',
+    },
+    actions: {
+      viewCourse: 'View course',
+      viewArea: 'View area',
+      registerCourse: 'Register for this course',
+      registerAdvice: 'Register for a course',
+      registerMember: 'Become a member',
+      registerEvent: 'Register',
+      goTo: 'Show on page',
+      call: 'Call {phone}',
+      email: 'Send an email',
+      open: 'Open page',
+    },
+    faq: [
+      {
+        id: 'fablab-la-gi',
+        question: 'What is EIU FabLab?',
+        answer:
+          'EIU FabLab is the open digital fabrication space of Eastern International University. It connects knowledge with practice and turns ideas into products through research, technology development and the promotion of STEM education.',
+        keywords: 'about, introduction, fablab, makerspace',
+        href: '#about',
+      },
+      {
+        id: 'hai-khong-gian',
+        question: 'What is the difference between FabLab and STEM Lab?',
+        answer:
+          'FabLab is an open digital fabrication workshop for students, faculty and the community, from study, research and circuit design to machining and 3D printing. STEM Lab offers STEM exhibits and classrooms for school students of every level.',
+        keywords: 'spaces, stem lab, stemlab, lab',
+        href: '#facilities',
+      },
+      {
+        id: 'dang-ky-khoa-hoc',
+        question: 'How do I register for a course?',
+        answer:
+          'Click "Register now" in the menu bar, or "Register for this course" in the details of the course you like, then leave your details. EIU FabLab will get back to you with advice on a suitable course.',
+        keywords: 'register, sign up, trial, advice',
+        href: '#courses',
+      },
+      {
+        id: 'thanh-vien',
+        question: 'How do I become a FabLab member?',
+        answer:
+          'Members can use the workshop space and equipment, and membership is for people aged 16 and over. Choose the "Membership" tab in the registration form and leave your details, and EIU FabLab will contact you about the next steps.',
+        keywords: 'member, membership, use machines, use equipment',
+      },
+      {
+        id: 'dang-ky-su-kien',
+        question: 'How do I register for a competition or workshop?',
+        answer:
+          'Every competition, workshop or seminar that is open for registration has a register button on its card in the Activities section. Participants under 16 need a parent to fill in their name and give consent.',
+        keywords: 'competition, workshop, seminar, event, join',
+        href: '#activities',
+      },
+    ],
+  },
 }

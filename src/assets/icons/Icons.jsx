@@ -195,6 +195,26 @@ export function CloseIcon({ className = '', size = 22 }) {
   )
 }
 
+/** Làm mới cuộc trò chuyện (trợ lý ảo): mũi tên vòng. */
+export function RefreshIcon({ className = '', size = 18 }) {
+  return (
+    <Svg className={className} size={size} strokeWidth={1.8}>
+      <path d="M20 11a8 8 0 1 0-2.3 5.7" />
+      <path d="M20 4v7h-7" />
+    </Svg>
+  )
+}
+
+/** Gửi tin nhắn (trợ lý ảo): máy bay giấy. */
+export function SendIcon({ className = '', size = 18 }) {
+  return (
+    <Svg className={className} size={size} strokeWidth={1.8}>
+      <path d="M21 3L10 14" />
+      <path d="M21 3l-7 18-4-7-7-4 18-7z" />
+    </Svg>
+  )
+}
+
 /** Dấu cộng của accordion — xoay 45° thành dấu nhân khi mở. */
 export function PlusIcon({ className = '', size = 18 }) {
   return (

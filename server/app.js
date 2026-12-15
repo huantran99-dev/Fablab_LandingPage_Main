@@ -13,6 +13,7 @@ import { join } from 'node:path'
 import { config, paths } from './config.js'
 import { adminContentRouter } from './routes/content.admin.js'
 import { authRouter } from './routes/auth.js'
+import { chatRouter } from './routes/chat.admin.js'
 import { contentRouter } from './routes/content.public.js'
 import { courseDetailsRouter } from './routes/courseDetails.admin.js'
 import { formsRouter } from './routes/forms.admin.js'
@@ -89,6 +90,7 @@ export function createApp() {
   app.use('/api/admin', registrationsRouter)
   app.use('/api/admin', formsRouter)
   app.use('/api/admin', statsRouter)
+  app.use('/api/admin', chatRouter)
 
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'khong co route nay' })

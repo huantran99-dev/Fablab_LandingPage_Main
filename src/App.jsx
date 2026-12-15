@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from 'react'
 import { ActionProvider } from './components/actions/ActionProvider'
 import { Activities } from './components/Activities'
 import { BackToTop } from './components/BackToTop'
+import { ChatBot } from './components/chatbot/ChatBot'
 import { SocialFloat } from './components/SocialFloat'
 import { ContentSyncBar } from './components/ContentSyncBar'
 import { Courses } from './components/Courses'
@@ -100,6 +101,10 @@ export default function App() {
           <SocialFloat />
           {/* Nút về đầu trang (góc dưới-phải) — đối xứng với nút tắt hạt rơi ở góc dưới-trái. */}
           <BackToTop />
+          {/* Trợ lý ảo FabBot: nút mở đứng trên cột Facebook / Zalo. Khung chat mở được form đăng
+              ký (và popup khóa học / khu vực qua sự kiện trên window) nên đứng TRƯỚC các dialog
+              dưới đây — xem ghi chú đầu ChatBot.jsx. */}
+          <ChatBot />
           {/* Thứ tự bốn dialog dưới đây có chủ đích: dialog nào có nút mở dialog khác phải đứng
               TRƯỚC dialog được mở (đóng-rồi-mở trong cùng một lượt, effect chạy theo thứ tự cây —
               xem ghi chú đầu RegisterDialog.jsx). Popup sự kiện mùa và popup tự tạo mở được form

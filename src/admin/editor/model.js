@@ -76,6 +76,8 @@ export function toWorking(fields, vi, en) {
 }
 
 const isBlank = (values) => values.every((value) => !String(value ?? '').trim())
+// Ô đường dẫn mặc định là `#` (defaultFor) — với ô `omitEmpty`, `#` cũng là "để trống".
+const blankOf = (field, values) => isBlank(field.type === 'href' ? values.map((value) => (value === '#' ? '' : value)) : values)
 
 export function fromWorking(fields, working, locale) {
   const out = { id: working.id }
@@ -85,7 +87,7 @@ export function fromWorking(fields, working, locale) {
       // Ô đang ẩn theo điều kiện = khoá vắng.
     } else if (field.type === 'sublist') {
       out[field.key] = (value ?? []).map((row) => fromWorking(field.itemFields, row, locale))
-    } else if (field.omitEmpty && isBlank(field.translated ? [working.vi[field.key], working.en[field.key]] : [value])) {
+    } else if (field.omitEmpty && blankOf(field, field.translated ? [working.vi[field.key], working.en[field.key]] : [value])) {
       // `omitEmpty`: ô tuỳ chọn để trống = khoá VẮNG (bản seed vốn không có khoá đó). Trường
       // dịch chỉ bỏ khi CẢ HAI bản trống — bỏ một bên là hai bản lệch cấu trúc.
     } else if (field.translated) {

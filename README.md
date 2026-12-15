@@ -47,6 +47,25 @@ thông tin học viên, phụ huynh, khóa học quan tâm và ô đồng ý x�
 Chi tiết: [docs/API.md](docs/API.md#12-đăng-ký-khóa-học-thành-viên-fablab-sự-kiện) · vận hành, sao lưu:
 [docs/DEPLOY.md](docs/DEPLOY.md).
 
+## Trợ lý ảo FabBot
+
+Robot FabBot ở góc dưới-trái trả lời khách bằng **chính nội dung trang** (khóa học, khu vực, máy,
+sự kiện, đội ngũ, liên hệ) cộng bộ câu hỏi thường gặp. Không dùng AI, không gọi dịch vụ ngoài: tra
+cứu chạy trên trình duyệt, nên API trục trặc vẫn trả lời được. Câu trả lời có nút dẫn đường (mở
+popup khóa học / khu vực, mở form đăng ký đã chọn sẵn khóa, cuộn tới section).
+
+- Dashboard **"Trợ lý ảo"** (section `chatbot`): bật/tắt, lời chào, gợi ý, câu hỏi thường gặp, và
+  **lời nhắc theo phần trang** — câu robot nói trong bong bóng khi khách cuộn tới Không gian / Dự
+  án / Khóa học / Hoạt động / Đội ngũ / chân trang.
+- Gây chú ý ở mức vừa phải: robot bay vào khi tải trang, vòng sóng ba màu logo, động tác ngẫu
+  nhiên + chấm đỏ, phản ứng khi rê chuột. Tối đa 4 lần nhắc mỗi lượt xem, thôi hẳn khi khách đã mở
+  trò chuyện; máy bật giảm chuyển động thì robot đứng yên.
+- Dashboard **"Câu hỏi trợ lý ảo"**: câu khách đã hỏi — ẩn danh, số điện thoại / email bị che,
+  tự xoá sau 90 ngày (`CHAT_LOG_RETENTION_DAYS`), tôn trọng Do Not Track. Câu chưa trả lời được
+  có nút "Thêm vào FAQ".
+
+Chi tiết: [docs/API.md](docs/API.md#15-trợ-lý-ảo-fabbot).
+
 ## Chạy dự án
 
 Lần đầu, sau `npm install`:

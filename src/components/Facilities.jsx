@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowRightIcon, FACILITY_ICON_IDS, FacilityIcon } from '../assets/icons/Icons'
 import { useT } from '../i18n/context'
 import { FacilityModal } from './FacilityModal'
 import { Button } from './ui/Button'
 import { Reveal, RevealGroup } from './ui/Reveal'
 import { Section, SectionHeading } from './ui/Section'
+import { onOpenFacility } from '../lib/pageEvents'
 import { opposite } from '../lib/pageSections'
 
 /**
@@ -164,6 +165,8 @@ export function Facilities({ side = 'left' }) {
   // theo, y như popup khóa học.
   const [openId, setOpenId] = useState(null)
   const openArea = openId ? (t.facilities.items.find((item) => item.id === openId) ?? null) : null
+  // Trợ lý ảo (nút "Xem khu vực") mở popup từ ngoài section — xem lib/pageEvents.js.
+  useEffect(() => onOpenFacility(setOpenId), [])
   const slides = useMemo(() => (openArea ? slidesFor(openArea, t) : []), [openArea, t])
 
   // Nhãn của popup. `facilityGallery` vắng (snapshot / database chưa áp migration 034) thì

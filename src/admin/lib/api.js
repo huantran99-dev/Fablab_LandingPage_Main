@@ -112,6 +112,12 @@ export const api = {
   deleteFormSubmission: (id) => request(`/api/admin/form-submissions/${id}`, { method: 'DELETE' }),
 
   stats: (range) => request(`/api/admin/stats?range=${encodeURIComponent(range)}`),
+
+  // Nhật ký câu hỏi của trợ lý ảo (API 28).
+  chatLogs: (params) => request(`/api/admin/chat-logs?${query(params)}`),
+  chatSummary: (days) => request(`/api/admin/chat-logs/summary?days=${encodeURIComponent(days)}`),
+  deleteChatLog: (id) => request(`/api/admin/chat-logs/${id}`, { method: 'DELETE' }),
+  deleteAllChatLogs: () => request('/api/admin/chat-logs', { method: 'DELETE' }),
 }
 
 /** Tham số → query string, bỏ các giá trị rỗng. */
@@ -137,6 +143,12 @@ export function registrationsExportUrl(params) {
 export function formSubmissionsExportUrl(params) {
   const { page: _page, pageSize: _pageSize, ...filters } = params ?? {}
   return `/api/admin/form-submissions/export?${query(filters)}`
+}
+
+/** URL tải CSV câu hỏi trợ lý ảo, theo bộ lọc đang xem. */
+export function chatLogsExportUrl(params) {
+  const { page: _page, pageSize: _pageSize, ...filters } = params ?? {}
+  return `/api/admin/chat-logs/export?${query(filters)}`
 }
 
 /** Gom lỗi của một lượt lưu thành một câu đọc được, cho toast. */

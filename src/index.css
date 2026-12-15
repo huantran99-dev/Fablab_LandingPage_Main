@@ -498,3 +498,391 @@
 [data-reveal-group='shown'] > *:nth-child(n + 6) {
   transition-delay: 450ms;
 }
+
+/* ==========================================================================
+   FabBot — nhân vật của trợ lý ảo (src/components/chatbot/FabBotMascot.jsx)
+   ==========================================================================
+   Component chỉ đổi `data-mood`; mọi chuyển động ở đây. Đặt NGOÀI mọi `@layer` (như reveal):
+   SVG không dùng utility nào cần thắng, nhưng giữ một chỗ cho dễ tìm.
+
+   Phần tử SVG xoay / co giãn quanh tâm CỦA CHÍNH NÓ nhờ `transform-box: fill-box` — mặc định
+   gốc toạ độ là góc của cả hình vẽ, tay sẽ quay quanh góc trên-trái.
+
+   Lặp vô hạn nên giảm chuyển động phải tắt bằng `animation-name: none` (bẫy marquee: rule ở
+   @layer base chỉ ép thời lượng còn 0.01ms — tức là quay cực nhanh, không phải dừng). Trạng
+   thái tĩnh (mắt cười, dấu "?") vẫn đổi theo mood, chỉ là không chuyển động. */
+.fabbot * {
+  transform-box: fill-box;
+}
+.fabbot-float {
+  animation: fabbot-float 3.2s ease-in-out infinite;
+}
+.fabbot-eyes {
+  transform-origin: center;
+  transform: translate(calc(var(--look-x, 0) * 4px), calc(var(--look-y, 0) * 3px));
+  transition: transform 0.18s ease-out;
+}
+.fabbot-eyes-open {
+  transform-origin: center;
+  animation: fabbot-blink 4.6s infinite;
+}
+.fabbot-eyes-happy,
+.fabbot-mouth-happy,
+.fabbot-question {
+  opacity: 0;
+}
+.fabbot-antenna {
+  transform-origin: center;
+}
+.fabbot-arm {
+  transform-origin: 0% 100%;
+}
+.fabbot-head {
+  transform-origin: 50% 100%;
+  transition: transform 0.3s var(--ease-out-soft);
+}
+
+.fabbot[data-mood='wave'] .fabbot-arm {
+  animation: fabbot-wave 1.3s ease-in-out 2;
+}
+.fabbot[data-mood='thinking'] .fabbot-antenna {
+  animation: fabbot-pulse 0.8s ease-in-out infinite;
+}
+.fabbot[data-mood='thinking'] .fabbot-eyes {
+  transform: translate(3px, -3px);
+}
+.fabbot[data-mood='happy'] .fabbot-float {
+  animation: fabbot-hop 0.55s ease-out 2;
+}
+.fabbot[data-mood='happy'] .fabbot-eyes-open,
+.fabbot[data-mood='happy'] .fabbot-mouth {
+  opacity: 0;
+}
+.fabbot[data-mood='happy'] .fabbot-eyes-happy,
+.fabbot[data-mood='happy'] .fabbot-mouth-happy {
+  opacity: 1;
+}
+.fabbot[data-mood='confused'] .fabbot-head {
+  transform: rotate(-9deg);
+}
+.fabbot[data-mood='confused'] .fabbot-question {
+  opacity: 1;
+  animation: fabbot-pop 0.35s var(--ease-out-soft);
+}
+
+@keyframes fabbot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes fabbot-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes fabbot-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20%,
+  60% {
+    transform: rotate(-38deg);
+  }
+  40%,
+  80% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes fabbot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.4);
+  }
+}
+@keyframes fabbot-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes fabbot-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+}
+
+/* Khung trò chuyện: tin nhắn mới trượt lên (animation chạy được trên phần tử vừa mount —
+   transition thì không, bẫy 4), ba chấm "đang trả lời", bong bóng lời chào của nút mở. */
+.chat-in {
+  animation: chat-in 0.32s var(--ease-out-soft) both;
+}
+.chat-dot {
+  animation: chat-dot 1s ease-in-out infinite;
+}
+.chat-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.chat-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.chat-bubble-in {
+  animation: chat-bubble-in 0.45s var(--ease-out-soft) both;
+}
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes chat-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+@keyframes chat-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px) scale(0.92);
+  }
+}
+
+/* Nút mở trợ lý ảo ở góc dưới-trái: có nút tắt hạt rơi của sự kiện mùa (cùng góc) thì đứng trên nó.
+   Ngoài @layer nên thắng utility bottom-4 trên cùng phần tử. */
+body:has([data-season-fall-toggle]) .chat-launcher {
+  bottom: 4.5rem;
+}
+/* …và đáy chân trang chừa đủ cột nút đó (72 + 60 + 12px), kẻo cuộn hết trang nút đè hàng liên hệ. */
+body:has([data-season-fall-toggle]) #contact {
+  padding-bottom: 9rem;
+}
+
+/* Gây chú ý (KHI NÀO: src/components/chatbot/useAttention.js). Không cái nào lặp vô hạn.
+   - Bay vào: trễ sẵn 0,9s, `both` giữ nút ở ngoài màn trong lúc chờ.
+   - Vòng sóng: lúc nghỉ opacity 0 — chỉ animation làm nó hiện, nên giảm chuyển động (tắt
+     animation) là vòng tự vô hình. Phần tử mount lại theo `key` mỗi lần nhắc.
+   - Động tác đặt trên `.chat-trick` (span BỌC robot), không trên `.fabbot-float`: đè animation
+     lơ lửng của robot thì sau động tác robot đứng im luôn (thuộc tính còn nguyên). Rê chuột
+     dùng span thứ hai `.chat-hover` vì cùng lý do — chung một phần tử thì rời chuột là động
+     tác cũ chạy lại. */
+.chat-launcher-enter {
+  animation: chat-launcher-enter 0.85s var(--ease-out-soft) 0.9s both;
+}
+.chat-ring {
+  position: absolute;
+  inset: 0;
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 9999px;
+  opacity: 0;
+  animation: chat-ring 1.5s ease-out both;
+}
+.chat-ring:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.chat-ring:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.chat-badge {
+  animation: chat-badge-pop 0.5s var(--ease-out-soft) both;
+}
+.chat-trick[data-trick='hop'] {
+  animation: chat-trick-hop 0.95s ease-out;
+}
+.chat-trick[data-trick='spin'] {
+  animation: chat-trick-spin 1.05s var(--ease-out-soft);
+}
+.chat-trick[data-trick='peek'] {
+  animation: chat-trick-peek 1.5s ease-in-out;
+}
+.chat-trick[data-trick='peek'] .fabbot-eyes {
+  animation: fabbot-peek-eyes 1.5s ease-in-out;
+}
+.chat-trick[data-trick='flash'] .fabbot-antenna {
+  animation: fabbot-flash 0.4s ease-in-out 3;
+}
+.chat-trick[data-trick='flash'] .fabbot-light {
+  animation: fabbot-light 0.6s ease-in-out 2;
+}
+.chat-trick[data-trick='flash'] .fabbot-light:nth-of-type(2) {
+  animation-delay: 0.15s;
+}
+.chat-trick[data-trick='flash'] .fabbot-light:nth-of-type(3) {
+  animation-delay: 0.3s;
+}
+.chat-trick[data-trick='wave'] .fabbot-arm {
+  animation: fabbot-wave 1.3s ease-in-out 2;
+}
+@media (hover: hover) {
+  .chat-launcher-btn:hover .chat-hover {
+    animation: chat-trick-hop 0.7s ease-out;
+  }
+  .chat-launcher-btn:hover .fabbot-arm {
+    animation: fabbot-wave 1.3s ease-in-out;
+  }
+}
+.chat-launcher-btn:focus-visible .chat-hover {
+  animation: chat-trick-hop 0.7s ease-out;
+}
+.chat-launcher-btn:focus-visible .fabbot-arm {
+  animation: fabbot-wave 1.3s ease-in-out;
+}
+
+@keyframes chat-launcher-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(140%) scale(0.6);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1.06);
+  }
+  75% {
+    transform: translateY(4px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes chat-ring {
+  0% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+@keyframes chat-badge-pop {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes chat-trick-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(-12px) scale(1.04, 0.98);
+  }
+  45% {
+    transform: translateY(0) scale(1.08, 0.9);
+  }
+  65% {
+    transform: translateY(-6px);
+  }
+  82% {
+    transform: translateY(0) scale(1.03, 0.96);
+  }
+}
+@keyframes chat-trick-spin {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-12px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-8px) rotate(360deg);
+  }
+  90% {
+    transform: translateY(0) rotate(360deg) scale(1.06, 0.92);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes chat-trick-peek {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  70% {
+    transform: translateX(4px) rotate(10deg);
+  }
+}
+@keyframes fabbot-peek-eyes {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  70% {
+    transform: translate(4px, -1px);
+  }
+}
+@keyframes fabbot-flash {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.7);
+    opacity: 0.55;
+  }
+}
+@keyframes fabbot-light {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.2;
+    transform: scale(1.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fabbot,
+  .fabbot *,
+  .chat-dot,
+  .chat-launcher-enter,
+  .chat-ring,
+  .chat-badge,
+  .chat-trick,
+  .chat-hover,
+  .chat-bubble-in {
+    animation-name: none !important;
+  }
+  .fabbot-eyes,
+  .fabbot-head {
+    transition: none;
+  }
+}

@@ -745,6 +745,89 @@ export const formsSchema = z.strictObject({
     .max(30, 'toi da 30 form'),
 })
 
+/**
+ * Trợ lý ảo FabBot (từ API 28): nhân vật robot ở góc phải trang, trả lời bằng cách TRA CỨU
+ * nội dung trang (trên trình duyệt, không AI) cộng bộ câu hỏi thường gặp `faq` dưới đây.
+ *
+ * - `disabled: true` = tắt trợ lý trên trang (vắng = bật). Không phải `hidden`: `hidden` là
+ *   công tắc của các khối TRÊN trang (`TOGGLEABLE_SECTIONS`), còn trợ lý không phải khối nào.
+ * - `replies.*` / `actions.*` có chỗ trống `{count}`, `{stage}`, `{phone}`, `{lead}`, `{role}`.
+ * - `faq[].href` tuỳ chọn (dùng chung): nút "Xem trên trang" dưới câu trả lời. Neo có thật hay
+ *   không do invariants kiểm, như mọi `href`.
+ */
+const chatReplies = z.strictObject({
+  greeting: text(300),
+  thanks: text(300),
+  fallback: text(400),
+  results: text(200),
+  contact: text(200),
+  courses: text(200),
+  coursesByStage: text(200),
+  coursesInGroup: text(200),
+  more: text(200),
+  facilities: text(200),
+  events: text(200),
+  competitions: text(200),
+  team: text(300),
+  projects: text(200),
+  partners: text(200),
+  about: text(200),
+  register: text(300),
+})
+const chatActions = z.strictObject({
+  viewCourse: text(40),
+  viewArea: text(40),
+  registerCourse: text(40),
+  registerAdvice: text(40),
+  registerMember: text(40),
+  registerEvent: text(40),
+  goTo: text(40),
+  call: text(40),
+  email: text(40),
+  open: text(40),
+})
+export const chatbotSchema = z.strictObject({
+  disabled: z.literal(true, 'chi true hoac vang').optional(),
+  name: text(40),
+  tagline: text(80),
+  launcherLabel: text(80),
+  bubble: text(120),
+  // Lời nhắc theo khối đang xem (API 29). Chuỗi rỗng / vắng = không nhắc ở khối đó; cả object
+  // tuỳ chọn để khôi phục bản lịch sử trước API 29 vẫn hợp lệ.
+  nudges: z
+    .strictObject(
+      Object.fromEntries(
+        ['facilities', 'projects', 'courses', 'activities', 'team', 'contact'].map((key) => [
+          key,
+          z.string().trim().max(140, 'toi da 140 ky tu').optional(),
+        ]),
+      ),
+    )
+    .optional(),
+  greeting: text(500),
+  placeholder: text(80),
+  send: text(30),
+  close: text(60),
+  reset: text(80),
+  thinking: text(120),
+  you: text(30),
+  privacy: text(400),
+  suggestions: z.array(idLabel(120)).max(8, 'toi da 8 goi y'),
+  replies: chatReplies,
+  actions: chatActions,
+  faq: z
+    .array(
+      z.strictObject({
+        id: idSchema,
+        question: text(200),
+        answer: text(1500),
+        keywords: text(300).optional(),
+        href: hrefSchema.optional(),
+      }),
+    )
+    .max(150, 'toi da 150 cau hoi'),
+})
+
 /** Theo thứ tự xuất hiện trên trang — dashboard dùng thứ tự này cho sidebar. */
 export const SECTION_SCHEMAS = {
   nav: navSchema,
@@ -770,6 +853,8 @@ export const SECTION_SCHEMAS = {
   // Nút trỏ tới popup / form tự tạo (API 23) — không phải khối trên trang.
   popups: popupsSchema,
   forms: formsSchema,
+  // Trợ lý ảo (API 28) — lớp phủ toàn trang, không phải khối.
+  chatbot: chatbotSchema,
 }
 
 export function schemaFor(section) {

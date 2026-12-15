@@ -369,7 +369,9 @@ export function SectionPage({ descriptor, meta, onDirtyChange, onSaved }) {
           </Alert>
         )}
 
-        {descriptor.toggleable && <SectionVisibility sectionKey={key} draft={draft} onChangeDraft={setDraft} />}
+        {(descriptor.toggleable || descriptor.visibility) && (
+          <SectionVisibility sectionKey={key} draft={draft} onChangeDraft={setDraft} visibility={descriptor.visibility} />
+        )}
 
         {descriptor.notes?.map((note) => (
           <Alert key={note} tone="info">

@@ -1,5 +1,6 @@
 import { FacebookIcon, ZaloIcon } from '../assets/icons/Icons'
 import { useT } from '../i18n/context'
+import { floatChannels } from '../lib/social'
 
 /**
  * Nút Facebook / Zalo nổi ở góc phải (người dùng yêu cầu 2026-12-10).
@@ -9,6 +10,7 @@ import { useT } from '../i18n/context'
  *   khác như "Website EIU" chỉ nằm ở footer); link còn là `#` thì bỏ.
  * - Đứng ngay TRÊN nút về đầu trang (BackToTop: `bottom-4`, cao 44px) với khe 12px. Vị trí cố
  *   định — không nhảy khi nút về đầu trang hiện / ẩn.
+ * - Nút mở trợ lý ảo (ChatLauncher.jsx) nằm ở góc dưới-TRÁI, không phụ thuộc cột này.
  * - Màu là màu THƯƠNG HIỆU của Facebook / Zalo, không phải token của trang, nên cố ý không
  *   đổi theo sự kiện mùa. Viền trắng để vẫn tách nền khi đè lên footer xanh. Không shadow
  *   (quy ước nút của hệ "Loom").
@@ -20,9 +22,8 @@ const CHANNELS = {
 
 export function SocialFloat() {
   const t = useT()
-  const items = (t.footer.social?.items ?? []).filter(
-    (item) => CHANNELS[item.id] && item.href && item.href !== '#',
-  )
+  // Danh sách id nổi ở lib/social.js phải trùng khoá của `CHANNELS` (thêm kênh: thêm cả hai).
+  const items = floatChannels(t).filter((item) => CHANNELS[item.id])
   if (items.length === 0) return null
 
   return (

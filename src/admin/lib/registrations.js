@@ -43,6 +43,8 @@ export const SOURCE_LABELS = {
   // Nút do admin tạo (API 23).
   hero: 'Nút ở Hero',
   popup: 'Nút trong popup tự tạo',
+  // API 28.
+  chat: 'Trợ lý ảo FabBot',
 }
 
 /** 0912345678 → 0912 345 678 (dễ đọc khi gọi điện). */

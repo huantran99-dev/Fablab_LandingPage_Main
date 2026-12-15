@@ -12,6 +12,8 @@ const ENROLLMENT_LINKS = [
   // Bài gửi của form tự tạo (API 23).
   { name: 'forms-inbox', href: '#/forms-inbox', label: 'Bài gửi form', icon: 'register' },
   { name: 'stats', href: '#/stats', label: 'Thống kê truy cập', icon: 'chart' },
+  // Câu khách hỏi trợ lý ảo FabBot (API 28).
+  { name: 'chat-logs', href: '#/chat-logs', label: 'Câu hỏi trợ lý ảo', icon: 'bot' },
 ]
 
 /**

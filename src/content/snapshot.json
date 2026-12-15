@@ -282,6 +282,117 @@
       "venueLabel": "Venue",
       "viewDetails": "View details"
     },
+    "chatbot": {
+      "actions": {
+        "call": "Call {phone}",
+        "email": "Send an email",
+        "goTo": "Show on page",
+        "open": "Open page",
+        "registerAdvice": "Register for a course",
+        "registerCourse": "Register for this course",
+        "registerEvent": "Register",
+        "registerMember": "Become a member",
+        "viewArea": "View area",
+        "viewCourse": "View course"
+      },
+      "bubble": "Hi there! Ask me about FabLab.",
+      "close": "Close chat",
+      "faq": [
+        {
+          "answer": "EIU FabLab is the open digital fabrication space of Eastern International University. It connects knowledge with practice and turns ideas into products through research, technology development and the promotion of STEM education.",
+          "href": "#about",
+          "id": "fablab-la-gi",
+          "keywords": "about, introduction, fablab, makerspace",
+          "question": "What is EIU FabLab?"
+        },
+        {
+          "answer": "FabLab is an open digital fabrication workshop for students, faculty and the community, from study, research and circuit design to machining and 3D printing. STEM Lab offers STEM exhibits and classrooms for school students of every level.",
+          "href": "#facilities",
+          "id": "hai-khong-gian",
+          "keywords": "spaces, stem lab, stemlab, lab",
+          "question": "What is the difference between FabLab and STEM Lab?"
+        },
+        {
+          "answer": "Click \"Register now\" in the menu bar, or \"Register for this course\" in the details of the course you like, then leave your details. EIU FabLab will get back to you with advice on a suitable course.",
+          "href": "#courses",
+          "id": "dang-ky-khoa-hoc",
+          "keywords": "register, sign up, trial, advice",
+          "question": "How do I register for a course?"
+        },
+        {
+          "answer": "Members can use the workshop space and equipment, and membership is for people aged 16 and over. Choose the \"Membership\" tab in the registration form and leave your details, and EIU FabLab will contact you about the next steps.",
+          "id": "thanh-vien",
+          "keywords": "member, membership, use machines, use equipment",
+          "question": "How do I become a FabLab member?"
+        },
+        {
+          "answer": "Every competition, workshop or seminar that is open for registration has a register button on its card in the Activities section. Participants under 16 need a parent to fill in their name and give consent.",
+          "href": "#activities",
+          "id": "dang-ky-su-kien",
+          "keywords": "competition, workshop, seminar, event, join",
+          "question": "How do I register for a competition or workshop?"
+        }
+      ],
+      "greeting": "Hi, I am FabBot, the EIU FabLab virtual assistant. I can help you find courses, equipment, events, our team or contact details. What would you like to know?",
+      "launcherLabel": "Chat with FabBot",
+      "name": "FabBot",
+      "nudges": {
+        "activities": "Want to see our events and workshops? Just ask me!",
+        "contact": "Need our hotline or address? I've got it!",
+        "courses": "Not sure which course to pick? I can suggest one by school level!",
+        "facilities": "Wondering what machines we have? Just ask me!",
+        "projects": "Curious about our projects? I can tell you more!",
+        "team": "Looking for someone on the team? I'll point the way!"
+      },
+      "placeholder": "Type your question…",
+      "privacy": "FabBot answers from the content of this page. Questions are stored anonymously for up to 90 days to improve the assistant, so please do not enter personal information.",
+      "replies": {
+        "about": "A quick look at EIU FabLab:",
+        "competitions": "Competitions organized by EIU FabLab:",
+        "contact": "You can reach EIU FabLab by:",
+        "courses": "EIU FabLab offers {count} courses in these groups:",
+        "coursesByStage": "There are {count} courses for {stage}:",
+        "coursesInGroup": "{group} include {count} courses:",
+        "events": "Some recent EIU FabLab events:",
+        "facilities": "EIU FabLab has these areas:",
+        "fallback": "Sorry, I could not find a matching answer. Try asking another way, pick a suggestion below, or call {phone} to talk to us directly.",
+        "greeting": "Hi! How can I help you?",
+        "more": "{count} more on the page.",
+        "partners": "EIU FabLab works with these partners:",
+        "projects": "Some featured projects at EIU FabLab:",
+        "register": "You can register online right here, and EIU FabLab will get back to you:",
+        "results": "Here is what I found:",
+        "team": "The EIU FabLab team has {count} members, led by {lead} ({role}).",
+        "thanks": "Happy to help! If you have more questions, just ask."
+      },
+      "reset": "Start a new conversation",
+      "send": "Send",
+      "suggestions": [
+        {
+          "id": "courses",
+          "label": "What courses do you offer?"
+        },
+        {
+          "id": "elementary",
+          "label": "Courses for elementary students"
+        },
+        {
+          "id": "equipment",
+          "label": "What equipment does FabLab have?"
+        },
+        {
+          "id": "events",
+          "label": "Recent events"
+        },
+        {
+          "id": "contact",
+          "label": "How can I contact FabLab?"
+        }
+      ],
+      "tagline": "EIU FabLab virtual assistant",
+      "thinking": "FabBot is looking for an answer…",
+      "you": "You"
+    },
     "courses": {
       "ageLabel": "Ages",
       "cardCta": "Learn more",
@@ -2955,8 +3066,8 @@
       "title": "What learners say about EIU FabLab"
     }
   },
-  "rev": 390,
-  "updatedAt": "2026-12-11T04:34:08.296Z",
+  "rev": 394,
+  "updatedAt": "2026-12-15T04:28:43.203Z",
   "vi": {
     "activities": {
       "closeDetails": "Đóng",
@@ -3239,6 +3350,117 @@
       "title": "Hoạt động & cuộc thi thường niên",
       "venueLabel": "Địa điểm",
       "viewDetails": "Xem chi tiết"
+    },
+    "chatbot": {
+      "actions": {
+        "call": "Gọi {phone}",
+        "email": "Gửi email",
+        "goTo": "Xem trên trang",
+        "open": "Mở trang",
+        "registerAdvice": "Đăng ký khóa học",
+        "registerCourse": "Đăng ký khóa này",
+        "registerEvent": "Đăng ký",
+        "registerMember": "Đăng ký thành viên",
+        "viewArea": "Xem khu vực",
+        "viewCourse": "Xem khóa học"
+      },
+      "bubble": "Xin chào! Hỏi mình về FabLab nhé.",
+      "close": "Đóng trò chuyện",
+      "faq": [
+        {
+          "answer": "EIU FabLab là không gian chế tạo số mở của Trường Đại học Quốc tế Miền Đông, nơi kết nối tri thức với thực tiễn, biến ý tưởng thành sản phẩm thông qua nghiên cứu, phát triển công nghệ và thúc đẩy giáo dục STEM.",
+          "href": "#about",
+          "id": "fablab-la-gi",
+          "keywords": "giới thiệu, fablab, xưởng chế tạo, about",
+          "question": "EIU FabLab là gì?"
+        },
+        {
+          "answer": "FabLab là xưởng chế tạo số mở cho sinh viên, giảng viên và cộng đồng: từ học tập, nghiên cứu, thiết kế mạch đến gia công và in 3D. STEM Lab là không gian trưng bày và lớp học STEM dành cho học sinh các cấp.",
+          "href": "#facilities",
+          "id": "hai-khong-gian",
+          "keywords": "không gian, stem lab, stemlab, phòng lab",
+          "question": "FabLab và STEM Lab khác nhau thế nào?"
+        },
+        {
+          "answer": "Bấm \"Đăng ký ngay\" trên thanh menu, hoặc \"Đăng ký khóa học này\" trong phần chi tiết của khóa bạn quan tâm, rồi để lại thông tin. EIU FabLab sẽ liên hệ lại để tư vấn khóa học phù hợp.",
+          "href": "#courses",
+          "id": "dang-ky-khoa-hoc",
+          "keywords": "đăng ký, ghi danh, học thử, tư vấn",
+          "question": "Đăng ký khóa học như thế nào?"
+        },
+        {
+          "answer": "Thành viên được sử dụng không gian và thiết bị của xưởng, dành cho người từ 16 tuổi trở lên. Chọn tab \"Thành viên FabLab\" trong form đăng ký và để lại thông tin, EIU FabLab sẽ liên hệ hướng dẫn thủ tục.",
+          "id": "thanh-vien",
+          "keywords": "thành viên, sử dụng máy, dùng thiết bị, member",
+          "question": "Làm sao để trở thành thành viên FabLab?"
+        },
+        {
+          "answer": "Mỗi cuộc thi, workshop hay hội thảo còn nhận đăng ký đều có nút đăng ký ngay trên thẻ của nó ở mục Hoạt động. Người tham gia dưới 16 tuổi cần phụ huynh điền tên và đồng ý thay.",
+          "href": "#activities",
+          "id": "dang-ky-su-kien",
+          "keywords": "cuộc thi, workshop, hội thảo, sự kiện, tham gia",
+          "question": "Đăng ký tham gia cuộc thi, workshop thế nào?"
+        }
+      ],
+      "greeting": "Chào bạn, mình là FabBot, trợ lý ảo của EIU FabLab. Mình có thể giúp bạn tìm khóa học, thiết bị, sự kiện, đội ngũ hoặc thông tin liên hệ. Bạn muốn hỏi gì?",
+      "launcherLabel": "Trò chuyện với FabBot",
+      "name": "FabBot",
+      "nudges": {
+        "activities": "Muốn xem sự kiện, workshop của FabLab? Hỏi mình nhé!",
+        "contact": "Cần hotline hay địa chỉ? Mình có ngay!",
+        "courses": "Chưa biết chọn khóa nào? Mình gợi ý theo cấp học!",
+        "facilities": "Muốn biết FabLab có những máy gì? Hỏi mình nhé!",
+        "projects": "Tò mò về các dự án ở FabLab? Mình kể cho nghe!",
+        "team": "Cần tìm ai trong đội ngũ? Mình chỉ cho!"
+      },
+      "placeholder": "Nhập câu hỏi của bạn…",
+      "privacy": "FabBot trả lời dựa trên nội dung của trang này. Câu hỏi được lưu ẩn danh tối đa 90 ngày để cải thiện trợ lý, vui lòng không nhập thông tin cá nhân.",
+      "replies": {
+        "about": "Đôi nét về EIU FabLab:",
+        "competitions": "Các cuộc thi do EIU FabLab tổ chức:",
+        "contact": "Bạn có thể liên hệ EIU FabLab qua:",
+        "courses": "EIU FabLab có {count} khóa học, chia thành các nhóm:",
+        "coursesByStage": "Có {count} khóa học dành cho {stage}:",
+        "coursesInGroup": "{group} gồm {count} khóa học:",
+        "events": "Một vài sự kiện gần đây của EIU FabLab:",
+        "facilities": "EIU FabLab có các khu vực sau:",
+        "fallback": "Xin lỗi, mình chưa tìm thấy thông tin phù hợp. Bạn thử hỏi cách khác, chọn một gợi ý bên dưới, hoặc gọi {phone} để được tư vấn trực tiếp.",
+        "greeting": "Chào bạn! Mình có thể giúp gì cho bạn?",
+        "more": "Còn {count} mục khác, xem đủ trên trang.",
+        "partners": "EIU FabLab đồng hành cùng các đối tác:",
+        "projects": "Một số dự án tiêu biểu tại EIU FabLab:",
+        "register": "Bạn có thể đăng ký trực tuyến ngay tại đây, EIU FabLab sẽ liên hệ lại:",
+        "results": "Mình tìm thấy vài thông tin liên quan:",
+        "team": "Đội ngũ EIU FabLab có {count} thành viên, do {lead} ({role}) phụ trách.",
+        "thanks": "Rất vui được giúp bạn! Nếu còn thắc mắc, cứ hỏi mình nhé."
+      },
+      "reset": "Bắt đầu cuộc trò chuyện mới",
+      "send": "Gửi",
+      "suggestions": [
+        {
+          "id": "courses",
+          "label": "Có những khóa học nào?"
+        },
+        {
+          "id": "elementary",
+          "label": "Khóa học cho học sinh tiểu học"
+        },
+        {
+          "id": "equipment",
+          "label": "FabLab có những thiết bị gì?"
+        },
+        {
+          "id": "events",
+          "label": "Sự kiện gần đây"
+        },
+        {
+          "id": "contact",
+          "label": "Liên hệ FabLab thế nào?"
+        }
+      ],
+      "tagline": "Trợ lý ảo của EIU FabLab",
+      "thinking": "FabBot đang tìm câu trả lời…",
+      "you": "Bạn"
     },
     "courses": {
       "ageLabel": "Độ tuổi",

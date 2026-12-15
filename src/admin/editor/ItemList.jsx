@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import { PILLAR_ICON_IDS, PillarIcon } from '../../assets/icons/Icons'
 import { getPath } from '../lib/paths'
+import { clearPrefill, peekPrefill } from '../lib/prefill'
 import { Badge } from '../ui/Badge'
 import { Button, IconButton } from '../ui/Button'
 import { Card } from '../ui/Card'
@@ -41,7 +42,15 @@ function Thumb({ list, item, image }) {
 export function ItemList({ list, draft, onChangeDraft, images, onChangeImages, videos = {}, onChangeVideos, decors = {}, onChangeDecors, issues, ctx, savedIds }) {
   const items = getPath(draft.vi, list.path) ?? []
   const [filter, setFilter] = useState('')
-  const [modal, setModal] = useState(null)
+  // Trang khác gửi sang một mục điền sẵn (`prefillKey`, vd. "Thêm vào FAQ") → mở ngay form thêm.
+  const [modal, setModalState] = useState(() => {
+    const prefill = list.prefillKey ? peekPrefill(list.prefillKey) : null
+    return prefill ? { mode: 'create', prefill } : null
+  })
+  const setModal = (next) => {
+    if (!next && list.prefillKey) clearPrefill(list.prefillKey)
+    setModalState(next)
+  }
   const [pendingDelete, setPendingDelete] = useState(null)
 
   const filterOptions = list.filter ? list.filter.options(ctx) : []
@@ -250,6 +259,7 @@ export function ItemList({ list, draft, onChangeDraft, images, onChangeImages, v
           savedIds={savedIds}
           serverIssues={editingIndex >= 0 ? issuesUnder(issues, `${list.path}.${editingIndex}`) : {}}
           initialShared={modal.mode === 'create' && filter && list.filter ? { [list.filter.field]: filter } : {}}
+          initialTranslated={modal.prefill ?? null}
         />
       )}
 
