@@ -1,5 +1,6 @@
 /**
- * Hai route GHI duy nhất không cần đăng nhập: form đăng ký và sự kiện thống kê.
+ * Các route GHI không cần đăng nhập: form đăng ký, bài gửi form tự tạo, sự kiện thống kê và
+ * nhật ký câu hỏi của trợ lý ảo.
  *
  * **Mount TRƯỚC `express.json({ limit: '2mb' })` trong app.js.** Mỗi route tự đọc
  * thân với giới hạn nhỏ của riêng nó (8 KB / 2 KB); mount sau thì bộ đọc chung đã
@@ -15,10 +16,11 @@
 import express, { Router } from 'express'
 import rateLimit from 'express-rate-limit'
 
-import { dayKey, isBot, normalizeRef, recordEvent } from '../analytics/track.js'
+import { dayKey, isBot, normalizeRef, optedOut, recordEvent } from '../analytics/track.js'
 import { isSameOrigin } from '../auth/middleware.js'
 import { config } from '../config.js'
 import { ctaTargets } from '../content/buttons.js'
+import { foldQuestion, maskPersonal } from '../content/chatText.js'
 import { getContent } from '../content/cache.js'
 import { getDb } from '../db/index.js'
 import { checkSubmission, submissionEnvelope } from '../schema/formSubmission.js'
@@ -46,6 +48,8 @@ export const CTA_IDS = new Set([
   'competitions',
   'competition-detail',
   'competition-modal',
+  // Nút đăng ký (khóa học / sự kiện) trong khung trợ lý ảo FabBot (API 28).
+  'chat',
 ])
 
 function requirePublicOrigin(req, res, next) {
@@ -391,6 +395,66 @@ publicWriteRouter.post(
   (req, res) => {
     const event = parseEvent(req.body)
     if (event) recordEvent(getDb(), req, event)
+    res.status(204).end()
+  },
+)
+
+// ---------------------------------------------------------------------------------------
+// Nhật ký câu hỏi của trợ lý ảo FabBot (API 28)
+// ---------------------------------------------------------------------------------------
+
+// Vượt giới hạn thì bỏ im lặng, như sự kiện thống kê: nhật ký không đáng để báo lỗi cho ai.
+const chatLimiter = rateLimit({
+  windowMs: 60_000,
+  limit: 30,
+  standardHeaders: false,
+  legacyHeaders: false,
+  handler: (_req, res) => res.status(204).end(),
+})
+
+/** Thân nhật ký → bản ghi, hoặc `null` nếu không hợp lệ (bỏ im lặng). */
+function parseChatLog(raw) {
+  let body
+  try {
+    body = typeof raw === 'string' ? JSON.parse(raw) : null
+  } catch {
+    return null
+  }
+  if (!body || typeof body !== 'object') return null
+  const { s: session, l: locale, q, k: kind, i: id, a: answered } = body
+  if (typeof session !== 'string' || !/^[a-f0-9]{16}$/.test(session)) return null
+  if (locale !== 'vi' && locale !== 'en') return null
+  if (typeof q !== 'string') return null
+  const question = maskPersonal(q.replace(/\s+/g, ' ').trim()).slice(0, 300)
+  if (!question) return null
+  const folded = foldQuestion(question).slice(0, 300)
+  if (!folded) return null
+  const matchedKind = typeof kind === 'string' && /^[a-z]{1,20}$/.test(kind) ? kind : null
+  const matchedId = matchedKind && typeof id === 'string' && /^[\w-]{1,80}$/.test(id) ? id : null
+  if (typeof answered !== 'boolean') return null
+  return { session, locale, question, folded, matchedKind, matchedId, answered: answered ? 1 : 0 }
+}
+
+publicWriteRouter.post(
+  '/chat/log',
+  requirePublicOrigin,
+  chatLimiter,
+  // sendBeacon với thân chuỗi gửi `text/plain`; đường lui fetch cũng gửi `text/plain`.
+  express.text({ type: ['text/plain', 'application/json'], limit: '2kb' }),
+  (req, res) => {
+    // DNT / GPC / bot: không ghi gì. Không bao giờ đụng `rev` nội dung.
+    const entry = optedOut(req) || isBot(req.get('user-agent')) ? null : parseChatLog(req.body)
+    if (entry) {
+      const db = getDb()
+      const day = dayKey()
+      const today = db.prepare('SELECT COUNT(*) AS n FROM chat_log WHERE day = ?').get(day).n
+      if (today < config.chatLogDailyCap) {
+        db.prepare(
+          `INSERT INTO chat_log (created_at, day, session, locale, question, folded, matched_kind, matched_id, answered)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ).run(new Date().toISOString(), day, entry.session, entry.locale, entry.question, entry.folded, entry.matchedKind, entry.matchedId, entry.answered)
+      }
+    }
     res.status(204).end()
   },
 )

@@ -249,6 +249,125 @@ và **popup tự tạo** (section `popups`) — popup chỉ mở khi bấm nút,
   khóa; link https mở tab mới; đóng form → nút trong popup ẩn + POST 422; xoá form đang được trỏ /
   nút trỏ form lạ / VI-EN lệch hành động → 422; 320/390 không tràn; không lỗi console.
 
+## Trợ lý ảo FabBot (từ 2026-12-15, API 28 → 29)
+
+Người dùng muốn một chatbot "cung cấp tất cả thông tin về EIU FabLab", có nhân vật + animation hợp
+FabLab. Đã chốt: **tra cứu OFFLINE, miễn phí** (không AI, không API ngoài); nhân vật **robot SVG**
+ba màu logo; dashboard có bật/tắt + lời chào + gợi ý, FAQ, xem lịch sử câu hỏi; câu trả lời có
+**nút dẫn đường**; nút mở ở góc dưới-TRÁI (lúc đầu ở góc phải trên cột Facebook / Zalo, người dùng
+chuyển sang trái 2026-12-15); tên mặc định "FabBot".
+
+| Mảnh | File |
+|---|---|
+| Chuẩn hoá chữ (bỏ dấu, bigram âm tiết, stopword VI+EN) | [normalize.js](src/lib/chatbot/normalize.js) |
+| Chỉ mục gộp VI+EN, bỏ khối đang tắt | [buildIndex.js](src/lib/chatbot/buildIndex.js) |
+| Chấm điểm BM25 rút gọn | [score.js](src/lib/chatbot/score.js) |
+| Ý định, bí danh cấp học, từ chung | [intents.js](src/lib/chatbot/intents.js) |
+| Chọn câu trả lời + thẻ + nút | [answer.js](src/lib/chatbot/answer.js) |
+| Nhật ký (che PII, DNT) · lịch sử tab | [log.js](src/lib/chatbot/log.js) · [history.js](src/lib/chatbot/history.js) |
+| Robot · nút mở · khung · tin nhắn | [FabBotMascot](src/components/chatbot/FabBotMascot.jsx) · [ChatLauncher](src/components/chatbot/ChatLauncher.jsx) · [ChatBot](src/components/chatbot/ChatBot.jsx) · [ChatMessage](src/components/chatbot/ChatMessage.jsx) |
+| Mở popup khóa học / khu vực từ ngoài section | [pageEvents.js](src/lib/pageEvents.js) |
+| Ghi nhật ký · trang quản trị · che + chuẩn hoá phía máy chủ | `POST /api/chat/log` ở [public.write.js](server/routes/public.write.js) · [chat.admin.js](server/routes/chat.admin.js) · [chatText.js](server/content/chatText.js) |
+| Dashboard | descriptor `chatbot` · [ChatLogsPage.jsx](src/admin/pages/ChatLogsPage.jsx) · [prefill.js](src/admin/lib/prefill.js) |
+
+- **Bộ não đọc nội dung đã ráp, không có bản chép.** Sửa khóa học / máy / sự kiện ở dashboard là
+  FabBot trả lời theo; section `hidden` thì `rawDocs` bỏ qua. Chỉ mục GỘP hai ngôn ngữ theo
+  `${kind}:${id}` (khách gõ tiếng Anh trên trang VI vẫn khớp), nhưng thẻ vẽ bằng `t` đang xem.
+  Nhớ theo object `vi` (WeakMap) — `rev` mới là object mới, tự dựng lại.
+- **Thứ tự quyết định trong `answer()` là thứ đã phải điều chỉnh qua ~50 câu thử** (script ở
+  scratchpad `chat/ask.mjs` + `questions.txt`, ngoài git): chào suông → FAQ (TẬP Ý ĐỊNH phải
+  khớp, chỉ so trên `question` + `keywords` — so cả `answer` thì "máy in 3d" rơi vào FAQ có chữ
+  "in 3D") → liên hệ → cấp học → nhóm khóa học → đăng ký → giám đốc → thực thể chắc → danh sách theo
+  ý định → khớp vừa → chưa hiểu. Ba bẫy đã gặp:
+  - **Bỏ dấu làm đụng chữ**: "giờ mở cửa" từng khớp khóa "gió" / "mô hình". Chữ khách GÕ CÓ DẤU
+    mà chỉ khớp sau khi bỏ dấu thì trọng số ×0,25 và không tính vào số từ khớp (`ACCENT_MISMATCH`).
+  - **Từ chỉ ý định không phải nội dung**: "khóa học", "đăng ký", "học sinh", "students"… nằm trong
+    `GENERIC`, bị bỏ khi tìm thực thể — không thì "khóa học cho tiểu học" khớp mọi khóa.
+  - "ở đâu" là ý định `location` RIÊNG: chỉ thành địa chỉ khi không có thực thể khớp chắc ("học
+    lập trình AI ở đâu" → khóa học, không phải địa chỉ).
+- **FAQ seed chỉ gồm điều trang đã có.** Giờ mở cửa, học phí, lịch học… KHÔNG có trên trang → để
+  FabBot nói "chưa tìm thấy" + hotline, admin tự thêm khi có. **Đừng bịa.**
+- **Khung là `<dialog>` hai chế độ** (`useMediaQuery` 640px): từ `sm` `show()` không modal (tự bắt
+  Esc), dưới `sm` `showModal()` toàn màn hình + `useScrollLock`. Đổi bề rộng lúc đang mở thì đóng
+  rồi mở lại; `onClose` bỏ qua khi dialog đã mở lại. Nút mở `inert` khi khung mở (khung đè lên nó).
+- **Thứ tự mount**: `<ChatBot />` sau `<BackToTop />`, TRƯỚC SeasonalPopup / … / RegisterDialog.
+  Đăng ký: `setOpen(false)` + `runAction` / `openEventRegister` CÙNG handler (effect theo thứ tự
+  cây: khung đóng rồi form mở). Popup khóa học / khu vực nằm trong `<main>` (TRƯỚC ChatBot) nên
+  phát sự kiện `fablab:open-course` / `fablab:open-facility` ở `requestAnimationFrame` sau khi
+  đóng. Từ `sm` khung không modal nên để mở — popup trang ở top layer đè lên.
+- **Chỉ lưu CÂU HỎI** (sessionStorage `fablab-chat`, ≤ 40 tin); câu trả lời tính lại lúc vẽ, nên đổi
+  ngôn ngữ / admin sửa nội dung thì câu trả lời cũ theo luôn. sessionStorage chứ không
+  localStorage: khách có thể gõ thông tin cá nhân.
+- **Nút mở ở góc dưới-trái `bottom-4 left-4`, khung nổi (từ `sm`) cũng neo `left-4`.** Góc đó còn
+  nút tắt hạt rơi của sự kiện mùa (SeasonFall, nạp `lazy`, tự ẩn khi giảm chuyển động / saveData):
+  nút đó mang `data-season-fall-toggle`, và hai rule `body:has([data-season-fall-toggle])` ở cuối
+  index.css đẩy nút mở lên 72px + nới đáy footer lên 9rem — không truyền state qua lại. Footer
+  `pb-24` (nút mở cao 60px). Đã đo bằng puppeteer 320–1280 × có / không có Noel: không đè nút nào,
+  cuộn hết trang không đè chữ footer, bong bóng (bên PHẢI nút, đuôi `rounded-bl`) nằm trong màn.
+  Nút có `data-chat-launcher` — bài thử dùng nó (selector `aria-haspopup` bắt nhầm nút trên navbar).
+- **Animation**: CSS cuối index.css (khối "FabBot", NGOÀI `@layer`), component chỉ đổi
+  `data-mood` (`idle` / `wave` / `thinking` / `happy` / `confused`). `transform-box: fill-box` cho
+  mọi phần tử SVG, kẻo tay xoay quanh góc hình. Giảm chuyển động: `animation-name: none
+  !important` (bẫy marquee) + trả lời không trễ. Mắt nhìn theo chuột ghi biến CSS trong rAF.
+  `RoundButton` có thêm `size="sm"` / `tone="filled"`.
+- **Gây chú ý (API 29, người dùng muốn "nhiều animation gây chú ý", chọn mức VỪA PHẢI).** KHI NÀO
+  ở [useAttention.js](src/components/chatbot/useAttention.js), vẽ ở ChatLauncher, chuyển động ở CSS:
+  - Bay vào lúc tải trang (CSS có trễ sẵn, không state). Lời chào một lần mỗi phiên. Động tác ngẫu
+    nhiên (`hop | spin | peek | flash | wave`) từ giây 20, rồi 20–30 giây; lần đầu bật chấm đỏ.
+    Khối `facilities / projects / courses / activities / team / contact` cắt dải 40% giữa màn 1,2
+    giây và có chữ ở `chatbot.nudges` → bong bóng nói câu đó, mỗi khối một lần mỗi phiên.
+  - **Trần 4 lần mỗi lượt xem, cách nhau ≥ 12 giây** (lời chào cũng tính). Ngừng hẳn khi đã mở
+    chat trong phiên (`fablab-chat-opened`); hoãn khi tab ẩn / có `dialog[open]` / focus ở ô nhập;
+    động tác còn hoãn khi vừa cuộn. sessionStorage: `fablab-chat-bubble`, `-opened`, `-nudged`.
+    Không cái gì lặp vô hạn → không cần nút dừng (WCAG 2.2.2).
+  - **Chạy lại animation bằng `key`** (= số lần nhắc, `data-attention` trên khung — bài thử đếm
+    bằng nó): phần tử mount lại là animation chạy từ đầu.
+  - Động tác đặt trên span BỌC robot (`.chat-trick`), rê chuột trên span thứ hai (`.chat-hover`) —
+    đè `.fabbot-float` thì robot thôi lơ lửng vĩnh viễn; chung một span thì rời chuột là động tác
+    cũ chạy lại.
+  - **Vòng sóng lúc nghỉ `opacity: 0`**: chỉ animation làm nó hiện, nên giảm chuyển động (tắt
+    animation) là vòng tự vô hình. Giảm chuyển động: không bay / động tác / vòng; bong bóng + chấm
+    đỏ vẫn có, đứng yên.
+  - Rê chuột nghe trên CẢ khung (nút + khe + bong bóng), và `blur` của nút không ẩn bong bóng khi
+    chuột còn trong khung: bản đầu nghe trên nút → đưa chuột sang bong bóng là nó biến mất, cú bấm
+    rơi xuống trang. Bong bóng `aria-hidden` nhưng bấm được (mở chat).
+  - **Lỗi cũ đã sửa**: effect đóng/mở chạy lúc tải trang với `open = false` và đưa focus về nút mở
+    → nút giật focus mỗi lần vào trang. Giờ chỉ trả focus khi VỪA đóng (`wasOpen`).
+  - `nudges` vào database qua **migration 038** (chốt "chưa có khoá", `rev` +2). Schema: mỗi khoá
+    chuỗi ≤ 140, rỗng / vắng = không nhắc, cả object tuỳ chọn. Dashboard: nhóm "Lời nhắc theo
+    phần trang" (ô nhóm ghi thẳng `''` khi để trống — schema nhận).
+  - Đã thử trên bản sao database thật (3999 / 4345):
+    - 038: `rev` +1 mỗi ngôn ngữ, chạy lại không đổi, bảng đăng ký khớp mã băm; seed mới + `verify:seed`
+      → `identical`.
+    - Puppeteer, một lượt xem dài: chào 3 giây → Khóa học 15 giây → động tác 27 giây → Đội ngũ 39 giây, rồi
+      hết lượt (chân trang không nhắc). Tải lại thì không nhắc lại; mở chat rồi tải lại thì không còn gì.
+    - Popup khóa học đang mở thì hoãn, đóng là chào; giảm chuyển động thì không animation nào chạy và
+      không có vòng sóng.
+    - Rê chuột: tay vẫy, nhảy, bong bóng; bấm bong bóng thì mở chat; Esc trả focus về nút.
+    - 320–1280 × VI / EN: bong bóng nằm trong màn, không tràn ngang, không lỗi console.
+    - Dashboard: sửa lời nhắc → 200, trang nói chữ mới; để trống → không nhắc.
+- **Nhật ký** (bảng `chat_log`, migration 037): không IP / UA / cookie; `session` ngẫu nhiên theo
+  tab; số ≥ 8 chữ số và email che thành `[***]` ở client VÀ máy chủ (regex CHÉP hai nơi:
+  log.js · chatText.js); DNT / GPC / bot / quá hạn mức → 204 không ghi; không đụng `rev`. Tự xoá
+  sau `CHAT_LOG_RETENTION_DAYS` (90) — câu `chatbot.privacy` hứa con số đó.
+- **Nguồn đăng ký `chat`** (migration 036 dựng lại `registration` như 025, cùng file chèn section
+  `chatbot`, chốt theo từng ngôn ngữ). Thêm ở `REGISTRATION_SOURCES`, `CTA_IDS`, hai bảng
+  `SOURCE_LABELS`, `CTA_LABELS` của StatsPage.
+- **Công tắc `disabled`** (không phải `hidden` — chatbot không phải khối trang, không vào
+  `PAGE_SECTIONS` / `TOGGLEABLE_SECTIONS`): descriptor `visibility: { flag, label, … }` dùng lại
+  SectionVisibility; check-admin coi `visibility.flag` là khoá đã có ô sửa. Invariants: hai bản
+  phải cùng bật / tắt; `faq[].href` qua luật neo.
+- **"Thêm vào FAQ"**: `setPrefill('chatbot.faq', { vi|en: { question } })` rồi chuyển trang;
+  ItemList có `prefillKey` thì mở sẵn form thêm (chỉ ĐỌC trong initializer — StrictMode gọi hai
+  lần; xoá khi form đóng). Ô `href` `omitEmpty`: `#` cũng tính là trống.
+- Đã thử trên bản sao database thật (3999 / 4333): migration `rev` +2, bảng đăng ký khớp mã băm,
+  chạy lại không đổi; seed mới + `verify:seed` → `identical`; puppeteer 320 / 390 / 768 / 1280 ×
+  VI / EN không tràn ngang, không lỗi console; "Xem khóa học" mở đúng popup (điện thoại: khung đóng
+  trước); "Đăng ký khóa này" mở form chọn sẵn khóa; Esc đóng khung, focus về nút mở; nhật ký che
+  số, DNT không ghi; tắt ở dashboard → nút biến mất; "Thêm vào FAQ" → form điền sẵn → lưu được.
+  `snapshot.json` sinh lại từ bản sao đã áp 036 (chỉ thêm `chatbot`). Database thật đã áp 036 / 037
+  (2026-12-15); 038 tự áp khi khởi động lại máy chủ.
+
 ## Menu hai cấp và bảng neo
 
 Navbar có bốn mục cấp một: **Về chúng tôi** và **Sự kiện** (link thường), **FabLab**

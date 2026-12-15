@@ -46,6 +46,16 @@ export const config = {
    * không chặn được spam rải từ nhiều IP; trần này đặt giới hạn cho thiệt hại.
    */
   registrationDailyCap: int(process.env.REG_DAILY_CAP, 300),
+
+  /**
+   * Nhật ký câu hỏi của trợ lý ảo (bảng `chat_log`). Ẩn danh, nhưng khách có thể gõ thông tin
+   * cá nhân mà bộ che không nhận ra — nên vẫn có hạn. Câu `chatbot.privacy` hứa 90 ngày: đổi số
+   * này thì sửa câu đó trong dashboard.
+   */
+  chatLogRetentionDays: int(process.env.CHAT_LOG_RETENTION_DAYS, 90),
+
+  /** Trần số câu hỏi ghi nhật ký mỗi ngày, trên mọi IP. Quá trần thì bỏ im lặng (204). */
+  chatLogDailyCap: int(process.env.CHAT_LOG_DAILY_CAP, 5000),
 }
 
 export const paths = {

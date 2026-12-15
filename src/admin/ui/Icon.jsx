@@ -303,6 +303,17 @@ const ICONS = {
   phone: (
     <path d="M6.5 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" />
   ),
+  // Trợ lý ảo: đầu robot có ăng-ten.
+  bot: (
+    <>
+      <rect x="4.5" y="7.5" width="15" height="11" rx="4" />
+      <line x1="12" y1="7.5" x2="12" y2="4.5" />
+      <circle cx="12" cy="3.6" r="1" />
+      <circle cx="9.3" cy="12.5" r="1.1" />
+      <circle cx="14.7" cy="12.5" r="1.1" />
+      <path d="M10 15.6h4" />
+    </>
+  ),
   // Sự kiện mùa: ngôi sao lấp lánh lớn + nhỏ.
   sparkles: (
     <>

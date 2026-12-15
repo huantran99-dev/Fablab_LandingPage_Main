@@ -9,6 +9,7 @@ import { AccountPage } from './pages/AccountPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { LoginPage } from './pages/LoginPage'
 import { MediaPage } from './pages/MediaPage'
+import { ChatLogsPage } from './pages/ChatLogsPage'
 import { FormSubmissionsPage } from './pages/FormSubmissionsPage'
 import { RegistrationsPage } from './pages/RegistrationsPage'
 import { SectionPage } from './pages/SectionPage'
@@ -31,7 +32,7 @@ import { useToast } from './ui/toastContext'
  * thì KHÔNG: quên khởi động lại là dashboard mới nói chuyện với máy chủ cũ, và mọi
  * lỗi (không tải được ảnh, không lưu được) trông như lỗi của dashboard.
  */
-const EXPECTED_API = 27
+const EXPECTED_API = 29
 
 /** Nạp lại số liệu nền (badge đăng ký mới) theo chu kỳ khi tab đang hiện. */
 const META_POLL_MS = 120_000
@@ -178,6 +179,8 @@ export default function App() {
     page = <RegistrationsPage openId={route.param} onChanged={refreshMeta} />
   } else if (route.name === 'forms-inbox') {
     page = <FormSubmissionsPage openId={route.param} onChanged={refreshMeta} />
+  } else if (route.name === 'chat-logs') {
+    page = <ChatLogsPage />
   } else if (route.name === 'stats') {
     page = <StatsPage ctaLabels={meta?.ctaLabels} />
   } else if (route.name === 'media') {

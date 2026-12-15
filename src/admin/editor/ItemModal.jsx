@@ -12,7 +12,7 @@ import { MotifPreview } from './MotifPreview'
 import { SeasonPreview } from './SeasonPreview'
 import { activeFields, allFields, fillSubIds, toWorking, validateWorking } from './model'
 
-function ItemForm({ list, mode, itemId, draft, images, videos = {}, decors = {}, ctx, serverIssues, savedIds, onApply, onCancel, guardRef, initialShared }) {
+function ItemForm({ list, mode, itemId, draft, images, videos = {}, decors = {}, ctx, serverIssues, savedIds, onApply, onCancel, guardRef, initialShared, initialTranslated = null }) {
   const fields = allFields(list)
   const titleField = fields.find((field) => field.key === list.titleField)
 
@@ -34,6 +34,8 @@ function ItemForm({ list, mode, itemId, draft, images, videos = {}, decors = {},
         }
       }
       Object.assign(working.shared, initialShared)
+      // Chữ điền sẵn từ trang khác (ItemList `prefillKey`). Vẫn tính là "chưa đổi": đóng form không hỏi lại.
+      for (const locale of ['vi', 'en']) Object.assign(working[locale], initialTranslated?.[locale] ?? {})
     }
 
     return {

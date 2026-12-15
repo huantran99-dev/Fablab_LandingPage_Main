@@ -56,10 +56,11 @@ export function Footer() {
   const contact = t.footer.contact
 
   return (
-    // `pb-20`: chừa chỗ cho hai nút nổi ở góc dưới (về đầu trang bên phải, tắt hạt rơi bên
-    // trái — cao 44px, cách đáy 16px). `pb-10` cũ thì cuộn hết trang nút về đầu trang che mất
-    // đuôi dòng bản quyền (đã đo ở 1280px).
-    <footer id="contact" className="bg-eiu-blue pt-16 pb-20 text-eiu-cream">
+    // `pb-24`: chừa chỗ cho nút nổi ở góc dưới (về đầu trang bên phải, cao 44px; nút mở trợ
+    // lý ảo bên trái, cao 60px — cả hai cách đáy 16px). `pb-10` cũ thì cuộn hết trang nút về đầu
+    // trang che mất đuôi dòng bản quyền (đã đo ở 1280px). Có nút tắt hạt rơi của sự kiện mùa thì
+    // trợ lý ảo nhích lên đứng trên nó và đáy footer nới thêm — rule `:has()` ở index.css.
+    <footer id="contact" className="bg-eiu-blue pt-16 pb-24 text-eiu-cream">
       <div className="container-page">
         <RevealGroup className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
           {/* Hai logo NẰM NGANG HÀNG (người dùng chọn 2026-12-07). Logo trường là đúng bản

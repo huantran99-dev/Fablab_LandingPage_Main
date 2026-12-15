@@ -31,6 +31,7 @@ const CTA_LABELS = {
   competitions: 'Nút đăng ký trên banner Cuộc thi',
   'competition-detail': 'Nút "Xem chi tiết" cuộc thi',
   'competition-modal': 'Nút đăng ký trong popup cuộc thi',
+  chat: 'Nút đăng ký trong trợ lý ảo FabBot',
 }
 const DEVICE_LABELS = { mobile: 'Điện thoại', tablet: 'Máy tính bảng', desktop: 'Máy tính' }
 const LANGUAGE_LABELS = { vi: 'Tiếng Việt', en: 'Tiếng Anh' }

@@ -27,7 +27,7 @@ const srcUrl = (...parts) => pathToFileURL(join(ROOT, 'src', ...parts)).href
 const SECTION_KEYS = [
   'nav', 'hero', 'stats', 'facilities', 'equipment', 'facilityGallery', 'projects', 'pillars', 'courses',
   'activities', 'team', 'partners', 'testimonials', 'finalCta', 'register', 'footer', 'seasonal',
-  'motifs', 'popups', 'forms',
+  'motifs', 'popups', 'forms', 'chatbot',
 ]
 
 async function main() {

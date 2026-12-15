@@ -12,7 +12,8 @@
  */
 const ENDPOINT = '/api/events'
 
-function optedOut() {
+/** Người xem bật Do Not Track / Global Privacy Control — dùng chung với nhật ký trợ lý ảo. */
+export function optedOut() {
   try {
     return navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1'
   } catch {

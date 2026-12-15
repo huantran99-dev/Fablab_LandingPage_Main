@@ -86,6 +86,8 @@ for (const descriptor of SECTIONS) {
     ...(descriptor.records ?? []).map((record) => record.path),
     // Công tắc hiện / ẩn (thẻ "Hiển thị") sửa khoá `hidden` cấp trên cùng.
     ...(descriptor.toggleable ? ['hidden'] : []),
+    // Công tắc bật / tắt của thứ không phải khối trang (trợ lý ảo: `disabled`).
+    ...(descriptor.visibility ? [descriptor.visibility.flag] : []),
   ])
   const walk = (value, path) => {
     if (covered.has(path) || (descriptor.key === 'courses' && path === 'details')) return

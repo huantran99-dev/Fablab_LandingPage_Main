@@ -30,6 +30,7 @@ gọn chỗ dài bằng `…`). Deploy thì xem [DEPLOY.md](DEPLOY.md).
 12. [Đăng ký khóa học](#12-đăng-ký-khóa-học)
 13. [Thống kê truy cập](#13-thống-kê-truy-cập)
 14. [Form tự tạo và bài gửi](#14-form-tự-tạo-và-bài-gửi) *(từ API 23)*
+15. [Trợ lý ảo FabBot](#15-trợ-lý-ảo-fabbot) *(từ API 28)*
 
 ### Bảng route
 
@@ -69,6 +70,12 @@ gọn chỗ dài bằng `…`). Deploy thì xem [DEPLOY.md](DEPLOY.md).
 | GET | [`/api/admin/form-submissions/:id`](#get-apiadminform-submissionsid) | ✔ | |
 | PATCH | [`/api/admin/form-submissions/:id`](#patch-apiadminform-submissionsid) | ✔ | ✔ |
 | DELETE | [`/api/admin/form-submissions/:id`](#delete-apiadminform-submissionsid) | ✔ | ✔ |
+| POST | [`/api/chat/log`](#post-apichatlog) | | |
+| GET | [`/api/admin/chat-logs`](#get-apiadminchat-logs) | ✔ | |
+| GET | [`/api/admin/chat-logs/summary`](#get-apiadminchat-logssummary) | ✔ | |
+| GET | [`/api/admin/chat-logs/export`](#get-apiadminchat-logsexport) | ✔ | |
+| DELETE | [`/api/admin/chat-logs`](#delete-apiadminchat-logs) | ✔ | ✔ |
+| DELETE | [`/api/admin/chat-logs/:id`](#delete-apiadminchat-logsid) | ✔ | ✔ |
 
 "Cần đăng nhập" kéo theo kiểm `Origin` cho mọi phương thức không phải GET (xem mục 2).
 
@@ -81,7 +88,7 @@ gọn chỗ dài bằng `…`). Deploy thì xem [DEPLOY.md](DEPLOY.md).
 - **Định dạng:** JSON UTF-8, trừ `POST /api/admin/media` nhận byte ảnh thô.
 - **Không có CORS.** API chỉ dùng được từ chính trang (same-origin). Đây là chủ đích:
   cookie đăng nhập và kiểm `Origin` dựa trên điều đó.
-- **Phiên bản:** `GET /api/health` trả `api` (hiện là `16`, hằng `API_VERSION` trong
+- **Phiên bản:** `GET /api/health` trả `api` (hiện là `29`, hằng `API_VERSION` trong
   [content.public.js](../server/routes/content.public.js)). Dashboard so với
   `EXPECTED_API` trong [src/admin/App.jsx](../src/admin/App.jsx) và hiện băng đỏ nếu máy
   chủ thấp hơn — dấu hiệu máy chủ chưa được khởi động lại sau khi cập nhật.
@@ -211,7 +218,7 @@ Không cần đăng nhập. Trang công khai chỉ gọi `GET /api/content`.
 Máy chủ còn sống không, đang ở bản nội dung nào, phiên bản API nào.
 
 ```json
-{"ok":true,"rev":371,"updatedAt":"2026-12-10T08:31:17.623Z","api":27}
+{"ok":true,"rev":394,"updatedAt":"2026-12-15T04:28:43.203Z","api":29}
 ```
 
 | Trường | Ý nghĩa |
@@ -938,6 +945,30 @@ nút đóng mượn section `register`. Ràng buộc: lỗi khi ô chọn không
 phải ô chọn mà có `options`; cảnh báo khi form không có ô `phone` hay `email`, khi nút trỏ form
 đang `closed` (nút tự ẩn).
 
+### chatbot *(từ API 28)*
+
+Trợ lý ảo FabBot. Không phải khối của trang (không có trong `PAGE_SECTIONS`, không có neo): nút
+mở nổi ở góc dưới-trái. FabBot tra cứu ngay trên trình duyệt trong nội dung đã ráp của CẢ trang
+(`src/lib/chatbot/`) — section này chỉ giữ chữ của khung chat và bộ câu hỏi thường gặp.
+
+| Trường | Kiểu |
+|---|---|
+| `disabled?` | `true` = ẩn nút mở và khung chat. Vắng = bật. Phải bằng nhau giữa VI/EN |
+| `name`, `you` | chữ(40) / chữ(30) — tên trợ lý; tên người hỏi đọc cho trình đọc màn hình |
+| `tagline`, `launcherLabel`, `placeholder`, `close`, `reset` | chữ(80) / chữ(60–80) |
+| `bubble`, `thinking` | chữ(120) — bong bóng chào cạnh nút mở (một lần mỗi phiên + khi rê chuột vào nút); báo "đang trả lời" |
+| `nudges?` *(từ API 29)* | `{ facilities?, projects?, courses?, activities?, team?, contact? }`, mỗi khoá chuỗi ≤ 140 ký tự — câu bong bóng nói khi khách xem tới khối đó (mỗi khối một lần mỗi phiên, tối đa 4 lần nhắc mỗi lượt xem). Chuỗi rỗng / vắng = không nhắc. Cả object tuỳ chọn (bản lịch sử trước API 29). Vào database qua migration 038 (`rev` +2) |
+| `greeting` | chữ(500) — lời chào đầu cuộc trò chuyện |
+| `send` | chữ(30) |
+| `privacy` | chữ(400) — dòng dưới ô nhập, hứa giữ câu hỏi tối đa 90 ngày (`CHAT_LOG_RETENTION_DAYS`) |
+| `suggestions[]` (≤ 8) | `{ id, label: chữ(120) }` — bấm là hỏi đúng câu đó |
+| `replies` | `{ greeting, thanks, fallback, results, contact, courses, coursesByStage, coursesInGroup, more, facilities, events, competitions, team, projects, partners, about, register }` — câu mẫu, có `{count}`, `{stage}`, `{group}`, `{lead}`, `{role}`, `{phone}` |
+| `actions` | `{ viewCourse, viewArea, registerCourse, registerAdvice, registerMember, registerEvent, goTo, call, email, open }` — nhãn nút dẫn đường (`call` có `{phone}`) |
+| `faq[]` (≤ 150) | `{ id, question: chữ(200), answer: chữ(1500), keywords?: chữ(300), href?: href }` — `keywords` là cách hỏi khác, cách nhau bằng dấu phẩy; `href` thành nút "Xem trên trang" |
+
+Trường dùng chung: `id`, `href`. Section vào database đã seed qua migration 036 (chốt theo từng
+ngôn ngữ, `rev` +2).
+
 ### Ràng buộc toàn trang (bước 9)
 
 Kiểm trên bản đã ráp của **cả trang**, nên bắt được lỗi mà schema một section không
@@ -959,6 +990,7 @@ thấy. Danh sách đầy đủ ở [invariants.js](../server/content/invariants
 | Lỗi | `projects.items[].status` có mặt nhưng không phải khoá của `projects.statuses` |
 | Lỗi | Nút (`nav` / `hero` / `finalCta` / popup) hoặc nút popup sự kiện mùa: trỏ form / popup / khóa học không có; link mà href rỗng hay `#`; popup trỏ chính nó; nhãn rỗng *(từ API 23)* |
 | Lỗi | Ô chọn của form tự tạo không có lựa chọn *(từ API 23)* |
+| Lỗi | `chatbot.disabled` khác nhau giữa VI/EN; `chatbot.faq[].href` `#neo` trỏ tới neo không có *(từ API 28)* |
 | Cảnh báo | Khóa học / thiết bị / dự án / hoạt động / hero chưa có ảnh (khung ảnh trống) |
 | *(không báo)* | Đối tác / thành viên / máy chưa có ảnh — trang có bản dự phòng (tên bằng chữ, chữ cái đầu) |
 | Cảnh báo | Khóa học kiểu cấp độ không có icon tra theo `id` |
@@ -1340,7 +1372,7 @@ gốc request vẫn áp: phải có `Origin` thuộc danh sách cho phép hoặc
 | `phone` | Bỏ khoảng trắng / `.` / `-` / `()`, đổi `+84`/`84` thành `0`, rồi phải khớp `^0\d{9,10}$` |
 | `consent` | Phải là `true` |
 | `locale` | `vi` \| `en` — chọn bản chữ đồng ý được lưu làm bằng chứng |
-| `source` | `course-modal` \| `final-cta` \| `nav` \| `nav-drawer` \| `seasonal-popup` *(từ API 13 — migration 017 dựng lại bảng để thêm giá trị này vào CHECK)* \| `events` *(từ API 18 — mọi nút thành viên trong section Hoạt động: thẻ Sự kiện, banner Cuộc thi, popup cuộc thi; migration 021 dựng lại bảng)* |
+| `source` | `course-modal` \| `final-cta` \| `nav` \| `nav-drawer` \| `seasonal-popup` *(từ API 13 — migration 017 dựng lại bảng để thêm giá trị này vào CHECK)* \| `events` *(từ API 18 — mọi nút thành viên trong section Hoạt động: thẻ Sự kiện, banner Cuộc thi, popup cuộc thi; migration 021 dựng lại bảng)* \| `chat` *(từ API 28 — nút đăng ký trong khung trợ lý ảo; migration 036 dựng lại bảng)* |
 | `website` | **Ô bẫy bot** — người thật để trống |
 | `elapsed` | Số ms từ lúc mở form tới lúc gửi |
 | `ref`, `width` | Chỉ phục vụ thống kê; `ref` chỉ giữ tên host |
@@ -1624,7 +1656,7 @@ Công khai; cùng chốt gốc request như form đăng ký. Trang gửi bằng
 | Trường | Ý nghĩa |
 |---|---|
 | `n` | `pageview` \| `course_open` \| `cta_click` \| `register_open`. `register_submit` **chỉ máy chủ ghi được** |
-| `t` | Đích, kiểm theo `n`: `course_open` → id khóa có thật; `cta_click` → `nav`, `nav-drawer`, `hero-primary`, `hero-secondary`, `final-primary`, `final-secondary`, `course-modal`, `seasonal-popup`, `events`, `competitions`, `competition-detail`, `competition-modal` *(ba id cuối từ API 19)*, hoặc *(từ API 23)* id `<slot>-<id nút>` của một nút do admin tạo đang có trong nội dung; `register_open` → một `source` của form (`hero`, `popup` từ API 23) |
+| `t` | Đích, kiểm theo `n`: `course_open` → id khóa có thật; `cta_click` → `nav`, `nav-drawer`, `hero-primary`, `hero-secondary`, `final-primary`, `final-secondary`, `course-modal`, `seasonal-popup`, `events`, `competitions`, `competition-detail`, `competition-modal` *(ba id cuối từ API 19)*, `chat` *(từ API 28 — nút đăng ký trong khung trợ lý ảo)*, hoặc *(từ API 23)* id `<slot>-<id nút>` của một nút do admin tạo đang có trong nội dung; `register_open` → một `source` của form (`hero`, `popup` từ API 23; `chat` từ API 28) |
 | `l` | Ngôn ngữ trang lúc gửi |
 | `w` | Bề rộng khung nhìn: < 768 điện thoại, < 1024 máy tính bảng, còn lại máy tính |
 | `r` | Chỉ với `pageview`: tên host trang giới thiệu, hoặc `utm:<nguồn>` |
@@ -1775,3 +1807,81 @@ trạng thái đổi.
 
 Xoá vĩnh viễn (người gửi yêu cầu xoá dữ liệu) → `{ "ok": true }`.
 
+---
+
+## 15. Trợ lý ảo FabBot
+
+*(từ API 28)* Câu trả lời tính trên trình duyệt — máy chủ KHÔNG trả lời câu hỏi nào. Máy chủ chỉ
+nhận nhật ký câu hỏi để admin thấy khách hỏi gì, câu nào FabBot chưa trả lời được. Bảng
+`chat_log` (migration 037): không IP, không user agent, không cookie; `session` là id ngẫu nhiên
+theo tab. Tự xoá sau `CHAT_LOG_RETENTION_DAYS` ngày (mặc định 90). Ghi nhật ký **không bao giờ**
+đổi `rev` nội dung.
+
+### `POST /api/chat/log`
+
+Mount trước `express.json` chung, tự đọc thân dạng chuỗi (`text/plain` của `sendBeacon` hoặc
+`application/json`), tối đa 2 KB. Kiểm `Origin` như `/api/events`.
+
+```json
+{"s":"0123456789abcdef","l":"vi","q":"khóa học drone","k":"course","i":"drone","a":true}
+```
+
+| Trường | Ý nghĩa |
+|---|---|
+| `s` | Id cuộc trò chuyện: 16 ký tự hex (sessionStorage của tab) |
+| `l` | `vi` \| `en` — ngôn ngữ trang lúc hỏi |
+| `q` | Câu hỏi, ≤ 300 ký tự sau khi gộp khoảng trắng |
+| `k`, `i` | Loại + id thứ FabBot đã khớp (`course` / `drone`, `faq` / `<id>`, `list` / `events`…), hoặc `null` |
+| `a` | `false` khi FabBot rơi về câu "chưa hiểu" |
+
+Luôn trả `204`, kể cả khi bỏ qua: thân hỏng, DNT / GPC (`DNT: 1`, `Sec-GPC: 1`), user agent là
+bot, quá 30 lần/phút/IP, hay quá `CHAT_LOG_DAILY_CAP` câu/ngày (mặc định 5000). `Origin` lạ →
+`403`; thân > 2 KB → `413`. Số điện thoại (≥ 8 chữ số) và email trong câu hỏi bị **che thành
+`[***]` ở cả client lẫn máy chủ** trước khi ghi:
+
+```
+gửi:  "q":"curl test 0987 654 321"
+lưu:  question = "curl test [***]", folded = "curl test"
+```
+
+`folded` = chữ thường, bỏ dấu, bỏ dấu câu và phần đã che — dùng để gom "câu hỏi hay gặp".
+
+### `GET /api/admin/chat-logs`
+
+Lọc: `answered` (`0` \| `1`), `from` / `to` (`YYYY-MM-DD`, giờ VN), `q` (tìm trên `folded`, gõ có
+dấu hay không đều ra), `page`, `pageSize` (10–100, mặc định 25). `session` chỉ trả 6 ký tự đầu.
+Phản hồi thật (`?answered=0&pageSize=10`):
+
+```json
+{"items":[{"id":17,"createdAt":"2026-12-15T04:05:28.722Z","day":"2026-12-15","session":"012345","locale":"vi","question":"curl test [***]","folded":"curl test","matchedKind":null,"matchedId":null,"answered":false},{"id":5,"createdAt":"2026-12-15T04:02:51.915Z","day":"2026-12-15","session":"1d15a4","locale":"vi","question":"asdfgh","folded":"asdfgh","matchedKind":null,"matchedId":null,"answered":false}],"total":2,"page":1,"pageSize":10}
+```
+
+### `GET /api/admin/chat-logs/summary`
+
+`?days=N` (1–90, mặc định 30). `top` / `unanswered`: 20 nhóm `folded` nhiều nhất, kèm câu mẫu
+mới nhất (`question`, `locale`) để đọc có dấu. Phản hồi thật (rút gọn):
+
+```json
+{"days":30,"since":"2026-11-16","total":17,"answered":15,"sessions":12,
+ "top":[{"folded":"upcoming events","count":4,"lastAt":"2026-12-15T04:03:43.524Z","question":"upcoming events","locale":"en"}, …],
+ "unanswered":[{"folded":"curl test","count":1,"lastAt":"2026-12-15T04:05:28.722Z","question":"curl test [***]","locale":"vi"}, …]}
+```
+
+### `GET /api/admin/chat-logs/export`
+
+CSV UTF-8 có BOM, cùng bộ lọc với danh sách; ô bắt đầu bằng `= + - @` được chặn công thức. Phản
+hồi thật (`?answered=0`):
+
+```
+Mã,Thời gian,Cuộc trò chuyện,Ngôn ngữ,Câu hỏi,Trả lời được,Khớp loại,Khớp mục
+17,2026-12-15 11:05,012345,vi,curl test [***],Không,,
+5,2026-12-15 11:02,1d15a4,vi,asdfgh,Không,,
+```
+
+### `DELETE /api/admin/chat-logs`
+
+Xoá TOÀN BỘ nhật ký → `{ "deleted": <số dòng> }`. Cần CSRF (thiếu → `403`).
+
+### `DELETE /api/admin/chat-logs/:id`
+
+Xoá một câu → `{ "deleted": 1 }`; không có → `404`.

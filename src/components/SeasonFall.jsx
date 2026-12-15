@@ -83,6 +83,8 @@ export default function SeasonFall({ season }) {
         }}
         aria-label={label}
         title={label}
+        // Nút mở trợ lý ảo (cùng góc) đọc attribute này để nhích lên — xem ChatLauncher.jsx.
+        data-season-fall-toggle
         className="fixed bottom-4 left-4 z-40 inline-flex size-11 cursor-pointer items-center justify-center rounded-pill border border-ash bg-white/90 backdrop-blur-sm transition-colors duration-200 ease-[var(--ease-out-soft)] hover:border-ink"
       >
         <span className="relative inline-flex">

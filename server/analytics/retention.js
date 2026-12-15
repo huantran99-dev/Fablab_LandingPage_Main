@@ -25,6 +25,7 @@ export function runRetention(now = new Date()) {
   const cutoff = dayKey(new Date(now.getTime() - config.analyticsRetentionDays * 86_400_000))
   const today = dayKey(now)
   const registrationCutoff = new Date(now.getTime() - config.registrationRetentionDays * 86_400_000).toISOString()
+  const chatCutoff = new Date(now.getTime() - config.chatLogRetentionDays * 86_400_000).toISOString()
 
   const run = db.transaction(() => {
     for (const [metric, dim, value, where] of ROLLUPS) {
@@ -40,13 +41,15 @@ export function runRetention(now = new Date()) {
       registrations: db.prepare('DELETE FROM registration WHERE created_at < ?').run(registrationCutoff).changes,
       // Bài gửi form tự tạo (API 23): cùng hạn với đăng ký — lời hứa 12 tháng trong thông báo dữ liệu.
       submissions: db.prepare('DELETE FROM form_submission WHERE created_at < ?').run(registrationCutoff).changes,
+      // Nhật ký câu hỏi của trợ lý ảo (API 28): hạn riêng, ngắn hơn — lời hứa trong `chatbot.privacy`.
+      chats: db.prepare('DELETE FROM chat_log WHERE created_at < ?').run(chatCutoff).changes,
     }
   })
 
   const result = run()
-  if (result.events > 0 || result.registrations > 0 || result.submissions > 0) {
+  if (result.events > 0 || result.registrations > 0 || result.submissions > 0 || result.chats > 0) {
     console.info(
-      `[retention] xoa ${result.events} su kien truoc ${cutoff}, ${result.registrations} dang ky + ${result.submissions} bai gui form qua ${config.registrationRetentionDays} ngay`,
+      `[retention] xoa ${result.events} su kien truoc ${cutoff}, ${result.registrations} dang ky + ${result.submissions} bai gui form qua ${config.registrationRetentionDays} ngay, ${result.chats} cau hoi tro ly ao qua ${config.chatLogRetentionDays} ngay`,
     )
   }
   return result

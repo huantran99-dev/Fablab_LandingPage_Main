@@ -16,6 +16,7 @@ import { z } from 'zod'
 
 // Thêm nguồn là phải dựng lại bảng `registration` (CHECK trên cột `source`) — xem migration 017.
 // 'hero' / 'popup' từ API 23 (migration 025): nút do admin tạo ở Hero / trong popup tự tạo.
+// 'chat' từ API 28 (migration 036).
 export const REGISTRATION_SOURCES = [
   'course-modal',
   'final-cta',
@@ -25,6 +26,8 @@ export const REGISTRATION_SOURCES = [
   'events',
   'hero',
   'popup',
+  // Nút đăng ký trong khung trợ lý ảo FabBot (API 28, migration 036).
+  'chat',
 ]
 export const REGISTRATION_STATUSES = ['new', 'contacted', 'enrolled', 'cancelled']
 // Thêm loại là phải dựng lại bảng `registration` (CHECK trên cột `kind`) — xem migration 024.

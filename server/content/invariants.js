@@ -422,6 +422,11 @@ export function checkInvariants({ vi, en }, lookups, { imageMaps = null } = {}) 
     }
   }
 
+  // Trợ lý ảo (API 28): công tắc tắt nằm ở `chatbot.disabled`, cùng lý do như trên.
+  if (Boolean(vi.chatbot?.disabled) !== Boolean(en.chatbot?.disabled)) {
+    fail(`chatbot.disabled: vi=${Boolean(vi.chatbot?.disabled)} en=${Boolean(en.chatbot?.disabled)} -> hai ban phai cung bat hoac cung tat`)
+  }
+
   // --- 3g. Nút, popup, form tự tạo (API 23) ------------------------------------------
   //
   // Cắt ngang section như luật `facility`: nút trỏ tới form / popup / khóa học không có thật
@@ -575,6 +580,10 @@ export function checkInvariants({ vi, en }, lookups, { imageMaps = null } = {}) 
       }
       for (const { where, button } of eachButton(dict)) {
         if (button.action === 'link') checkHref(`${lang} ${where}`, button.href)
+      }
+      // Nút "Xem trên trang" dưới câu trả lời của trợ lý ảo.
+      for (const entry of dict.chatbot?.faq ?? []) {
+        if (entry.href) checkHref(`${lang} chatbot.faq[${entry.id}]`, entry.href)
       }
     }
   }

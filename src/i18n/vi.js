@@ -1618,4 +1618,113 @@ export const vi = {
       },
     ],
   },
+
+  // Trợ lý ảo FabBot (API 28): nhân vật robot ở góc phải, trả lời bằng cách TRA CỨU nội dung
+  // trang + bộ câu hỏi thường gặp bên dưới — không dùng AI. FAQ seed chỉ gồm điều trang đã
+  // có; giờ mở cửa, học phí, lịch học… để admin tự thêm, đừng bịa.
+  chatbot: {
+    name: 'FabBot',
+    tagline: 'Trợ lý ảo của EIU FabLab',
+    launcherLabel: 'Trò chuyện với FabBot',
+    bubble: 'Xin chào! Hỏi mình về FabLab nhé.',
+    // Bong bóng cạnh nút mở khi khách xem tới khối đó (mỗi khối một lần mỗi phiên). Trống = không nhắc.
+    nudges: {
+      facilities: 'Muốn biết FabLab có những máy gì? Hỏi mình nhé!',
+      projects: 'Tò mò về các dự án ở FabLab? Mình kể cho nghe!',
+      courses: 'Chưa biết chọn khóa nào? Mình gợi ý theo cấp học!',
+      activities: 'Muốn xem sự kiện, workshop của FabLab? Hỏi mình nhé!',
+      team: 'Cần tìm ai trong đội ngũ? Mình chỉ cho!',
+      contact: 'Cần hotline hay địa chỉ? Mình có ngay!',
+    },
+    greeting:
+      'Chào bạn, mình là FabBot, trợ lý ảo của EIU FabLab. Mình có thể giúp bạn tìm khóa học, thiết bị, sự kiện, đội ngũ hoặc thông tin liên hệ. Bạn muốn hỏi gì?',
+    placeholder: 'Nhập câu hỏi của bạn…',
+    send: 'Gửi',
+    close: 'Đóng trò chuyện',
+    reset: 'Bắt đầu cuộc trò chuyện mới',
+    thinking: 'FabBot đang tìm câu trả lời…',
+    you: 'Bạn',
+    privacy:
+      'FabBot trả lời dựa trên nội dung của trang này. Câu hỏi được lưu ẩn danh tối đa 90 ngày để cải thiện trợ lý, vui lòng không nhập thông tin cá nhân.',
+    suggestions: [
+      { id: 'courses', label: 'Có những khóa học nào?' },
+      { id: 'elementary', label: 'Khóa học cho học sinh tiểu học' },
+      { id: 'equipment', label: 'FabLab có những thiết bị gì?' },
+      { id: 'events', label: 'Sự kiện gần đây' },
+      { id: 'contact', label: 'Liên hệ FabLab thế nào?' },
+    ],
+    replies: {
+      greeting: 'Chào bạn! Mình có thể giúp gì cho bạn?',
+      thanks: 'Rất vui được giúp bạn! Nếu còn thắc mắc, cứ hỏi mình nhé.',
+      fallback:
+        'Xin lỗi, mình chưa tìm thấy thông tin phù hợp. Bạn thử hỏi cách khác, chọn một gợi ý bên dưới, hoặc gọi {phone} để được tư vấn trực tiếp.',
+      results: 'Mình tìm thấy vài thông tin liên quan:',
+      contact: 'Bạn có thể liên hệ EIU FabLab qua:',
+      courses: 'EIU FabLab có {count} khóa học, chia thành các nhóm:',
+      coursesByStage: 'Có {count} khóa học dành cho {stage}:',
+      coursesInGroup: '{group} gồm {count} khóa học:',
+      more: 'Còn {count} mục khác, xem đủ trên trang.',
+      facilities: 'EIU FabLab có các khu vực sau:',
+      events: 'Một vài sự kiện gần đây của EIU FabLab:',
+      competitions: 'Các cuộc thi do EIU FabLab tổ chức:',
+      team: 'Đội ngũ EIU FabLab có {count} thành viên, do {lead} ({role}) phụ trách.',
+      projects: 'Một số dự án tiêu biểu tại EIU FabLab:',
+      partners: 'EIU FabLab đồng hành cùng các đối tác:',
+      about: 'Đôi nét về EIU FabLab:',
+      register: 'Bạn có thể đăng ký trực tuyến ngay tại đây, EIU FabLab sẽ liên hệ lại:',
+    },
+    actions: {
+      viewCourse: 'Xem khóa học',
+      viewArea: 'Xem khu vực',
+      registerCourse: 'Đăng ký khóa này',
+      registerAdvice: 'Đăng ký khóa học',
+      registerMember: 'Đăng ký thành viên',
+      registerEvent: 'Đăng ký',
+      goTo: 'Xem trên trang',
+      call: 'Gọi {phone}',
+      email: 'Gửi email',
+      open: 'Mở trang',
+    },
+    faq: [
+      {
+        id: 'fablab-la-gi',
+        question: 'EIU FabLab là gì?',
+        answer:
+          'EIU FabLab là không gian chế tạo số mở của Trường Đại học Quốc tế Miền Đông, nơi kết nối tri thức với thực tiễn, biến ý tưởng thành sản phẩm thông qua nghiên cứu, phát triển công nghệ và thúc đẩy giáo dục STEM.',
+        keywords: 'giới thiệu, fablab, xưởng chế tạo, about',
+        href: '#about',
+      },
+      {
+        id: 'hai-khong-gian',
+        question: 'FabLab và STEM Lab khác nhau thế nào?',
+        answer:
+          'FabLab là xưởng chế tạo số mở cho sinh viên, giảng viên và cộng đồng: từ học tập, nghiên cứu, thiết kế mạch đến gia công và in 3D. STEM Lab là không gian trưng bày và lớp học STEM dành cho học sinh các cấp.',
+        keywords: 'không gian, stem lab, stemlab, phòng lab',
+        href: '#facilities',
+      },
+      {
+        id: 'dang-ky-khoa-hoc',
+        question: 'Đăng ký khóa học như thế nào?',
+        answer:
+          'Bấm "Đăng ký ngay" trên thanh menu, hoặc "Đăng ký khóa học này" trong phần chi tiết của khóa bạn quan tâm, rồi để lại thông tin. EIU FabLab sẽ liên hệ lại để tư vấn khóa học phù hợp.',
+        keywords: 'đăng ký, ghi danh, học thử, tư vấn',
+        href: '#courses',
+      },
+      {
+        id: 'thanh-vien',
+        question: 'Làm sao để trở thành thành viên FabLab?',
+        answer:
+          'Thành viên được sử dụng không gian và thiết bị của xưởng, dành cho người từ 16 tuổi trở lên. Chọn tab "Thành viên FabLab" trong form đăng ký và để lại thông tin, EIU FabLab sẽ liên hệ hướng dẫn thủ tục.',
+        keywords: 'thành viên, sử dụng máy, dùng thiết bị, member',
+      },
+      {
+        id: 'dang-ky-su-kien',
+        question: 'Đăng ký tham gia cuộc thi, workshop thế nào?',
+        answer:
+          'Mỗi cuộc thi, workshop hay hội thảo còn nhận đăng ký đều có nút đăng ký ngay trên thẻ của nó ở mục Hoạt động. Người tham gia dưới 16 tuổi cần phụ huynh điền tên và đồng ý thay.',
+        keywords: 'cuộc thi, workshop, hội thảo, sự kiện, tham gia',
+        href: '#activities',
+      },
+    ],
+  },
 }

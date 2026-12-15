@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { useT } from '../i18n/context'
+import { onOpenCourse } from '../lib/pageEvents'
 import { track } from '../lib/track'
 import { CourseCard } from './CourseCard'
 import { CourseModal } from './CourseModal'
@@ -178,6 +179,16 @@ export function Courses({ side = 'right' }) {
     setOpenId(id)
     track('course_open', id)
   }
+
+  // Trợ lý ảo (nút "Xem khóa học") mở popup từ ngoài section — xem lib/pageEvents.js.
+  useEffect(
+    () =>
+      onOpenCourse((id) => {
+        setOpenId(id)
+        track('course_open', id)
+      }),
+    [],
+  )
 
   // Đóng popup rồi mở form trong CÙNG một lượt: xem thứ tự effect ở RegisterDialog.jsx.
   const registerFor = (id) => {
