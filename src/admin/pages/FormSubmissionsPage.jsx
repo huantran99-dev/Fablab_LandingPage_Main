@@ -33,6 +33,8 @@ const SOURCE_LABELS = {
   'final-cta': 'Nút ở khối kêu gọi cuối trang',
   popup: 'Nút trong popup tự tạo',
   'seasonal-popup': 'Nút của popup sự kiện mùa',
+  events: 'Nút đăng ký ở section Hoạt động',
+  chat: 'Trợ lý ảo FabBot',
 }
 
 /** Dòng đầu trong danh sách: câu trả lời chữ đầu tiên (thường là họ tên). */
@@ -119,6 +121,8 @@ function SubmissionDetail({ id, onSaved, onDeleted, onClose }) {
 
       <dl className="space-y-3">
         <Row label="Form">{item.formTitle}</Row>
+        {/* Tên hoạt động chụp lúc gửi — form mở từ nút "Đăng ký Workshop…" của hoạt động đó. */}
+        {item.eventTitle && <Row label="Hoạt động">{item.eventTitle}</Row>}
         {/* Nhãn là nhãn tiếng Việt chụp lúc gửi — form có sửa về sau thì bài cũ vẫn đúng. */}
         {item.answers.map((answer) => (
           <Row key={answer.id} label={answer.label}>
@@ -393,6 +397,7 @@ export function FormSubmissionsPage({ openId, onChanged }) {
                       </td>
                       <td className="max-w-[260px] py-3 pr-4 text-theme-sm text-gray-500 dark:text-gray-400">
                         <span className="line-clamp-2">{entry.formTitle}</span>
+                        {entry.eventTitle && <span className="mt-0.5 line-clamp-1 text-theme-xs">{entry.eventTitle}</span>}
                       </td>
                       <td className="py-3 pr-4">
                         <Badge color={STATUS[entry.status]?.color ?? 'gray'}>{STATUS[entry.status]?.label ?? entry.status}</Badge>

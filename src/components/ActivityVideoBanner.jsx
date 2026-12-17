@@ -3,10 +3,10 @@ import { ArrowLeftIcon, ArrowRightIcon, PauseIcon, PlayIcon } from '../assets/ic
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { useSlideshow } from '../hooks/useSlideshow'
 import { useT } from '../i18n/context'
-import { eventRegisterLabel } from '../lib/activities'
+import { eventRegister } from '../lib/activities'
 import { track } from '../lib/track'
 import { ActivityModal } from './ActivityModal'
-import { useRegister } from './register/RegisterContext'
+import { EventRegisterButton } from './EventRegisterButton'
 import { SlideProgress } from './SlideProgress'
 import { Button } from './ui/Button'
 import { Pill } from './ui/Pill'
@@ -105,20 +105,12 @@ export function ActivityVideoBanner({ group, items, from }) {
   // `hold`: popup đang mở thì banner đứng yên (focus phải trả về đúng nút đã bấm).
   const show = useSlideshow(total, { playByDefault: !SAVE_DATA, hold: openId !== null })
   const { current, cycle, stamps, go, goTo, autoplay, playing, running, playState, inView, regionProps } = show
-  const { openEventRegister } = useRegister()
   // Cỡ lớn từ 640px; dưới đó cỡ vừa để hai nút xếp được trên màn 320px.
   const roomy = useMediaQuery('(min-width: 640px)')
 
   if (total === 0) return null
 
   const openItem = openId ? (items.find((item) => item.id === openId) ?? null) : null
-  // Nút "Đăng ký cuộc thi": mở form sự kiện chọn sẵn cuộc thi đó. Nguồn đăng ký vẫn là
-  // `events`; `cta` phân biệt nút trên banner với nút trong popup.
-  const registerFor = (id, cta) => {
-    track('cta_click', cta)
-    openEventRegister(id, 'events')
-  }
-
   const label = (key) => labels[key] ?? labels.title
   const hasVideo = items.some((item) => item.video?.url)
   const active = items[current]
@@ -188,7 +180,7 @@ export function ActivityVideoBanner({ group, items, from }) {
             <div className="grid">
               {items.map((item, index) => {
                 const isActive = index === current
-                const registerLabel = eventRegisterLabel(t, item)
+                const canRegister = eventRegister(t, item) !== null
                 return (
                   <div
                     key={item.id}
@@ -212,19 +204,10 @@ export function ActivityVideoBanner({ group, items, from }) {
                       {/* Nút theo từng slide. Slide ẩn đã `inert` nên nút của nó không nhận Tab.
                           Thiếu nhãn (database chưa áp migration 022 / 024) hay cuộc thi đã "Đóng
                           đăng ký" thì không vẽ nút đó. */}
-                      {(registerLabel || labels.viewDetails) && (
+                      {(canRegister || labels.viewDetails) && (
                         <div className="mt-2 flex flex-wrap items-center gap-3">
-                          {registerLabel && (
-                            <Button
-                              type="button"
-                              size={roomy ? 'lg' : 'md'}
-                              wrap
-                              aria-haspopup="dialog"
-                              onClick={() => registerFor(item.id, 'competitions')}
-                            >
-                              {registerLabel}
-                            </Button>
-                          )}
+                          {/* Form sự kiện / form tự tạo / link ngoài — admin chọn (EventRegisterButton). */}
+                          <EventRegisterButton item={item} ctaId="competitions" size={roomy ? 'lg' : 'md'} wrap />
                           {labels.viewDetails && (
                             <Button
                               type="button"
@@ -292,13 +275,9 @@ export function ActivityVideoBanner({ group, items, from }) {
       <ActivityModal
         item={openItem}
         onClose={() => setOpenId(null)}
-        registerLabel={eventRegisterLabel(t, openItem)}
-        onRegister={() => {
-          // Đóng popup rồi mở form trong cùng một lượt — cùng đường với popup khóa học.
-          const id = openItem?.id
-          setOpenId(null)
-          if (id) registerFor(id, 'competition-modal')
-        }}
+        // Nút đăng ký trong popup: đóng popup rồi mở form trong cùng một lượt — cùng đường với
+        // popup khóa học.
+        onBeforeRegister={() => setOpenId(null)}
       />
 
       {/* Đọc slide mới khi người dùng tự chuyển; đang tự chạy thì im (mẫu carousel

@@ -857,7 +857,16 @@ export const SECTIONS = [
           { label: 'Ngày', value: (item) => item.date || '—' },
           {
             label: 'Đăng ký',
-            value: (item, ctx) => (!ctx.vi?.registerCta?.[item.kind] ? '—' : item.registerClosed ? 'Đóng' : 'Mở'),
+            value: (item, ctx) => {
+              if (!ctx.vi?.registerCta?.[item.kind]) return '—'
+              if (item.registerClosed) return 'Đóng'
+              if (item.registerAction === 'link') return 'Mở · link ngoài'
+              if (item.registerAction === 'form') {
+                const form = ctx.meta?.forms?.find((entry) => entry.id === item.formId)
+                return `Mở · form: ${form?.title ?? item.formId ?? '?'}`
+              }
+              return 'Mở · form mặc định'
+            },
           },
         ],
         fields: [
@@ -894,6 +903,34 @@ export const SECTIONS = [
             type: 'switch',
             description:
               'Bật khi sự kiện đã qua hoặc đã đủ người: ẩn nút "Đăng ký…" trên slide và trong popup, máy chủ từ chối lượt gửi. Tắt (mặc định) = đang nhận đăng ký.',
+          },
+          {
+            key: 'registerAction',
+            label: 'Nút đăng ký mở',
+            type: 'select',
+            optional: true,
+            placeholder: '— Form đăng ký sự kiện có sẵn (mặc định) —',
+            options: () => [
+              { value: 'form', label: 'Form tự tạo' },
+              { value: 'link', label: 'Link đăng ký ngoài (Google Form…)' },
+            ],
+            help: 'Chỉ có tác dụng khi loại hoạt động có chữ nút đăng ký (mục "Nút đăng ký theo loại" bên dưới) và chưa bật "Đóng đăng ký".',
+          },
+          {
+            key: 'formId',
+            label: 'Form mở ra',
+            type: 'select',
+            options: formOptions,
+            help: 'Tạo form ở mục "Form tự tạo". Bài gửi ghi kèm tên hoạt động này, nên một form dùng chung được cho nhiều workshop. Form đang đóng nhận thì nút tự ẩn.',
+            when: { registerAction: ['form'] },
+          },
+          {
+            key: 'registerUrl',
+            label: 'Link đăng ký',
+            type: 'text',
+            placeholder: 'https://forms.gle/…',
+            help: 'Google Form hoặc trang đăng ký khác, mở ở tab mới. Một link cho cả hai ngôn ngữ.',
+            when: { registerAction: ['link'] },
           },
         ],
       },
@@ -1229,7 +1266,7 @@ export const SECTIONS = [
     description: 'Tết, Trung Thu, Noel…: popup quảng cáo khi vào trang và bảng màu của cả trang trong khoảng ngày diễn ra.',
     notes: [
       'Trang chính dùng sự kiện ĐẦU TIÊN trong danh sách đang bật và đang trong khoảng ngày (giờ Việt Nam, gồm cả ngày bắt đầu và ngày kết thúc). Muốn trang đổi NGAY mà không chờ tới ngày bắt đầu, bật thêm "Hiện ngay" — sự kiện vẫn tự hết sau ngày kết thúc. Hai sự kiện cùng đang hiện thì mục đứng trước thắng — đổi thứ tự bằng mũi tên.',
-      'Popup hiện MỘT LẦN cho mỗi sự kiện trên một trình duyệt. Sửa tiêu đề, nội dung, nút hoặc ảnh popup thì người đã xem sẽ thấy lại một lần.',
+      'Popup hiện lại MỖI LẦN người xem tải trang (khoảng 1 giây sau khi trang hiện). Đóng popup thì nó không bật lại cho tới lần tải trang sau.',
       'Nút "Xem thử trên trang" (trong form sửa, sau khi đã Lưu) mở trang với sự kiện đó — kể cả khi đang tắt hoặc chưa tới ngày — để kiểm tra trước khi bật. Đó chỉ là bản xem thử: trang chính chỉ đổi khi cột trạng thái ghi "Đang hiện trên trang".',
       'Họa tiết (tuyết, hoa mai, hoa đào, đèn lồng, pháo giấy, dơi và bí ngô Halloween — hoặc họa tiết bạn tự tạo ở mục "Họa tiết") vừa đậu trên các nút chính của trang, vừa là hạt rơi nếu bật "Hạt rơi trên trang". Người xem tắt được hạt rơi bằng nút tròn ở góc dưới-trái; máy bật giảm chuyển động thì không có hạt rơi.',
       'Ô màu để trống là giữ màu mặc định. Chữ trên nút tự chọn trắng hoặc đen cho đủ tương phản; dashboard và máy chủ cảnh báo khi màu nền nhạt hoặc khối tối làm chữ khó đọc.',

@@ -13,7 +13,9 @@ import { z } from 'zod'
 import { ageFromYear, eventBirthYearError, normalizePhone } from './registration.js'
 
 /** Chỗ đặt nút có thể mở form tự tạo. Không có CHECK ở bảng — thêm chỗ chỉ sửa ở đây. */
-export const FORM_SOURCES = ['hero', 'nav', 'nav-drawer', 'final-cta', 'popup', 'seasonal-popup']
+// `events` (nút đăng ký của section Hoạt động) và `chat` (FabBot) từ API 30. Cột `source` không có
+// CHECK nên thêm nguồn không phải dựng lại bảng.
+export const FORM_SOURCES = ['hero', 'nav', 'nav-drawer', 'final-cta', 'popup', 'seasonal-popup', 'events', 'chat']
 export const FORM_STATUSES = ['new', 'contacted', 'done', 'cancelled']
 export const FORM_MIN_AGE = 16
 
@@ -94,6 +96,8 @@ export const submissionEnvelope = z.strictObject({
   consent: z.boolean().optional(),
   locale: z.enum(['vi', 'en']),
   source: z.enum(FORM_SOURCES),
+  // Form mở từ nút đăng ký của một hoạt động (API 30): id hoạt động, máy chủ tự tra lại.
+  event: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).max(80).optional(),
   website: z.string().max(200).optional(),
   elapsed: z.number().int().nonnegative().optional(),
   ref: z.string().max(120).optional(),

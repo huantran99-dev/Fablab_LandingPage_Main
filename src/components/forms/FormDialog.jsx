@@ -39,8 +39,17 @@ export function FormDialog() {
       aria-labelledby={FORM_TITLE_ID}
       className="w-full max-w-[min(680px,calc(100vw-32px))]"
     >
-      {/* `key`: mở form khác thì trạng thái gửi / lỗi của form trước không lẫn sang. */}
-      {form && <CustomForm key={form.id} form={form} source={state.source} onClose={closeForm} />}
+      {/* `key`: mở form khác (hoặc cùng form cho hoạt động khác) thì trạng thái gửi / lỗi của
+          lượt trước không lẫn sang. */}
+      {form && (
+        <CustomForm
+          key={`${form.id}|${state.eventId ?? ''}`}
+          form={form}
+          source={state.source}
+          eventId={state.eventId}
+          onClose={closeForm}
+        />
+      )}
     </dialog>
   )
 }

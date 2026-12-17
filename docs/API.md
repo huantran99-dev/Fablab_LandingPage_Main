@@ -218,7 +218,7 @@ Không cần đăng nhập. Trang công khai chỉ gọi `GET /api/content`.
 Máy chủ còn sống không, đang ở bản nội dung nào, phiên bản API nào.
 
 ```json
-{"ok":true,"rev":394,"updatedAt":"2026-12-15T04:28:43.203Z","api":29}
+{"ok":true,"rev":398,"updatedAt":"2026-12-15T04:42:30.256Z","api":30}
 ```
 
 | Trường | Ý nghĩa |
@@ -740,11 +740,12 @@ vòng xoay 3D *(từ API 8)* · `statuses`: record `id → chữ(40)` (nhãn tr�
 | `timeLabel`, `venueLabel`, `feeLabel` | chữ(40), tuỳ chọn — nhãn đọc (ẩn, cho trình đọc màn hình) của dòng giờ · địa điểm · chi phí trên thẻ sự kiện *(từ API 24; database đã seed nhận qua migration `026_workshops_2026.sql`)* |
 | `kinds` | object `{ idLoai: chữ(40) }` — nhãn của từng loại |
 | `groups[]` (≥ 1) | `{ id, title: chữ(120), description: chữ(400), kinds: [idLoai], videoBanner?: boolean }` |
-| `items[]` | `{ id, title: chữ(200), description: chữ(600), date, kind, details?: chuỗi ≤ 3000, link?: "https://…", registerClosed?: true, time?: chữ(120), venue?: chữ(120), fee?: chữ(120) }` |
+| `items[]` | `{ id, title: chữ(200), description: chữ(600), date, kind, details?: chuỗi ≤ 3000, link?: "https://…", registerClosed?: true, time?: chữ(120), venue?: chữ(120), fee?: chữ(120), registerAction?: "form" \| "link", formId?, registerUrl?: "https://…" }` |
 
 - `date`: chuỗi ≤ 60 ký tự, **được rỗng** (vài hoạt động thật không có ngày).
 - `time` / `venue` / `fee` *(từ API 24, chữ dịch, tuỳ chọn)*: giờ, địa điểm, chi phí — hiện dưới mô tả thẻ sự kiện, mỗi dòng một icon. Vắng = nguồn không ghi, trang bỏ dòng đó.
 - `registerClosed` *(từ API 22, trường dùng chung)*: `true` = "Đóng đăng ký" — trang ẩn nút đăng ký của mục đó và `POST /api/registrations` từ chối (`422 event`). Vắng = đang nhận đăng ký.
+- `registerAction` / `formId` / `registerUrl` *(từ API 30, trường dùng chung)*: nút đăng ký của mục mở gì. Vắng = form đăng ký sự kiện có sẵn (`POST /api/registrations`, `kind: "event"`); `"form"` = [form tự tạo](#forms-từ-api-23) `formId` (bài gửi ghi kèm hoạt động, xem [`POST /api/forms/:id`](#post-apiformsid)); `"link"` = trang ngoài `registerUrl` (chỉ http/https — Google Form…), mở tab mới. Có `registerAction` thì `POST /api/registrations` cho mục đó trả `422 event`. Ràng buộc: `"form"` mà form không có trong `forms.items` là lỗi — nên xoá form đang được một hoạt động trỏ tới bị chặn; form đang đóng nhận là cảnh báo (nút tự ẩn); `"link"` thiếu `registerUrl` là lỗi. Không cần migration: vắng = hành vi cũ.
 - `details` (dịch) / `link` (dùng chung, chỉ http/https): nội dung popup "Xem chi tiết" của khối Cuộc thi *(từ API 19)*. Đoạn cách nhau bằng dòng trống. Bản seed không có — vắng thì popup chỉ hiện poster + mô tả. Tên `link` chứ không phải `href` vì `href` buộc trỏ neo có thật.
 - Khối chứa hoạt động suy từ `kind`: `kind` phải có nhãn trong `kinds` **và** phải nằm
   trong `kinds` của một khối nào đó.
@@ -1436,7 +1437,7 @@ hội thảo" trên từng slide của section Hoạt động (nguồn `events`)
 
 | Trường | Luật |
 |---|---|
-| `event` | Bắt buộc — id trong `activities.items`. Không có trên trang, đã bật `registerClosed`, hoặc loại của nó không có nhãn trong `activities.registerCta` → `422` `{"path":"event","code":"event"}` (máy chủ tra bản VI hiện hành, không tin client) |
+| `event` | Bắt buộc — id trong `activities.items`. Không có trên trang, đã bật `registerClosed`, loại của nó không có nhãn trong `activities.registerCta`, hoặc *(từ API 30)* mục đã chuyển nút sang form tự tạo / link ngoài (`registerAction` có giá trị) → `422` `{"path":"event","code":"event"}` (máy chủ tra bản VI hiện hành, không tin client) |
 | `fullName` | Bắt buộc, ≤ 120 — họ tên **người tham gia** |
 | `birthYear` | Bắt buộc, 4 chữ số, 1900 → năm nay (mã `birthYear`). **Không chặn tuổi** |
 | `parentName` | ≤ 120. **Bắt buộc khi người tham gia dưới 16 tuổi** (tính theo năm) — mã `required` ở đường dẫn `parentName` |
@@ -1729,6 +1730,7 @@ hạn theo IP (5 / 10 phút, 20 / ngày), bẫy bot (`website`, `elapsed` < 3000
   "consent": true,
   "locale": "vi",
   "source": "popup",
+  "event": "ws26-fablab-intro",
   "website": "",
   "elapsed": 9120,
   "ref": "",
@@ -1742,14 +1744,16 @@ hạn theo IP (5 / 10 phút, 20 / ngày), bẫy bot (`website`, `elapsed` < 3000
 | `birthYear` | bắt buộc, 4 chữ số, 1900 → năm nay. Form tắt `allowMinors`: dưới 16 tuổi → `age` |
 | `parentName` | bắt buộc (≤120) khi form bật `allowMinors` và người gửi dưới 16 tuổi; trường hợp khác bị bỏ |
 | `consent` | phải là `true` |
-| `source` | `hero` \| `nav` \| `nav-drawer` \| `final-cta` \| `popup` \| `seasonal-popup` |
+| `source` | `hero` \| `nav` \| `nav-drawer` \| `final-cta` \| `popup` \| `seasonal-popup` \| `events` *(từ API 30 — nút đăng ký của section Hoạt động)* \| `chat` *(từ API 30 — FabBot)*. Cột không có CHECK: thêm nguồn không phải dựng lại bảng |
+| `event` | *(từ API 30)* tuỳ chọn — id hoạt động khi form mở từ nút đăng ký của hoạt động đó. Hoạt động (bản VI) phải còn trên trang, không `registerClosed`, có nhãn `registerCta`, và có `registerAction: "form"` với `formId` **đúng form này** — sai → `422` `{"path":"event","code":"event"}`. Lưu `event_id` + `event_title` (tên bản VI chụp lúc gửi; cột từ migration [039](../server/db/migrations/039_form_submission_event.sql)) |
 
 Phản hồi: `201 {"ok":true}`. `422` với `issues: [{ path, code }]`, `path` là `answers.<id ô>`,
-`birthYear`, `parentName`, `consent` hoặc `form` (phản hồi thật trên bản sao):
+`birthYear`, `parentName`, `consent`, `form` hoặc `event` (phản hồi thật trên bản sao):
 
 ```json
 {"error":"form khong nhan bai","issues":[{"path":"form","code":"form"}]}
 {"error":"du lieu khong hop le","issues":[{"path":"answers.hack","code":"invalid"}]}
+{"error":"su kien khong nhan dang ky","issues":[{"path":"event","code":"event"}]}
 ```
 
 Máy chủ lưu câu trả lời kèm **nhãn và chữ đọc được bản tiếng Việt chụp lúc gửi** (lựa chọn lưu bằng
@@ -1759,7 +1763,7 @@ id; `text` là nhãn), cộng ô điện thoại / email đầu tiên để tìm
 ### `GET /api/admin/form-submissions`
 
 Tham số: `form` (id), `status` (`new` \| `contacted` \| `done` \| `cancelled`), `from` / `to`
-(YYYY-MM-DD, ngày Việt Nam), `q` (tìm trong câu trả lời, điện thoại, email, phụ huynh), `page`,
+(YYYY-MM-DD, ngày Việt Nam), `q` (tìm trong câu trả lời, điện thoại, email, phụ huynh, tên hoạt động), `page`,
 `pageSize` (10–100, mặc định 25).
 
 ```json
@@ -1767,7 +1771,7 @@ Tham số: `form` (id), `status` (`new` \| `contacted` \| `done` \| `cancelled`)
   "items": [{
     "id": 2, "createdAt": "2026-11-09T09:14:21.512Z", "formId": "tre-em", "formTitle": "Đăng ký tham quan",
     "formOnPage": true, "status": "new", "locale": "vi", "birthYear": 2015, "parentName": "Tran Thi C",
-    "phone": "0987654321", "email": null, "source": "hero",
+    "phone": "0987654321", "email": null, "source": "hero", "eventId": null, "eventTitle": null,
     "answers": [
       {"id":"ho-ten","label":"Họ và tên","type":"text","value":"Be B","text":"Be B"},
       {"id":"dien-thoai","label":"Số điện thoại","type":"phone","value":"0987654321","text":"0987654321"}
@@ -1783,6 +1787,7 @@ Tham số: `form` (id), `status` (`new` \| `contacted` \| `done` \| `cancelled`)
 ```
 
 `formOnPage: false` = form đã bị xoá khỏi section `forms` (`formTitle` là tên chụp lúc gửi).
+`eventId` / `eventTitle` *(từ API 30)*: hoạt động mà người gửi bấm nút đăng ký — `null` khi form mở từ nút thường.
 
 ### `GET /api/admin/form-submissions/export`
 
@@ -1790,8 +1795,8 @@ CSV UTF-8 có BOM, cùng bộ lọc. Có `form` thì mỗi ô một cột (ô hi
 ô chỉ còn trong bài cũ); không có thì gộp câu trả lời vào cột "Câu trả lời". Phản hồi thật:
 
 ```
-Mã,Thời gian gửi,Form,Trạng thái,Họ và tên,Số điện thoại,Email,Nội dung,Chủ đề,Quan tâm,Nhận bản tin,Năm sinh,Phụ huynh,Ghi chú quản trị,Nguồn,Ngôn ngữ,Đồng ý lúc
-1,2026-11-09 16:13,Góp ý / Liên hệ,Mới,Nguyen Van A,="0912345678",a@example.com,Xin chào FabLab,Khác,Robot,Không,2000,,,Popup tự tạo,vi,2026-11-09 16:13
+Mã,Thời gian gửi,Form,Hoạt động,Trạng thái,Họ và tên,Số điện thoại,Email,Nội dung,Chủ đề,Quan tâm,Nhận bản tin,Năm sinh,Phụ huynh,Ghi chú quản trị,Nguồn,Ngôn ngữ,Đồng ý lúc
+1,2026-11-09 16:13,Góp ý / Liên hệ,,Mới,Nguyen Van A,="0912345678",a@example.com,Xin chào FabLab,Khác,Robot,Không,2000,,,Popup tự tạo,vi,2026-11-09 16:13
 ```
 
 ### `GET /api/admin/form-submissions/:id`
