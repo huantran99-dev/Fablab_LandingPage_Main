@@ -15,12 +15,14 @@ import { ActionContext, EMPTY_FORM_DRAFT } from './ActionContext'
 export function ActionProvider({ children }) {
   const { openRegister } = useRegister()
   const [popup, setPopup] = useState({ open: false, id: null })
-  const [form, setForm] = useState({ open: false, id: null, source: 'hero' })
+  const [form, setForm] = useState({ open: false, id: null, source: 'hero', eventId: null })
   const [formDrafts, setFormDrafts] = useState({})
 
   const openPopup = useCallback((id) => setPopup({ open: true, id }), [])
   const closePopup = useCallback(() => setPopup((current) => (current.open ? { ...current, open: false } : current)), [])
-  const openForm = useCallback((id, source) => setForm({ open: true, id, source }), [])
+  // `eventId`: form mở từ nút đăng ký của một hoạt động (API 30) — form vẽ khung tên hoạt động
+  // và bài gửi ghi kèm nó. Nút thường thì `null`.
+  const openForm = useCallback((id, source, eventId = null) => setForm({ open: true, id, source, eventId }), [])
   const closeForm = useCallback(() => setForm((current) => (current.open ? { ...current, open: false } : current)), [])
 
   const setFormDraft = useCallback(

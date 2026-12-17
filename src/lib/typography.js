@@ -59,8 +59,10 @@ const SKIP_KEYS = new Set([
   'ornamentCorner',
   'direction',
   'motion',
-  // Link trang ngoài của hoạt động (popup Cuộc thi).
+  // Link trang ngoài của hoạt động (popup Cuộc thi) và nút đăng ký của nó (API 30).
   'link',
+  'registerAction',
+  'registerUrl',
 ])
 
 const MAX_TIE = 24

@@ -71,6 +71,9 @@ export const buttonSchema = z.strictObject({
 })
 const buttonList = (max) => z.array(buttonSchema).max(max, `toi da ${max} nut`)
 
+/** Nút đăng ký của một hoạt động (API 30): vắng = form sự kiện có sẵn. */
+export const REGISTER_ACTIONS = ['form', 'link']
+
 /**
  * Các khối của trang bật/tắt được từ dashboard, theo đúng thứ tự trên trang. Mỗi khối mang
  * khoá `hidden: true` ở cấp trên cùng khi đang tắt; vắng khoá = hiện, nên bản cũ (seed,
@@ -384,6 +387,12 @@ export const activitiesSchema = z.strictObject({
       // Đóng đăng ký (từ API 22): `true` = ẩn nút đăng ký, máy chủ từ chối lượt gửi. Vắng = đang
       // nhận — mặc định BẬT theo yêu cầu người dùng, sự kiện đã qua thì admin tắt. Dùng chung.
       registerClosed: z.literal(true, 'chi true hoac vang').optional(),
+      // Nút đăng ký mở gì (từ API 30). Vắng = form đăng ký sự kiện có sẵn; 'form' = form tự tạo
+      // `formId` (bài gửi ghi kèm hoạt động); 'link' = trang ngoài `registerUrl` (Google Form…).
+      // Dùng chung. "Hành động nào cần trường nào" + form có thật là luật ở invariants.js.
+      registerAction: z.enum(REGISTER_ACTIONS, 'chon form tu tao hoac link').optional(),
+      formId: idSchema.optional(),
+      registerUrl: z.url({ protocol: /^https?$/, error: 'phai la duong dan https://...' }).optional(),
     }),
   ),
 })

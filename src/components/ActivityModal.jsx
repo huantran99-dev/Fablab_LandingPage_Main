@@ -2,8 +2,9 @@ import { useEffect, useRef } from 'react'
 import { ArrowRightIcon, CloseIcon } from '../assets/icons/Icons'
 import { useScrollLock } from '../hooks/useScrollLock'
 import { useT } from '../i18n/context'
+import { eventRegister } from '../lib/activities'
 import { tieLastWords } from '../lib/typography'
-import { Button } from './ui/Button'
+import { EventRegisterButton } from './EventRegisterButton'
 import { Pill } from './ui/Pill'
 
 const TITLE_ID = 'activity-modal-title'
@@ -20,10 +21,11 @@ const TITLE_ID = 'activity-modal-title'
  * cuối của CẢ chuỗi bằng U+00A0, nên mỗi đoạn được nối lại ở đây. Chưa có `details` thì
  * popup chỉ có poster + mô tả ngắn — không bịa thêm.
  *
- * `registerLabel` ("Đăng ký cuộc thi") do banner tính bằng `eventRegisterLabel` — `null` thì
- * chân popup không có nút (cuộc thi đã đóng đăng ký).
+ * Chân popup là nút đăng ký của cuộc thi (EventRegisterButton — form sự kiện / form tự tạo /
+ * link ngoài, admin chọn); không vẽ được (đã đóng đăng ký…) thì chân popup trống.
+ * `onBeforeRegister` đóng popup trong CÙNG lượt bấm, trước khi form mở.
  */
-export function ActivityModal({ item, onClose, onRegister, registerLabel }) {
+export function ActivityModal({ item, onClose, onBeforeRegister }) {
   const ref = useRef(null)
   const open = Boolean(item)
 
@@ -108,12 +110,17 @@ export function ActivityModal({ item, onClose, onRegister, registerLabel }) {
             )}
           </div>
 
-          {registerLabel && (
+          {eventRegister(t, item) && (
             <div className="shrink-0 border-t border-ash/60 px-6 py-4 md:px-8">
-              <Button type="button" size="lg" wrap className="w-full" onClick={onRegister}>
-                {registerLabel}
-                <ArrowRightIcon />
-              </Button>
+              <EventRegisterButton
+                item={item}
+                ctaId="competition-modal"
+                onBefore={onBeforeRegister}
+                arrow
+                size="lg"
+                wrap
+                className="w-full"
+              />
             </div>
           )}
         </div>

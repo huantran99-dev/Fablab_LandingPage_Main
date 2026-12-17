@@ -132,7 +132,9 @@ publicWriteRouter.post(
     if (isEvent) {
       const activities = content.vi.activities
       activity = activities?.items?.find((item) => item.id === data.event) ?? null
-      if (!activity || activity.registerClosed || !activities.registerCta?.[activity.kind]) {
+      // `registerAction` có giá trị = admin đã chuyển nút sang form tự tạo / link ngoài (API 30):
+      // form có sẵn không còn là đường đăng ký của hoạt động này.
+      if (!activity || activity.registerClosed || activity.registerAction || !activities.registerCta?.[activity.kind]) {
         res.status(422).json({ error: 'su kien khong nhan dang ky', issues: [{ path: 'event', code: 'event' }] })
         return
       }
@@ -288,6 +290,24 @@ publicWriteRouter.post(
       return
     }
 
+    // Form mở từ nút đăng ký của một hoạt động (API 30): hoạt động phải còn trên trang, còn nhận
+    // đăng ký và đang trỏ nút vào ĐÚNG form này — cùng luật `eventRegister` của trang. Tra bản VI.
+    let activity = null
+    if (data.event) {
+      const activities = content.vi.activities
+      activity = activities?.items?.find((item) => item.id === data.event) ?? null
+      const open =
+        activity &&
+        !activity.registerClosed &&
+        activities.registerCta?.[activity.kind] &&
+        activity.registerAction === 'form' &&
+        activity.formId === form.id
+      if (!open) {
+        res.status(422).json({ error: 'su kien khong nhan dang ky', issues: [{ path: 'event', code: 'event' }] })
+        return
+      }
+    }
+
     const checked = checkSubmission(form, data)
     if (checked.issues.length > 0) {
       res.status(422).json({ error: 'du lieu khong hop le', issues: checked.issues })
@@ -332,8 +352,8 @@ publicWriteRouter.post(
     db.prepare(
       `INSERT INTO form_submission
          (created_at, updated_at, form_id, form_title, status, locale, answers_json, birth_year, parent_name,
-          phone, email, source, referrer_host, consent_at, consent_text)
-       VALUES (?, ?, ?, ?, 'new', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          phone, email, source, referrer_host, consent_at, consent_text, event_id, event_title)
+       VALUES (?, ?, ?, ?, 'new', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     ).run(
       stamp,
       stamp,
@@ -349,6 +369,9 @@ publicWriteRouter.post(
       normalizeRef(data.ref),
       stamp,
       consentText || '(khong co noi dung dong y)',
+      // Tên chụp lúc gửi (như `course_title`): admin đổi tên / xoá hoạt động về sau vẫn đọc được.
+      activity?.id ?? null,
+      activity?.title ?? null,
     )
     res.status(201).json({ ok: true })
   },

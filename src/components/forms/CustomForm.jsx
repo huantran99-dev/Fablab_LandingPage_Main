@@ -5,6 +5,7 @@ import { registrationReferrer } from '../../lib/track'
 import { EMPTY_FORM_DRAFT, useActions } from '../actions/ActionContext'
 import { Button } from '../ui/Button'
 import { Checkbox, SelectField, TextArea, TextField } from '../ui/Field'
+import { Pill } from '../ui/Pill'
 import { LIMITS, errorOrder, formNeedsParent, validateCustomForm } from './validateForm'
 
 export const FORM_TITLE_ID = 'custom-form-title'
@@ -25,13 +26,18 @@ const domId = (key) => `cf-${key.replace(/^answers\./, 'a-')}`
  *
  * Ô năm sinh luôn có. Form tắt `allowMinors` thì người dưới 16 bị chặn (`age`); bật thì
  * dưới 16 hiện ô tên phụ huynh và phụ huynh đồng ý thay (Nghị định 13/2023).
+ *
+ * `eventId` (API 30): form mở từ nút đăng ký của một hoạt động — đầu form có khung tên hoạt
+ * động (không đổi được), bài gửi mang `event` và máy chủ ghi kèm tên hoạt động lúc gửi.
  */
-export function CustomForm({ form, source, onClose }) {
+export function CustomForm({ form, source, eventId = null, onClose }) {
   const { t, lang } = useLanguage()
   const r = t.register
   const f = t.forms ?? {}
   const { formDrafts, setFormDraft, resetFormDraft } = useActions()
   const draft = formDrafts[form.id] ?? EMPTY_FORM_DRAFT
+  const activities = t.activities ?? {}
+  const activity = eventId ? ((activities.items ?? []).find((item) => item.id === eventId) ?? null) : null
   const parentNeeded = formNeedsParent(form, draft.birthYear)
 
   const [openedAt] = useState(() => Date.now())
@@ -102,6 +108,7 @@ export function CustomForm({ form, source, onClose }) {
       consent: draft.consent === true,
       locale: lang,
       source,
+      ...(eventId ? { event: eventId } : {}),
       website: honeypotRef.current?.value ?? '',
       elapsed: elapsedSince(openedAt),
       ref: registrationReferrer(),
@@ -148,6 +155,7 @@ export function CustomForm({ form, source, onClose }) {
         setServerIssues(fieldIssues)
         setSummaryTick((tick) => tick + 1)
       } else if (response.status === 422 && issues.some((issue) => issue.code === 'form')) setServerError('form')
+      else if (response.status === 422 && issues.some((issue) => issue.code === 'event')) setServerError('event')
       else if (response.status === 429) setServerError('rateLimited')
       else if (body?.code === 'paused') setServerError('paused')
       else setServerError('network')
@@ -310,6 +318,18 @@ export function CustomForm({ form, source, onClose }) {
       {/* noValidate: tự kiểm để báo lỗi theo đúng ngôn ngữ đang xem. */}
       <form noValidate onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
         <div className="relative flex flex-col gap-6 overflow-y-auto px-6 py-6 md:px-8">
+          {/* Hoạt động đang đăng ký: chọn sẵn từ nút, không đổi được trong form. */}
+          {activity && (
+            <div className="flex flex-col gap-2 rounded-image-sm bg-wash px-5 py-4">
+              {r.event?.eventLabel && <p className="text-caption font-medium text-graphite">{r.event.eventLabel}</p>}
+              <p className="text-heading-sm text-ink">{activity.title}</p>
+              <div className="flex flex-wrap items-center gap-2">
+                <Pill tone="signal">{activities.kinds?.[activity.kind] ?? activity.kind}</Pill>
+                {activity.date && <Pill tone="outline">{activity.date}</Pill>}
+              </div>
+            </div>
+          )}
+
           {!form.allowMinors && f.adultOnly && (
             <p className="rounded-image-sm bg-wash px-5 py-3 text-body-sm text-graphite">{f.adultOnly}</p>
           )}

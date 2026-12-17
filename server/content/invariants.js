@@ -86,6 +86,9 @@ export const SHARED_FIELDS = new Set([
   'comingSoon',
   // Hoạt động đóng đăng ký (ẩn nút, máy chủ từ chối lượt gửi) — từ API 22.
   'registerClosed',
+  // Nút đăng ký của hoạt động mở form tự tạo / link ngoài (API 30); `formId` ở dưới.
+  'registerAction',
+  'registerUrl',
   // Nút, popup, form tự tạo (API 23): kiểu, hành động và đích của nút; loại / bắt buộc của
   // ô form; công tắc của form. `popupId` / `formId` dùng ở cả nút lẫn sự kiện mùa.
   'style',
@@ -462,6 +465,13 @@ export function checkInvariants({ vi, en }, lookups, { imageMaps = null } = {}) 
     if (season.ctaAction === 'form' || season.ctaAction === 'popup') {
       checkTarget(`seasonal.items[${season.id}]`, season.ctaAction, season)
     }
+  }
+  // Nút đăng ký của hoạt động (API 30): form tự tạo phải có thật — nên xoá form đang được một
+  // hoạt động trỏ tới bị chặn; link ngoài phải có đường dẫn.
+  for (const activity of vi.activities?.items ?? []) {
+    const at = `activities.items[${activity.id}]`
+    if (activity.registerAction === 'form') checkTarget(at, 'form', activity)
+    if (activity.registerAction === 'link' && !activity.registerUrl) fail(`${at}: dang ky bang link nhung chua co duong dan`)
   }
 
   for (const form of vi.forms?.items ?? []) {

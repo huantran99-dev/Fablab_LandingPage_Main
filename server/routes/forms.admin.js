@@ -24,7 +24,7 @@ formsRouter.use('/form-submissions', requireSameOrigin, requireSession)
 const COLUMNS = `id, created_at AS createdAt, updated_at AS updatedAt, form_id AS formId, form_title AS formTitle,
   status, status_at AS statusAt, locale, answers_json AS answersJson, birth_year AS birthYear,
   parent_name AS parentName, phone, email, source, referrer_host AS referrerHost, admin_note AS adminNote,
-  consent_at AS consentAt, consent_text AS consentText`
+  consent_at AS consentAt, consent_text AS consentText, event_id AS eventId, event_title AS eventTitle`
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 const ID = /^[a-z0-9][a-z0-9-]*$/
@@ -60,8 +60,13 @@ function buildFilter(query, { ignoreStatus = false } = {}) {
   if (q) {
     const like = `%${q.replace(/[\\%_]/g, (char) => `\\${char}`)}%`
     const digits = q.replace(/\D/g, '')
-    const clauses = ["answers_json LIKE ? ESCAPE '\\'", "email LIKE ? ESCAPE '\\'", "parent_name LIKE ? ESCAPE '\\'"]
-    params.push(like, like, like)
+    const clauses = [
+      "answers_json LIKE ? ESCAPE '\\'",
+      "email LIKE ? ESCAPE '\\'",
+      "parent_name LIKE ? ESCAPE '\\'",
+      "event_title LIKE ? ESCAPE '\\'",
+    ]
+    params.push(like, like, like, like)
     if (digits.length >= 3) {
       clauses.push('phone LIKE ?')
       params.push(`%${digits}%`)
@@ -137,6 +142,8 @@ const SOURCE_LABELS = {
   'final-cta': 'Khối kêu gọi cuối trang',
   popup: 'Popup tự tạo',
   'seasonal-popup': 'Popup sự kiện mùa',
+  events: 'Section Hoạt động',
+  chat: 'Trợ lý ảo FabBot',
 }
 
 const vnTime = (iso) => (iso ? new Date(new Date(iso).getTime() + 7 * 3600_000).toISOString().slice(0, 16).replace('T', ' ') : '')
@@ -172,6 +179,7 @@ formsRouter.get('/form-submissions/export', (req, res) => {
     'Mã',
     'Thời gian gửi',
     'Form',
+    'Hoạt động',
     'Trạng thái',
     ...(formId ? answerColumns.map(([, label]) => label) : ['Câu trả lời']),
     'Năm sinh',
@@ -195,6 +203,7 @@ formsRouter.get('/form-submissions/export', (req, res) => {
         cell(row.id),
         cell(vnTime(row.createdAt)),
         cell(row.formTitle),
+        cell(row.eventTitle),
         cell(FORM_STATUS_LABELS[row.status] ?? row.status),
         ...answerCells,
         cell(row.birthYear),

@@ -20,10 +20,10 @@
  * Hình dạng trả về:
  *   { text, lines[], cards[], actions[], more, mood, answered, matched: { kind, id } | null }
  *   card   = { key, kind, title, subtitle?, text?, badge?, image?, round?, facts[], actions[] }
- *   action = { type: 'course' | 'area' | 'register' | 'event' | 'link', label, id?, courseId?,
- *              registerKind?, href?, primary? }
+ *   action = { type: 'course' | 'area' | 'register' | 'event' | 'form' | 'link', label, id?, courseId?,
+ *              registerKind?, formId?, eventId?, href?, primary? }
  */
-import { eventRegisterLabel } from '../activities'
+import { eventRegister } from '../activities'
 import { isHidden } from '../pageSections'
 import { getIndex } from './buildIndex'
 import { GENERIC, STAGE_ALIASES, detectIntents, isSmallTalk } from './intents'
@@ -169,9 +169,14 @@ function activityCard(t, id) {
   const item = entryById(activities?.items, id)
   if (!item) return null
   const group = activityGroup(activities, item)
-  const registerLabel = eventRegisterLabel(t, item)
+  // Cùng luật với nút trên trang: form sự kiện / form tự tạo / link ngoài, admin chọn (API 30).
+  const register = eventRegister(t, item)
   const actions = []
-  if (registerLabel) actions.push({ type: 'event', id, label: t.chatbot.actions.registerEvent, primary: true })
+  const registerLabel = t.chatbot.actions.registerEvent
+  if (register?.action === 'link') actions.push({ type: 'link', href: register.href, label: registerLabel, primary: true })
+  else if (register?.action === 'form') {
+    actions.push({ type: 'form', formId: register.formId, eventId: id, label: registerLabel, primary: true })
+  } else if (register) actions.push({ type: 'event', id, label: registerLabel, primary: true })
   if (group) actions.push({ type: 'link', href: `#${group.id}`, label: t.chatbot.actions.goTo })
   return {
     key: `activity:${id}`,

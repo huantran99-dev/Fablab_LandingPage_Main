@@ -1,66 +1,31 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CloseIcon } from '../assets/icons/Icons'
 import { useScrollLock } from '../hooks/useScrollLock'
 import { useLanguage } from '../i18n/context'
-import { getContentState, subscribeContent } from '../lib/contentStore'
-import { forcedSeasonId, useActiveSeason } from '../lib/season'
+import { useActiveSeason } from '../lib/season'
 import { ActionButton } from './ui/ActionButton'
 import { Button } from './ui/Button'
 import { Pill } from './ui/Pill'
 
 const TITLE_ID = 'seasonal-popup-title'
-const STORAGE_KEY = 'fablab-season-seen'
+/** Khoá "đã xem" của bản trước 2026-12-17 (popup một lần mỗi sự kiện) — chỉ còn để dọn. */
+const LEGACY_STORAGE_KEY = 'fablab-season-seen'
 /** Mở sau chừng này (ms): không chen vào lần vẽ đầu, người xem kịp thấy trang trước. */
 const OPEN_DELAY_MS = 1200
 /** Tab đang ẩn hoặc đang có popup khác mở thì thử lại sau chừng này. */
 const RETRY_MS = 1500
 
-/**
- * "Đã xem" của trình duyệt này: `{ idSựKiện: phiênBản }`. Bọc try/catch (chế độ riêng tư
- * ném lỗi). Không ghi được thì bộ nhớ trong phiên vẫn chặn hiện lại cho tới khi tải trang.
- */
-const seenInSession = new Map()
-
-function readSeen() {
-  try {
-    const value = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
-    return value && typeof value === 'object' ? value : {}
-  } catch {
-    return {}
-  }
-}
-
-function hasSeen(id, version) {
-  return seenInSession.get(id) === version || readSeen()[id] === version
-}
-
-function markSeen(id, version) {
-  seenInSession.set(id, version)
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...readSeen(), [id]: version }))
-  } catch {
-    /* không ghi được thì chỉ nhớ trong phiên */
-  }
+try {
+  localStorage.removeItem(LEGACY_STORAGE_KEY)
+} catch {
+  /* chế độ riêng tư ném lỗi — không có gì để dọn */
 }
 
 /**
- * Phiên bản nội dung popup: băm chữ của CẢ HAI ngôn ngữ + ảnh. Admin sửa popup là phiên
- * bản đổi và popup hiện lại đúng một lần; đổi ngôn ngữ thì không (băm không theo ngôn
- * ngữ đang xem). Chỉ cần ổn định, không cần chống va chạm — djb2 là đủ.
- */
-function versionOf(content, id) {
-  const pick = (locale) => {
-    const item = content[locale]?.seasonal?.items?.find((entry) => entry.id === id)
-    return item && [item.name, item.title, item.body, item.ctaLabel, item.ctaAction, item.href, item.image?.url]
-  }
-  const text = JSON.stringify([pick('vi'), pick('en')])
-  let hash = 5381
-  for (let i = 0; i < text.length; i++) hash = ((hash << 5) + hash + text.charCodeAt(i)) | 0
-  return (hash >>> 0).toString(36)
-}
-
-/**
- * Popup quảng cáo của sự kiện mùa — hiện MỘT LẦN mỗi sự kiện trên một trình duyệt.
+ * Popup quảng cáo của sự kiện mùa — hiện MỖI LẦN TẢI TRANG (người dùng chọn 2026-12-17; trước
+ * đó là một lần mỗi sự kiện, nhớ bằng localStorage). Trong cùng một lượt tải chỉ hiện một
+ * lần: nhớ theo `season.id`, KHÔNG theo nội dung — `/api/content` thay nóng bản snapshot
+ * (object mới) không làm popup bật lại sau khi người xem đã đóng.
  *
  * `<dialog>` gốc + `showModal()` cùng mẫu CourseModal: trình duyệt lo bẫy focus, Esc, trả
  * focus và `inert` cho nền; khoá cuộn qua `useScrollLock` (trên <html>, có bộ đếm). Bấm ra
@@ -69,22 +34,19 @@ function versionOf(content, id) {
  * Phải mount TRƯỚC `<RegisterDialog />` trong App: nút "Đăng ký" đóng popup rồi mở form
  * trong cùng một lượt, effect chạy theo thứ tự cây (cùng lý do với popup khóa học).
  *
- * `?season=<id>` (xem thử từ dashboard) luôn hiện, kể cả đã xem.
+ * `?season=<id>` (xem thử từ dashboard) ép đúng sự kiện đó, bất kể ngày / công tắc.
  */
 export function SeasonalPopup() {
   const { t } = useLanguage()
-  // Cả hai ngôn ngữ (phiên bản popup không theo ngôn ngữ đang xem) — cùng store LanguageProvider đọc.
-  const content = useSyncExternalStore(subscribeContent, getContentState, getContentState)
   const season = useActiveSeason()
   const ref = useRef(null)
 
-  const forced = forcedSeasonId() !== null
-  const version = useMemo(() => (season?.popup ? versionOf(content, season.id) : null), [season, content])
-
-  const [openVersion, setOpenVersion] = useState(null)
-  const [closedVersion, setClosedVersion] = useState(null)
-  const showing = version !== null && openVersion === version
-  const due = version !== null && !showing && closedVersion !== version && (forced || !hasSeen(season.id, version))
+  const id = season?.popup ? season.id : null
+  // `shownId`: sự kiện đã hiện popup trong lượt tải này (đang mở hoặc đã đóng).
+  const [openId, setOpenId] = useState(null)
+  const [shownId, setShownId] = useState(null)
+  const showing = id !== null && openId === id
+  const due = id !== null && shownId !== id
 
   // Hẹn giờ mở. setState nằm trong callback của bộ hẹn giờ, không chạy đồng bộ trong
   // effect (luật lint `set-state-in-effect`).
@@ -96,30 +58,23 @@ export function SeasonalPopup() {
         timer = setTimeout(attempt, RETRY_MS)
         return
       }
-      setOpenVersion(version)
+      setShownId(id)
+      setOpenId(id)
     }
     timer = setTimeout(attempt, OPEN_DELAY_MS)
     return () => clearTimeout(timer)
-  }, [due, version])
+  }, [due, id])
 
   useEffect(() => {
     const dialog = ref.current
     if (!dialog) return
-    if (showing && !dialog.open) {
-      dialog.showModal()
-      // Tính là "đã xem" ngay khi hiện: rời trang lúc popup đang mở cũng không hiện lại.
-      markSeen(season.id, version)
-    } else if (!showing && dialog.open) {
-      dialog.close()
-    }
-  }, [showing, season, version])
+    if (showing && !dialog.open) dialog.showModal()
+    else if (!showing && dialog.open) dialog.close()
+  }, [showing])
 
   useScrollLock(showing)
 
-  const close = () => {
-    setClosedVersion(version)
-    setOpenVersion(null)
-  }
+  const close = () => setOpenId(null)
 
   // Bấm ra vùng nền: click trên ::backdrop có target chính là <dialog>.
   const handleClick = (event) => {

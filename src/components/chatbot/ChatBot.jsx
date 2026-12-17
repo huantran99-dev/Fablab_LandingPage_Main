@@ -66,7 +66,7 @@ function FabBot() {
   const { t, lang } = useLanguage()
   const bot = t.chatbot
   const content = useSyncExternalStore(subscribeContent, getContentState, getContentState)
-  const { runAction } = useActions()
+  const { runAction, openForm } = useActions()
   const { openEventRegister } = useRegister()
   const isLive = useLiveHref()
   const wide = useMediaQuery('(min-width: 640px)')
@@ -188,10 +188,11 @@ function FabBot() {
   }
 
   const onAction = (action) => {
-    if (action.type === 'register' || action.type === 'event') {
+    if (action.type === 'register' || action.type === 'event' || action.type === 'form') {
       track('cta_click', 'chat')
       if (modal) setOpen(false)
       if (action.type === 'event') openEventRegister(action.id, 'chat')
+      else if (action.type === 'form') openForm(action.formId, 'chat', action.eventId)
       else runAction({ action: 'register', courseId: action.courseId ?? null, registerKind: action.registerKind ?? null }, 'chat')
       return
     }

@@ -291,7 +291,7 @@ chuyển sang trái 2026-12-15); tên mặc định "FabBot".
   Esc), dưới `sm` `showModal()` toàn màn hình + `useScrollLock`. Đổi bề rộng lúc đang mở thì đóng
   rồi mở lại; `onClose` bỏ qua khi dialog đã mở lại. Nút mở `inert` khi khung mở (khung đè lên nó).
 - **Thứ tự mount**: `<ChatBot />` sau `<BackToTop />`, TRƯỚC SeasonalPopup / … / RegisterDialog.
-  Đăng ký: `setOpen(false)` + `runAction` / `openEventRegister` CÙNG handler (effect theo thứ tự
+  Đăng ký: `setOpen(false)` + `runAction` / `openEventRegister` / `openForm` CÙNG handler (effect theo thứ tự
   cây: khung đóng rồi form mở). Popup khóa học / khu vực nằm trong `<main>` (TRƯỚC ChatBot) nên
   phát sự kiện `fablab:open-course` / `fablab:open-facility` ở `requestAnimationFrame` sau khi
   đóng. Từ `sm` khung không modal nên để mở — popup trang ở top layer đè lên.
@@ -742,13 +742,15 @@ thưa trên cả trang** có nút tắt. Nút vẫn pill, không shadow, không 
   `SECTION_VIDEOS` / `SECTION_DECORS` suy từ đó, `sectionSlots()` cho đường ghi. Thêm khe thứ
   tư: thêm vào bảng, rồi nối ở route PUT, SectionPage / ItemList / ItemModal, `publish.js`,
   `BINDING_KEYS` của check-admin.
-- **Popup "một lần"**: `localStorage['fablab-season-seen'] = { id: phiênBản }`, phiên bản = băm
-  chữ HAI ngôn ngữ + url ảnh → admin sửa popup là hiện lại một lần, đổi ngôn ngữ thì không.
-  Đánh dấu ngay lúc HIỆN. Mở sau 1,2 giây, chờ nếu tab ẩn hoặc đang có dialog khác. Mount
-  TRƯỚC `<RegisterDialog />` (nút đăng ký đóng popup rồi mở form, cùng lý do popup khóa học).
-  Thử bằng puppeteer: đè `Date` qua `evaluateOnNewDocument`, dùng `userDataDir` để giữ
-  localStorage giữa các lần chạy. Đã thử: hiện → tải lại không hiện → sửa tiêu đề → hiện lại
-  một lần → tải lại không hiện.
+- **Popup hiện MỖI LẦN TẢI TRANG** (từ 2026-12-17, người dùng đổi ý — trước đó "một lần mỗi
+  sự kiện" nhớ bằng `localStorage['fablab-season-seen']`; khoá cũ giờ bị xoá lúc nạp module).
+  Trong một lượt tải chỉ hiện một lần: nhớ theo `season.id` (state), KHÔNG theo nội dung —
+  `/api/content` thay nóng snapshot là object mới, nhớ theo phiên bản thì popup bật lại sau khi
+  người xem đã đóng. Mở sau 1,2 giây, chờ nếu tab ẩn hoặc đang có dialog khác. Mount TRƯỚC
+  `<RegisterDialog />` (nút đăng ký đóng popup rồi mở form, cùng lý do popup khóa học). Thử bằng
+  puppeteer: bật `enabled` cho mục có ngày bao hôm nay (hoặc đè `Date` qua
+  `evaluateOnNewDocument`). Đã thử: tải → hiện → Esc → 5 giây không bật lại → tải lại → hiện lại
+  (3 vòng).
 - Nguồn đăng ký `seasonal-popup` cần **migration 017 dựng lại bảng `registration`** (CHECK trên
   `source`, cùng cách 014). Thêm nguồn nữa là lại phải dựng lại. Đã thử trên bản sao: số dòng
   và mã băm nội dung trước/sau khớp.
@@ -1216,12 +1218,35 @@ kết luận "tự chạy hỏng", kiểm luôn Windows có tắt hiệu ứng c
 - **Nút đăng ký theo loại trên TỪNG SLIDE** (từ 2026-11-05, API 22 — thay nút "Trở thành thành
   viên FabLab ngay" của API 18–21, người dùng đổi ý): "Đăng ký cuộc thi" / "Đăng ký Workshop" /
   "Đăng ký hội thảo". Thẻ Sự kiện: cột chữ, dưới mô tả. Banner Cuộc thi: hàng [Đăng ký cuộc
-  thi] [Xem chi tiết]; chân popup chi tiết cũng có. Mở **form sự kiện** (xem "Ba loại đăng ký"
-  bên dưới) qua `openEventRegister(id, source)`.
-  - Luật vẽ nút ở MỘT chỗ, [eventRegisterLabel](src/lib/activities.js), dùng cho cả ba nơi và
-    khớp luật máy chủ nhận/từ chối: nhãn `activities.registerCta[kind]` có chữ, mục không bật
-    `registerClosed`, và `register.event` có mặt. `partnership` (lễ ký kết Việt Anh) cố ý
-    KHÔNG có nhãn → không có nút — người dùng chọn vậy.
+  thi] [Xem chi tiết]; chân popup chi tiết cũng có. Cả ba nơi vẽ qua
+  [EventRegisterButton](src/components/EventRegisterButton.jsx).
+  - Luật vẽ nút ở MỘT chỗ, [eventRegister](src/lib/activities.js) (trước API 30 là
+    `eventRegisterLabel`), dùng cho cả ba nơi + FabBot và khớp luật máy chủ nhận/từ chối: nhãn
+    `activities.registerCta[kind]` có chữ, mục không bật `registerClosed`, và đích còn dùng được
+    (xem chế độ bên dưới). `partnership` (lễ ký kết Việt Anh) cố ý KHÔNG có nhãn → không có
+    nút — người dùng chọn vậy.
+  - **Nút mở gì do admin chọn cho TỪNG hoạt động** (từ 2026-12-17, API 30; người dùng chọn áp
+    cho MỌI hoạt động, không chỉ workshop). Trường dùng chung `registerAction`: vắng = **form sự
+    kiện có sẵn** (`openEventRegister`, cần `register.event`); `'form'` = form tự tạo `formId`
+    (`openForm(formId, 'events', item.id)`, form phải còn và không `closed`); `'link'` = trang
+    ngoài `registerUrl` (https, `<a target=_blank>` — Google Form…). Vắng = hành vi cũ nên không
+    có migration nội dung. Tên `registerUrl`, KHÔNG dùng lại `link` (link trang cuộc thi trong
+    popup chi tiết). `registerAction` / `registerUrl` ở cả `SHARED_FIELDS` lẫn `SKIP_KEYS`.
+    - Invariants 3g: `'form'` đi qua `checkTarget` → xoá form đang được hoạt động trỏ tới bị chặn;
+      `'link'` thiếu `registerUrl` là lỗi.
+    - Máy chủ: `POST /api/registrations` từ chối (`422 event`) khi mục có `registerAction`.
+    - **Bài gửi form tự tạo ghi kèm hoạt động** (người dùng chọn — một form dùng chung được cho
+      nhiều workshop): envelope có `event`; máy chủ tra bản VI, đòi `registerAction: 'form'` +
+      `formId` ĐÚNG form đang gửi, rồi lưu `event_id` / `event_title` (migration 039, chỉ
+      `ADD COLUMN`). Đầu form có khung tên hoạt động. Dashboard "Bài gửi form" + CSV có cột
+      "Hoạt động". `FORM_SOURCES` thêm `events`, `chat` (không CHECK, không dựng lại bảng).
+    - Dashboard: ô "Nút đăng ký mở" ngay sau "Đóng đăng ký", ô Form / Link hiện theo `when`.
+      Cột "Đăng ký" ghi `Mở · form mặc định | form: <tên> | link ngoài`.
+    - Đã thử trên bản sao database thật (3999 / 4333): đường lưu 422 với form lạ, link không
+      https, thiếu link, VI/EN lệch, xoá form đang được trỏ; thẻ link là `<a target=_blank>`;
+      thẻ form mở form có khung hoạt động, gửi → 201, dòng có `event_id`; thẻ mặc định mở form
+      sự kiện; popup chi tiết Cuộc thi đóng rồi mở form; FabBot đi đúng chế độ; `rev` không đổi
+      khi gửi; 320 / 390 / 1280 không tràn; seed mới + `verify:seed` → `identical`.
   - `items[].registerClosed: true` = "Đóng đăng ký" (switch trên dashboard, trường dùng chung).
     **Vắng = đang nhận** — người dùng chọn "mặc định bật" dù gần hết sự kiện trên trang đã qua;
     admin tự tắt từng mục. Đừng đổi thành cờ "mở đăng ký" — lật nghĩa là mọi nút biến mất.

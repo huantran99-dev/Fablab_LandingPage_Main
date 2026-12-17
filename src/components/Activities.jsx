@@ -3,12 +3,9 @@ import { ArrowLeftIcon, ArrowRightIcon, ClockIcon, MapPinIcon, PauseIcon, PlayIc
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { useSlideshow } from '../hooks/useSlideshow'
 import { useT } from '../i18n/context'
-import { eventRegisterLabel } from '../lib/activities'
-import { track } from '../lib/track'
 import { ActivityVideoBanner } from './ActivityVideoBanner'
-import { useRegister } from './register/RegisterContext'
+import { EventRegisterButton } from './EventRegisterButton'
 import { SlideProgress } from './SlideProgress'
-import { Button } from './ui/Button'
 import { Pill } from './ui/Pill'
 import { Reveal } from './ui/Reveal'
 import { RoundButton } from './ui/RoundButton'
@@ -107,7 +104,6 @@ const CARD_GAP = 24
  */
 function ActivityCarousel({ group, items, from }) {
   const t = useT()
-  const { openEventRegister } = useRegister()
   const labels = t.activities
   const total = items.length
   const isLg = useMediaQuery('(min-width: 1024px)')
@@ -165,7 +161,6 @@ function ActivityCarousel({ group, items, from }) {
           >
             {items.map((item, index) => {
               const visible = index >= current && index < current + perView
-              const registerLabel = eventRegisterLabel(t, item)
               return (
                 <article
                   key={item.id}
@@ -208,24 +203,11 @@ function ActivityCarousel({ group, items, from }) {
                         tin các thẻ cùng hàng thẳng nhau. */}
                     <div className="mt-auto flex flex-col gap-4 pt-2">
                       <EventFacts item={item} labels={labels} />
-                      {/* Nút đăng ký theo loại ("Đăng ký Workshop / hội thảo"): mở form sự kiện,
-                          chọn sẵn hoạt động này. Không vẽ khi loại không có nhãn (lễ hợp tác) hoặc
-                          admin bật "Đóng đăng ký" — luật ở eventRegisterLabel. `wrap`: thẻ ở 320px
-                          chỉ ~250px. */}
-                      {registerLabel && (
-                        <Button
-                          type="button"
-                          wrap
-                          className="self-start"
-                          aria-haspopup="dialog"
-                          onClick={() => {
-                            track('cta_click', 'events')
-                            openEventRegister(item.id, 'events')
-                          }}
-                        >
-                          {registerLabel}
-                        </Button>
-                      )}
+                      {/* Nút đăng ký theo loại ("Đăng ký Workshop / hội thảo"): form sự kiện chọn
+                          sẵn hoạt động này, form tự tạo hoặc link ngoài — admin chọn. Không vẽ khi
+                          loại không có nhãn (lễ hợp tác) hoặc admin bật "Đóng đăng ký" — luật ở
+                          eventRegister. `wrap`: thẻ ở 320px chỉ ~250px. */}
+                      <EventRegisterButton item={item} ctaId="events" wrap className="self-start" />
                     </div>
                   </div>
                 </article>
